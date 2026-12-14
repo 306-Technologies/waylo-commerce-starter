@@ -1,0 +1,13 @@
+type: object
+additionalProperties: false
+required: [signer_name, signed_at, signed_ip]
+properties:
+  signer_name:
+    type: string
+  signed_at:
+    type: string
+    format: date-time
+  signed_ip:
+    type:
+      - string
+      - "null"

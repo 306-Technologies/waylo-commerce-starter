@@ -1,0 +1,43 @@
+type: object
+description: |
+  What the application says about the business, filled in from the uploaded documents where they can be read. The
+  applicant reviews and corrects them. All are optional while the application is a draft; submitting needs
+  `company_name`, `address_1`, `city`, `postal_code`, `contact_first_name` and `contact_last_name`.
+additionalProperties: false
+properties:
+  company_name:
+    type: string
+    maxLength: 200
+  tax_id:
+    type: string
+    maxLength: 60
+  license_number:
+    type: string
+    maxLength: 60
+  license_expires_on:
+    type: string
+    format: date
+  address_1:
+    type: string
+    maxLength: 200
+  address_2:
+    type: string
+    maxLength: 200
+  city:
+    type: string
+    maxLength: 120
+  province:
+    type: string
+    maxLength: 120
+  postal_code:
+    type: string
+    maxLength: 20
+  phone:
+    type: string
+    maxLength: 40
+  contact_first_name:
+    type: string
+    maxLength: 120
+  contact_last_name:
+    type: string
+    maxLength: 120

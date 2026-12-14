@@ -1,0 +1,15 @@
+type: object
+description: A document an applicant from the given country and state or province uploads.
+additionalProperties: false
+required: [code, name, needs_back, is_required]
+properties:
+  code:
+    type: string
+  name:
+    type: string
+  needs_back:
+    type: boolean
+    description: Upload the front and the back.
+  is_required:
+    type: boolean
+    description: The application can't be submitted without it.

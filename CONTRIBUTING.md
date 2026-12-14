@@ -43,4 +43,4 @@ Follow the [README](README.md#getting-started). You need Node 22.22+, pnpm (`cor
 
 ## Licence of contributions
 
-The project licence and the contributor sign-off (DCO or CLA) are still being decided. This section will say what you agree to when you contribute once they are.
+Waylo Commerce is MIT licensed ([ADR 0028](docs/adr/0028-mit-licence-and-npm-packages.md)), and contributions are made under the same licence. The contributor sign-off (DCO or CLA) is still being decided.

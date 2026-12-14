@@ -1,0 +1,24 @@
+type: object
+description: An uploaded photo or scan of one side of a required or optional document.
+additionalProperties: false
+required: [id, requirement_code, requirement_name, side, file_name, mime_type, size, created_at]
+properties:
+  id:
+    type: string
+  requirement_code:
+    type: string
+  requirement_name:
+    type: string
+    description: The requirement's name when it was uploaded.
+  side:
+    $ref: ./ApplicationDocumentSide.yaml
+  file_name:
+    type: string
+  mime_type:
+    type: string
+  size:
+    type: integer
+    description: Bytes.
+  created_at:
+    type: string
+    format: date-time

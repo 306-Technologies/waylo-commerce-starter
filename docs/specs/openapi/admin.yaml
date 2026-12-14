@@ -74,6 +74,17 @@ tags:
       uploading, mapping, running and canceling need `import:edit`, discarding needs
       `import:delete`. An import can change any product whose SKU is in the file, so `import:edit` is
       catalog-wide write access.
+  - name: Business Applications
+    description: |
+      Applications for a business account: the applicant's details, their uploaded documents and signature. Approving
+      one creates the business account. Reading needs `business_applications:view`, approving and rejecting
+      `business_applications:edit`.
+  - name: Document Requirements
+    description: |
+      The documents a business uploads to apply for an account, set per country and refined per state or province,
+      like Medusa's tax regions. A state or province gets its country's documents plus its own; one with the same code
+      replaces the country's there. Reading needs `document_requirements:view`, creating and updating
+      `document_requirements:edit`, deleting `document_requirements:delete`.
   - name: Tax Rules
     description: |
       Taxes per tax region for the Waylo Commerce tax provider (`tp_rules_waylo`): percentage, flat, per-unit, volume and
@@ -231,6 +242,30 @@ paths:
     $ref: ./approval/admin-approval-requests.yaml
   /admin/approval-requests/{id}:
     $ref: ./approval/admin-approval-requests-id.yaml
+  /admin/views/business-applications/columns:
+    $ref: ./business-applications/admin-views-business-applications-columns.yaml
+  /admin/business-applications:
+    $ref: ./business-applications/admin-business-applications.yaml
+  /admin/business-applications/{id}:
+    $ref: ./business-applications/admin-business-applications-id.yaml
+  /admin/business-applications/{id}/documents/{document_id}/file:
+    $ref: ./business-applications/admin-business-applications-id-documents-document_id-file.yaml
+  /admin/business-applications/{id}/signature:
+    $ref: ./business-applications/admin-business-applications-id-signature.yaml
+  /admin/business-applications/{id}/approve:
+    $ref: ./business-applications/admin-business-applications-id-approve.yaml
+  /admin/business-applications/{id}/reject:
+    $ref: ./business-applications/admin-business-applications-id-reject.yaml
+  /admin/views/document-regions/columns:
+    $ref: ./business-applications/admin-views-document-regions-columns.yaml
+  /admin/document-regions:
+    $ref: ./business-applications/admin-document-regions.yaml
+  /admin/document-regions/{id}:
+    $ref: ./business-applications/admin-document-regions-id.yaml
+  /admin/document-regions/{id}/requirements:
+    $ref: ./business-applications/admin-document-regions-id-requirements.yaml
+  /admin/document-requirements/{id}:
+    $ref: ./business-applications/admin-document-requirements-id.yaml
   /admin/tax-rules:
     $ref: ./tax/admin-tax-rules.yaml
   /admin/tax-rules/{id}:

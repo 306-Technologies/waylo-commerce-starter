@@ -1,7 +1,12 @@
 {
   "name": "@waylo-commerce/cms-sync",
   "version": "0.0.0",
-  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/306-Technologies/waylo-commerce-starter.git",
+    "directory": "plugins/cms-sync"
+  },
   "description": "One-way sync of products, categories and collections from Medusa to the Payload CMS",
   "files": [
     ".medusa/server",
@@ -85,5 +90,9 @@
   },
   "engines": {
     "node": ">=22.22.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

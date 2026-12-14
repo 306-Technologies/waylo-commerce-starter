@@ -1,0 +1,31 @@
+parameters:
+  - name: id
+    in: path
+    required: true
+    schema:
+      type: string
+get:
+  tags: [Business Applications]
+  operationId: getAdminApplicationSignature
+  summary: Download an application's signature
+  description: |
+    The drawn signature, PNG. Needs `business_applications:view`.
+  security:
+    - jwt_token: []
+    - cookie_auth: []
+    - secret_api_key: []
+  responses:
+    "200":
+      description: The signature image.
+      content:
+        application/octet-stream:
+          schema:
+            type: string
+            format: binary
+          example: (the uploaded bytes)
+    "401":
+      $ref: ../components/responses/Unauthorized.yaml
+    "403":
+      $ref: ../components/responses/AccessForbidden.yaml
+    "404":
+      $ref: ../components/responses/NotFound.yaml

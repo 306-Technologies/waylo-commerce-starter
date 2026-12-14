@@ -1,7 +1,12 @@
 {
   "name": "@waylo-commerce/types",
   "version": "0.0.0",
-  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/306-Technologies/waylo-commerce-starter.git",
+    "directory": "packages/types"
+  },
   "description": "Contracts shared by Waylo Commerce plugins, storefront, and admin",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -24,5 +29,9 @@
   "devDependencies": {
     "@waylo-commerce/typescript-config": "workspace:*",
     "typescript": "5.9.2"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

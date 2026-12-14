@@ -1,7 +1,12 @@
 {
   "name": "@waylo-commerce/automation",
   "version": "0.0.0",
-  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/306-Technologies/waylo-commerce-starter.git",
+    "directory": "plugins/automation"
+  },
   "description": "Event-driven automations: signed webhooks, emails and Slack messages, with retries and a delivery log",
   "files": [
     ".medusa/server",
@@ -87,5 +92,9 @@
   },
   "engines": {
     "node": ">=22.22.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

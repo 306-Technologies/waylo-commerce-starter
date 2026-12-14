@@ -1,0 +1,9 @@
+type: object
+additionalProperties: false
+required: [signer_name, signed_at]
+properties:
+  signer_name:
+    type: string
+  signed_at:
+    type: string
+    format: date-time

@@ -1264,6 +1264,290 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/views/business-applications/columns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the columns of the business applications table
+         * @description The columns the admin's business applications table can show, in their default order. The admin hides, shows and
+         *     reorders them, and saves those choices as views with Medusa's `/admin/views/business-applications/configurations`
+         *     routes. Needs the `view_configurations` feature flag, which Waylo Commerce turns on.
+         *
+         *     In the Business applications access area (`business_applications`).
+         */
+        get: operations["adminListBusinessApplicationColumns"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/business-applications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List business applications
+         * @description Applications for a business account, most recently submitted first. Drafts are left out unless asked for. Needs `business_applications:view`.
+         */
+        get: operations["listAdminBusinessApplications"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/business-applications/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        /**
+         * Get a business application
+         * @description Needs `business_applications:view`.
+         */
+        get: operations["getAdminBusinessApplication"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/business-applications/{id}/documents/{document_id}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                document_id: string;
+            };
+            cookie?: never;
+        };
+        /**
+         * Download an application document
+         * @description The uploaded file. Needs `business_applications:view`.
+         */
+        get: operations["getAdminApplicationDocumentFile"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/business-applications/{id}/signature": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        /**
+         * Download an application's signature
+         * @description The drawn signature, PNG. Needs `business_applications:view`.
+         */
+        get: operations["getAdminApplicationSignature"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/business-applications/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Approve a business application
+         * @description Creates the business account from a submitted application: an active company with the application's details, the
+         *     applicant as its owner, and its address as the default billing address. Emits `business-application.approved`.
+         *     Refused with `400` unless the application is submitted and the applicant isn't in a company yet. Needs
+         *     `business_applications:edit`.
+         */
+        post: operations["approveAdminBusinessApplication"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/business-applications/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Reject a business application
+         * @description Rejects a submitted application with a reason the applicant sees. They can start a new application. Emits
+         *     `business-application.rejected`. Needs `business_applications:edit`.
+         */
+        post: operations["rejectAdminBusinessApplication"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/views/document-regions/columns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the columns of the document requirements table
+         * @description The columns the admin's document requirements table can show, in their default order. The admin hides, shows and
+         *     reorders them, and saves those choices as views with Medusa's `/admin/views/document-regions/configurations`
+         *     routes. Needs the `view_configurations` feature flag, which Waylo Commerce turns on.
+         *
+         *     In the Document requirements access area (`document_requirements`).
+         */
+        get: operations["adminListDocumentRegionColumns"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/document-regions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List document regions
+         * @description Countries and their states or provinces, each with its own requirements. Needs `document_requirements:view`.
+         */
+        get: operations["listAdminDocumentRegions"];
+        put?: never;
+        /**
+         * Create a document region
+         * @description A country, or a state or province of a country that already has one. A country or state can only have one. Needs
+         *     `document_requirements:edit`.
+         */
+        post: operations["createAdminDocumentRegion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/document-regions/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        /**
+         * Get a document region
+         * @description Needs `document_requirements:view`.
+         */
+        get: operations["getAdminDocumentRegion"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete a document region
+         * @description Deletes its requirements too. Deleting a country deletes its states or provinces. Needs `document_requirements:delete`.
+         */
+        delete: operations["deleteAdminDocumentRegion"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/document-regions/{id}/requirements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The document region. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Add a document requirement
+         * @description Adds a document to a country or a state or province. On a state or province, a code its country already has
+         *     replaces the country's requirement there. Needs `document_requirements:edit`.
+         */
+        post: operations["createAdminDocumentRequirement"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/document-requirements/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Update a document requirement
+         * @description Replaces its fields; its region stays. Needs `document_requirements:edit`.
+         */
+        post: operations["updateAdminDocumentRequirement"];
+        /**
+         * Delete a document requirement
+         * @description Needs `document_requirements:delete`.
+         */
+        delete: operations["deleteAdminDocumentRequirement"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/tax-rules": {
         parameters: {
             query?: never;
@@ -3533,6 +3817,142 @@ export interface components {
             created_at: string;
             /** Format: date-time */
             updated_at: string;
+        };
+        /**
+         * @description `draft` while the applicant uploads and edits, `submitted` once sent for review, then `approved` (the business account
+         *     exists) or `rejected`.
+         * @enum {string}
+         */
+        BusinessApplicationStatus: "draft" | "submitted" | "approved" | "rejected";
+        /**
+         * @description What the application says about the business, filled in from the uploaded documents where they can be read. The
+         *     applicant reviews and corrects them. All are optional while the application is a draft; submitting needs
+         *     `company_name`, `address_1`, `city`, `postal_code`, `contact_first_name` and `contact_last_name`.
+         */
+        BusinessApplicationFields: {
+            company_name?: string;
+            tax_id?: string;
+            license_number?: string;
+            /** Format: date */
+            license_expires_on?: string;
+            address_1?: string;
+            address_2?: string;
+            city?: string;
+            province?: string;
+            postal_code?: string;
+            phone?: string;
+            contact_first_name?: string;
+            contact_last_name?: string;
+        };
+        /** @description A document an applicant from the given country and state or province uploads. */
+        StoreDocumentRequirement: {
+            code: string;
+            name: string;
+            /** @description Upload the front and the back. */
+            needs_back: boolean;
+            /** @description The application can't be submitted without it. */
+            is_required: boolean;
+        };
+        /** @enum {string} */
+        ApplicationDocumentSide: "front" | "back";
+        AdminApplicationDocument: {
+            id: string;
+            requirement_code: string;
+            requirement_name: string;
+            side: components["schemas"]["ApplicationDocumentSide"];
+            file_name: string;
+            mime_type: string;
+            size: number;
+            /** @description What was read from this document when it was uploaded. Empty when nothing could be read. */
+            parsed_fields: components["schemas"]["BusinessApplicationFields"];
+            /** Format: date-time */
+            created_at: string;
+        };
+        AdminApplicationSignature: {
+            signer_name: string;
+            /** Format: date-time */
+            signed_at: string;
+            signed_ip: string | null;
+        };
+        /** @description An application for a business account, with its documents and signature. */
+        AdminBusinessApplication: {
+            id: string;
+            status: components["schemas"]["BusinessApplicationStatus"];
+            customer_id: string;
+            email: string;
+            country_code: string;
+            province_code: string | null;
+            fields: components["schemas"]["BusinessApplicationFields"];
+            /** @description The documents its country and state ask for now. */
+            requirements: components["schemas"]["StoreDocumentRequirement"][];
+            documents: components["schemas"]["AdminApplicationDocument"][];
+            signature: components["schemas"]["AdminApplicationSignature"] | null;
+            /** Format: date-time */
+            submitted_at: string | null;
+            /** Format: date-time */
+            reviewed_at: string | null;
+            /** @description The admin user who approved or rejected it. */
+            reviewed_by: string | null;
+            rejection_reason: string | null;
+            /** @description The business account created on approval. */
+            company_id: string | null;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        AdminRejectBusinessApplication: {
+            /** @description Shown to the applicant. */
+            reason: string;
+        };
+        /** @description A document an applicant uploads to apply for a business account, set on a country or a state or province. */
+        DocumentRequirement: {
+            id: string;
+            document_region_id: string;
+            /** @description Identifies the document across a country and its regions. A region's requirement with the same code as one of its country's replaces it there. */
+            code: string;
+            /** @description Shown to the applicant, for example "Sales tax license". */
+            name: string;
+            /** @description The applicant uploads the front and the back, as for a driver's license. */
+            needs_back: boolean;
+            /** @description An application can't be submitted without it. Optional documents can be skipped. */
+            is_required: boolean;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        /**
+         * @description Where a set of document requirements applies, modeled on Medusa's tax regions: a country, or a state or province under
+         *     its country (`parent_id`). A state or province gets its country's requirements plus its own.
+         */
+        DocumentRegion: {
+            id: string;
+            /** @description ISO 3166-1 alpha-2, lower case. */
+            country_code: string;
+            /** @description ISO 3166-2 subdivision code, lower case, for a state or province. `null` for a country. */
+            province_code: string | null;
+            /** @description The country's document region, for a state or province. `null` for a country. */
+            parent_id: string | null;
+            /** @description This region's own requirements, by name. A state or province's list doesn't repeat its country's. */
+            requirements: components["schemas"]["DocumentRequirement"][];
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        AdminCreateDocumentRegion: {
+            /** @description ISO 3166-1 alpha-2. Stored lower case. */
+            country_code: string;
+            /** @description For a state or province. Its country needs a document region first. */
+            province_code?: string;
+        };
+        AdminDocumentRequirementFields: {
+            /** @description Lower case letters, digits and underscores, for example `sales_tax_license`. Unique within the region. */
+            code: string;
+            name: string;
+            needs_back: boolean;
+            is_required: boolean;
         };
         /**
          * @description How the tax is worked out on a line item:
@@ -8272,6 +8692,844 @@ export interface operations {
                 };
             };
             401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    adminListBusinessApplicationColumns: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The table's columns */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "columns": [
+                     *         {
+                     *           "id": "company_name",
+                     *           "field": "company_name",
+                     *           "name": "Company",
+                     *           "data_type": "string",
+                     *           "category": "field",
+                     *           "sortable": false,
+                     *           "hideable": false,
+                     *           "default_visible": true,
+                     *           "default_order": 100,
+                     *           "context": "display"
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": {
+                        columns: components["schemas"]["AdminViewColumn"][];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["AccessForbidden"];
+        };
+    };
+    listAdminBusinessApplications: {
+        parameters: {
+            query?: {
+                /** @description Only these statuses. Without it, every status but `draft`. */
+                status?: components["schemas"]["BusinessApplicationStatus"][];
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Applications. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "business_applications": [
+                     *         {
+                     *           "id": "bizapp_01JF3C1D2E",
+                     *           "status": "submitted",
+                     *           "customer_id": "cus_01JF3B9Z8Y",
+                     *           "email": "jordan@northwind.example",
+                     *           "country_code": "us",
+                     *           "province_code": "us-in",
+                     *           "fields": {
+                     *             "company_name": "Northwind Supply LLC",
+                     *             "tax_id": "35-1234567",
+                     *             "address_1": "200 Market St",
+                     *             "city": "Indianapolis",
+                     *             "postal_code": "46204",
+                     *             "contact_first_name": "Jordan",
+                     *             "contact_last_name": "Lee"
+                     *           },
+                     *           "requirements": [
+                     *             {
+                     *               "code": "sales_tax_license",
+                     *               "name": "Sales tax license",
+                     *               "needs_back": false,
+                     *               "is_required": true
+                     *             }
+                     *           ],
+                     *           "documents": [
+                     *             {
+                     *               "id": "appdoc_01JF3C3F4G",
+                     *               "requirement_code": "sales_tax_license",
+                     *               "requirement_name": "Sales tax license",
+                     *               "side": "front",
+                     *               "file_name": "sales-tax.jpg",
+                     *               "mime_type": "image/jpeg",
+                     *               "size": 482113,
+                     *               "parsed_fields": {
+                     *                 "company_name": "Northwind Supply LLC",
+                     *                 "tax_id": "35-1234567"
+                     *               },
+                     *               "created_at": "2026-12-14T10:02:00.000Z"
+                     *             }
+                     *           ],
+                     *           "signature": {
+                     *             "signer_name": "Jordan Lee",
+                     *             "signed_at": "2026-12-14T10:05:00.000Z",
+                     *             "signed_ip": "203.0.113.7"
+                     *           },
+                     *           "submitted_at": "2026-12-14T10:06:00.000Z",
+                     *           "reviewed_at": null,
+                     *           "reviewed_by": null,
+                     *           "rejection_reason": null,
+                     *           "company_id": null,
+                     *           "created_at": "2026-12-14T10:00:00.000Z",
+                     *           "updated_at": "2026-12-14T10:06:00.000Z"
+                     *         }
+                     *       ],
+                     *       "count": 1,
+                     *       "limit": 20,
+                     *       "offset": 0
+                     *     }
+                     */
+                    "application/json": {
+                        business_applications: components["schemas"]["AdminBusinessApplication"][];
+                        count: number;
+                        limit: number;
+                        offset: number;
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["AccessForbidden"];
+        };
+    };
+    getAdminBusinessApplication: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The application. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "business_application": {
+                     *         "id": "bizapp_01JF3C1D2E",
+                     *         "status": "submitted",
+                     *         "customer_id": "cus_01JF3B9Z8Y",
+                     *         "email": "jordan@northwind.example",
+                     *         "country_code": "us",
+                     *         "province_code": "us-in",
+                     *         "fields": {
+                     *           "company_name": "Northwind Supply LLC",
+                     *           "tax_id": "35-1234567",
+                     *           "address_1": "200 Market St",
+                     *           "city": "Indianapolis",
+                     *           "postal_code": "46204",
+                     *           "contact_first_name": "Jordan",
+                     *           "contact_last_name": "Lee"
+                     *         },
+                     *         "requirements": [
+                     *           {
+                     *             "code": "sales_tax_license",
+                     *             "name": "Sales tax license",
+                     *             "needs_back": false,
+                     *             "is_required": true
+                     *           }
+                     *         ],
+                     *         "documents": [
+                     *           {
+                     *             "id": "appdoc_01JF3C3F4G",
+                     *             "requirement_code": "sales_tax_license",
+                     *             "requirement_name": "Sales tax license",
+                     *             "side": "front",
+                     *             "file_name": "sales-tax.jpg",
+                     *             "mime_type": "image/jpeg",
+                     *             "size": 482113,
+                     *             "parsed_fields": {
+                     *               "company_name": "Northwind Supply LLC",
+                     *               "tax_id": "35-1234567"
+                     *             },
+                     *             "created_at": "2026-12-14T10:02:00.000Z"
+                     *           }
+                     *         ],
+                     *         "signature": {
+                     *           "signer_name": "Jordan Lee",
+                     *           "signed_at": "2026-12-14T10:05:00.000Z",
+                     *           "signed_ip": "203.0.113.7"
+                     *         },
+                     *         "submitted_at": "2026-12-14T10:06:00.000Z",
+                     *         "reviewed_at": null,
+                     *         "reviewed_by": null,
+                     *         "rejection_reason": null,
+                     *         "company_id": null,
+                     *         "created_at": "2026-12-14T10:00:00.000Z",
+                     *         "updated_at": "2026-12-14T10:06:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        business_application: components["schemas"]["AdminBusinessApplication"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["AccessForbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    getAdminApplicationDocumentFile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                document_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The file as uploaded. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /** @example (the uploaded bytes) */
+                    "application/octet-stream": string;
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["AccessForbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    getAdminApplicationSignature: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The signature image. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /** @example (the uploaded bytes) */
+                    "application/octet-stream": string;
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["AccessForbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    approveAdminBusinessApplication: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The approved application, with its new company. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "business_application": {
+                     *         "id": "bizapp_01JF3C1D2E",
+                     *         "status": "approved",
+                     *         "customer_id": "cus_01JF3B9Z8Y",
+                     *         "email": "jordan@northwind.example",
+                     *         "country_code": "us",
+                     *         "province_code": "us-in",
+                     *         "fields": {
+                     *           "company_name": "Northwind Supply LLC",
+                     *           "tax_id": "35-1234567",
+                     *           "address_1": "200 Market St",
+                     *           "city": "Indianapolis",
+                     *           "postal_code": "46204",
+                     *           "contact_first_name": "Jordan",
+                     *           "contact_last_name": "Lee"
+                     *         },
+                     *         "requirements": [
+                     *           {
+                     *             "code": "sales_tax_license",
+                     *             "name": "Sales tax license",
+                     *             "needs_back": false,
+                     *             "is_required": true
+                     *           }
+                     *         ],
+                     *         "documents": [
+                     *           {
+                     *             "id": "appdoc_01JF3C3F4G",
+                     *             "requirement_code": "sales_tax_license",
+                     *             "requirement_name": "Sales tax license",
+                     *             "side": "front",
+                     *             "file_name": "sales-tax.jpg",
+                     *             "mime_type": "image/jpeg",
+                     *             "size": 482113,
+                     *             "parsed_fields": {
+                     *               "company_name": "Northwind Supply LLC",
+                     *               "tax_id": "35-1234567"
+                     *             },
+                     *             "created_at": "2026-12-14T10:02:00.000Z"
+                     *           }
+                     *         ],
+                     *         "signature": {
+                     *           "signer_name": "Jordan Lee",
+                     *           "signed_at": "2026-12-14T10:05:00.000Z",
+                     *           "signed_ip": "203.0.113.7"
+                     *         },
+                     *         "submitted_at": "2026-12-14T10:06:00.000Z",
+                     *         "reviewed_at": "2026-12-14T11:00:00.000Z",
+                     *         "reviewed_by": "user_01JF0A1B2C",
+                     *         "rejection_reason": null,
+                     *         "company_id": "comp_01JF3D5H6J",
+                     *         "created_at": "2026-12-14T10:00:00.000Z",
+                     *         "updated_at": "2026-12-14T10:06:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        business_application: components["schemas"]["AdminBusinessApplication"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["AccessForbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    rejectAdminBusinessApplication: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "reason": "The sales tax license has expired."
+                 *     }
+                 */
+                "application/json": components["schemas"]["AdminRejectBusinessApplication"];
+            };
+        };
+        responses: {
+            /** @description The rejected application. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "business_application": {
+                     *         "id": "bizapp_01JF3C1D2E",
+                     *         "status": "rejected",
+                     *         "customer_id": "cus_01JF3B9Z8Y",
+                     *         "email": "jordan@northwind.example",
+                     *         "country_code": "us",
+                     *         "province_code": "us-in",
+                     *         "fields": {
+                     *           "company_name": "Northwind Supply LLC",
+                     *           "tax_id": "35-1234567",
+                     *           "address_1": "200 Market St",
+                     *           "city": "Indianapolis",
+                     *           "postal_code": "46204",
+                     *           "contact_first_name": "Jordan",
+                     *           "contact_last_name": "Lee"
+                     *         },
+                     *         "requirements": [
+                     *           {
+                     *             "code": "sales_tax_license",
+                     *             "name": "Sales tax license",
+                     *             "needs_back": false,
+                     *             "is_required": true
+                     *           }
+                     *         ],
+                     *         "documents": [
+                     *           {
+                     *             "id": "appdoc_01JF3C3F4G",
+                     *             "requirement_code": "sales_tax_license",
+                     *             "requirement_name": "Sales tax license",
+                     *             "side": "front",
+                     *             "file_name": "sales-tax.jpg",
+                     *             "mime_type": "image/jpeg",
+                     *             "size": 482113,
+                     *             "parsed_fields": {
+                     *               "company_name": "Northwind Supply LLC",
+                     *               "tax_id": "35-1234567"
+                     *             },
+                     *             "created_at": "2026-12-14T10:02:00.000Z"
+                     *           }
+                     *         ],
+                     *         "signature": {
+                     *           "signer_name": "Jordan Lee",
+                     *           "signed_at": "2026-12-14T10:05:00.000Z",
+                     *           "signed_ip": "203.0.113.7"
+                     *         },
+                     *         "submitted_at": "2026-12-14T10:06:00.000Z",
+                     *         "reviewed_at": "2026-12-14T11:00:00.000Z",
+                     *         "reviewed_by": "user_01JF0A1B2C",
+                     *         "rejection_reason": "The sales tax license has expired.",
+                     *         "company_id": null,
+                     *         "created_at": "2026-12-14T10:00:00.000Z",
+                     *         "updated_at": "2026-12-14T10:06:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        business_application: components["schemas"]["AdminBusinessApplication"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["AccessForbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    adminListDocumentRegionColumns: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The table's columns */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "columns": [
+                     *         {
+                     *           "id": "country_code",
+                     *           "field": "country_code",
+                     *           "name": "Country",
+                     *           "data_type": "string",
+                     *           "category": "field",
+                     *           "sortable": false,
+                     *           "hideable": false,
+                     *           "default_visible": true,
+                     *           "default_order": 100,
+                     *           "context": "display"
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": {
+                        columns: components["schemas"]["AdminViewColumn"][];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["AccessForbidden"];
+        };
+    };
+    listAdminDocumentRegions: {
+        parameters: {
+            query?: {
+                /** @description Only this country's states or provinces. Without it, only countries are listed. */
+                parent_id?: string;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Document regions, by country then state or province code. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "document_regions": [
+                     *         {
+                     *           "id": "docreg_01JF2A1B2C",
+                     *           "country_code": "us",
+                     *           "province_code": null,
+                     *           "parent_id": null,
+                     *           "requirements": [
+                     *             {
+                     *               "id": "docreq_01JF2A3D4E",
+                     *               "document_region_id": "docreg_01JF2A1B2C",
+                     *               "code": "sales_tax_license",
+                     *               "name": "Sales tax license",
+                     *               "needs_back": false,
+                     *               "is_required": true,
+                     *               "created_at": "2026-12-14T09:00:00.000Z",
+                     *               "updated_at": "2026-12-14T09:00:00.000Z"
+                     *             }
+                     *           ],
+                     *           "created_at": "2026-12-14T09:00:00.000Z",
+                     *           "updated_at": "2026-12-14T09:00:00.000Z"
+                     *         }
+                     *       ],
+                     *       "count": 1,
+                     *       "limit": 50,
+                     *       "offset": 0
+                     *     }
+                     */
+                    "application/json": {
+                        document_regions: components["schemas"]["DocumentRegion"][];
+                        count: number;
+                        limit: number;
+                        offset: number;
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["AccessForbidden"];
+        };
+    };
+    createAdminDocumentRegion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "country_code": "us",
+                 *       "province_code": "us-in"
+                 *     }
+                 */
+                "application/json": components["schemas"]["AdminCreateDocumentRegion"];
+            };
+        };
+        responses: {
+            /** @description The new document region. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "document_region": {
+                     *         "id": "docreg_01JF2B5F6G",
+                     *         "country_code": "us",
+                     *         "province_code": "us-in",
+                     *         "parent_id": "docreg_01JF2A1B2C",
+                     *         "requirements": [],
+                     *         "created_at": "2026-12-14T09:05:00.000Z",
+                     *         "updated_at": "2026-12-14T09:05:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        document_region: components["schemas"]["DocumentRegion"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["AccessForbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    getAdminDocumentRegion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The document region with its own requirements. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "document_region": {
+                     *         "id": "docreg_01JF2B5F6G",
+                     *         "country_code": "us",
+                     *         "province_code": "us-in",
+                     *         "parent_id": "docreg_01JF2A1B2C",
+                     *         "requirements": [
+                     *           {
+                     *             "id": "docreq_01JF2B7H8J",
+                     *             "document_region_id": "docreg_01JF2B5F6G",
+                     *             "code": "tobacco_license",
+                     *             "name": "Tobacco license",
+                     *             "needs_back": false,
+                     *             "is_required": true,
+                     *             "created_at": "2026-12-14T09:06:00.000Z",
+                     *             "updated_at": "2026-12-14T09:06:00.000Z"
+                     *           }
+                     *         ],
+                     *         "created_at": "2026-12-14T09:05:00.000Z",
+                     *         "updated_at": "2026-12-14T09:05:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        document_region: components["schemas"]["DocumentRegion"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["AccessForbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    deleteAdminDocumentRegion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "id": "docreg_01JF2B5F6G",
+                     *       "object": "document_region",
+                     *       "deleted": true
+                     *     }
+                     */
+                    "application/json": {
+                        id: string;
+                        /** @enum {string} */
+                        object: "document_region";
+                        deleted: boolean;
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["AccessForbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    createAdminDocumentRequirement: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The document region. */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "code": "tobacco_license",
+                 *       "name": "Tobacco license",
+                 *       "needs_back": false,
+                 *       "is_required": true
+                 *     }
+                 */
+                "application/json": components["schemas"]["AdminDocumentRequirementFields"];
+            };
+        };
+        responses: {
+            /** @description The new requirement. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "document_requirement": {
+                     *         "id": "docreq_01JF2B7H8J",
+                     *         "document_region_id": "docreg_01JF2B5F6G",
+                     *         "code": "tobacco_license",
+                     *         "name": "Tobacco license",
+                     *         "needs_back": false,
+                     *         "is_required": true,
+                     *         "created_at": "2026-12-14T09:06:00.000Z",
+                     *         "updated_at": "2026-12-14T09:06:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        document_requirement: components["schemas"]["DocumentRequirement"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["AccessForbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    updateAdminDocumentRequirement: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "code": "drivers_license",
+                 *       "name": "Owner's driver's license",
+                 *       "needs_back": true,
+                 *       "is_required": true
+                 *     }
+                 */
+                "application/json": components["schemas"]["AdminDocumentRequirementFields"];
+            };
+        };
+        responses: {
+            /** @description The updated requirement. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "document_requirement": {
+                     *         "id": "docreq_01JF2A9K0L",
+                     *         "document_region_id": "docreg_01JF2A1B2C",
+                     *         "code": "drivers_license",
+                     *         "name": "Owner's driver's license",
+                     *         "needs_back": true,
+                     *         "is_required": true,
+                     *         "created_at": "2026-12-14T09:00:00.000Z",
+                     *         "updated_at": "2026-12-14T09:10:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        document_requirement: components["schemas"]["DocumentRequirement"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["AccessForbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    deleteAdminDocumentRequirement: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "id": "docreq_01JF2B7H8J",
+                     *       "object": "document_requirement",
+                     *       "deleted": true
+                     *     }
+                     */
+                    "application/json": {
+                        id: string;
+                        /** @enum {string} */
+                        object: "document_requirement";
+                        deleted: boolean;
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["AccessForbidden"];
             404: components["responses"]["NotFound"];
         };
     };

@@ -1,9 +1,13 @@
 {
   "name": "@waylo-commerce/analytics",
   "version": "0.0.0",
-  "private": true,
-  "description": "Analytics: sales reports, a dashboard, a live view and an optional read-only SQL editor. Forked from Medusa Analytics Studio.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/306-Technologies/waylo-commerce-starter.git",
+    "directory": "plugins/analytics"
+  },
+  "description": "Analytics: sales reports, a dashboard, a live view and an optional read-only SQL editor. Forked from Medusa Analytics Studio.",
   "files": [
     ".medusa/server",
     "!.medusa/server/**/__tests__",
@@ -86,5 +90,9 @@
   },
   "engines": {
     "node": ">=22.22.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

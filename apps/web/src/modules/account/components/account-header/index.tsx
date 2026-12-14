@@ -78,7 +78,9 @@ const AccountHeader = ({
     ...(FEATURES.productLists && !signInToView
       ? [{ href: "/account/lists", label: "Lists", testId: "product-lists-link" }]
       : []),
-    { href: "/account/company", label: "Company", testId: "company-link" },
+    employee || !FEATURES.businessApplications
+      ? { href: "/account/company", label: "Company", testId: "company-link" }
+      : { href: "/account/business-application", label: "Business account", testId: "business-application-link" },
     {
       href: "/account/addresses",
       label: "Addresses",

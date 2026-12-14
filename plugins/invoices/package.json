@@ -1,7 +1,12 @@
 {
   "name": "@waylo-commerce/invoices",
   "version": "0.0.0",
-  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/306-Technologies/waylo-commerce-starter.git",
+    "directory": "plugins/invoices"
+  },
   "description": "Order invoice PDFs: invoice settings, gap-free numbering, generated when an order is placed, downloaded by staff and buyers",
   "files": [
     ".medusa/server",
@@ -89,5 +94,9 @@
   },
   "engines": {
     "node": ">=22.22.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

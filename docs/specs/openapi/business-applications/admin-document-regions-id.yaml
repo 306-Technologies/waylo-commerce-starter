@@ -1,0 +1,87 @@
+parameters:
+  - name: id
+    in: path
+    required: true
+    schema:
+      type: string
+get:
+  tags: [Document Requirements]
+  operationId: getAdminDocumentRegion
+  summary: Get a document region
+  description: Needs `document_requirements:view`.
+  security:
+    - jwt_token: []
+    - cookie_auth: []
+    - secret_api_key: []
+  responses:
+    "200":
+      description: The document region with its own requirements.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [document_region]
+            properties:
+              document_region:
+                $ref: ../components/schemas/DocumentRegion.yaml
+          example:
+            {
+              "document_region": {
+                "id": "docreg_01JF2B5F6G",
+                "country_code": "us",
+                "province_code": "us-in",
+                "parent_id": "docreg_01JF2A1B2C",
+                "requirements": [
+                  {
+                    "id": "docreq_01JF2B7H8J",
+                    "document_region_id": "docreg_01JF2B5F6G",
+                    "code": "tobacco_license",
+                    "name": "Tobacco license",
+                    "needs_back": false,
+                    "is_required": true,
+                    "created_at": "2026-12-14T09:06:00.000Z",
+                    "updated_at": "2026-12-14T09:06:00.000Z"
+                  }
+                ],
+                "created_at": "2026-12-14T09:05:00.000Z",
+                "updated_at": "2026-12-14T09:05:00.000Z"
+              }
+            }
+    "401":
+      $ref: ../components/responses/Unauthorized.yaml
+    "403":
+      $ref: ../components/responses/AccessForbidden.yaml
+    "404":
+      $ref: ../components/responses/NotFound.yaml
+delete:
+  tags: [Document Requirements]
+  operationId: deleteAdminDocumentRegion
+  summary: Delete a document region
+  description: Deletes its requirements too. Deleting a country deletes its states or provinces. Needs `document_requirements:delete`.
+  security:
+    - jwt_token: []
+    - cookie_auth: []
+    - secret_api_key: []
+  responses:
+    "200":
+      description: Deleted.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [id, object, deleted]
+            properties:
+              id:
+                type: string
+              object:
+                type: string
+                enum: [document_region]
+              deleted:
+                type: boolean
+          example: { "id": "docreg_01JF2B5F6G", "object": "document_region", "deleted": true }
+    "401":
+      $ref: ../components/responses/Unauthorized.yaml
+    "403":
+      $ref: ../components/responses/AccessForbidden.yaml
+    "404":
+      $ref: ../components/responses/NotFound.yaml

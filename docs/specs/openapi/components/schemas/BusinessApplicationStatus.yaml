@@ -1,0 +1,5 @@
+type: string
+enum: [draft, submitted, approved, rejected]
+description: |
+  `draft` while the applicant uploads and edits, `submitted` once sent for review, then `approved` (the business account
+  exists) or `rejected`.

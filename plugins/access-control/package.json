@@ -1,7 +1,12 @@
 {
   "name": "@waylo-commerce/access-control",
   "version": "0.0.0",
-  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/306-Technologies/waylo-commerce-starter.git",
+    "directory": "plugins/access-control"
+  },
   "description": "Admin roles and per-area permissions for merchant staff",
   "files": [
     ".medusa/server",
@@ -85,5 +90,9 @@
   },
   "engines": {
     "node": ">=22.22.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

@@ -1,7 +1,12 @@
 {
   "name": "@waylo-commerce/quick-order",
   "version": "0.0.0",
-  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/306-Technologies/waylo-commerce-starter.git",
+    "directory": "plugins/quick-order"
+  },
   "description": "Quick order: validated bulk add, SKU entry, CSV upload and reorder from a past order",
   "files": [
     ".medusa/server",
@@ -60,5 +65,9 @@
   },
   "engines": {
     "node": ">=22.22.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

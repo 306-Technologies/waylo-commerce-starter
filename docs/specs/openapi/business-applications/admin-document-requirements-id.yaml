@@ -1,0 +1,86 @@
+parameters:
+  - name: id
+    in: path
+    required: true
+    schema:
+      type: string
+post:
+  tags: [Document Requirements]
+  operationId: updateAdminDocumentRequirement
+  summary: Update a document requirement
+  description: Replaces its fields; its region stays. Needs `document_requirements:edit`.
+  security:
+    - jwt_token: []
+    - cookie_auth: []
+    - secret_api_key: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/schemas/AdminDocumentRequirementFields.yaml
+        example: { "code": "drivers_license", "name": "Owner's driver's license", "needs_back": true, "is_required": true }
+  responses:
+    "200":
+      description: The updated requirement.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [document_requirement]
+            properties:
+              document_requirement:
+                $ref: ../components/schemas/DocumentRequirement.yaml
+          example:
+            {
+              "document_requirement": {
+                "id": "docreq_01JF2A9K0L",
+                "document_region_id": "docreg_01JF2A1B2C",
+                "code": "drivers_license",
+                "name": "Owner's driver's license",
+                "needs_back": true,
+                "is_required": true,
+                "created_at": "2026-12-14T09:00:00.000Z",
+                "updated_at": "2026-12-14T09:10:00.000Z"
+              }
+            }
+    "400":
+      $ref: ../components/responses/BadRequest.yaml
+    "401":
+      $ref: ../components/responses/Unauthorized.yaml
+    "403":
+      $ref: ../components/responses/AccessForbidden.yaml
+    "404":
+      $ref: ../components/responses/NotFound.yaml
+delete:
+  tags: [Document Requirements]
+  operationId: deleteAdminDocumentRequirement
+  summary: Delete a document requirement
+  description: Needs `document_requirements:delete`.
+  security:
+    - jwt_token: []
+    - cookie_auth: []
+    - secret_api_key: []
+  responses:
+    "200":
+      description: Deleted.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [id, object, deleted]
+            properties:
+              id:
+                type: string
+              object:
+                type: string
+                enum: [document_requirement]
+              deleted:
+                type: boolean
+          example: { "id": "docreq_01JF2B7H8J", "object": "document_requirement", "deleted": true }
+    "401":
+      $ref: ../components/responses/Unauthorized.yaml
+    "403":
+      $ref: ../components/responses/AccessForbidden.yaml
+    "404":
+      $ref: ../components/responses/NotFound.yaml

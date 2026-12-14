@@ -1,7 +1,12 @@
 {
   "name": "@waylo-commerce/admin-ui",
   "version": "0.0.0",
-  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/306-Technologies/waylo-commerce-starter.git",
+    "directory": "packages/admin-ui"
+  },
   "type": "module",
   "description": "Admin components shared by Waylo Commerce plugins. Use @medusajs/dashboard/components first; this package holds what it doesn't export.",
   "main": "./dist/index.js",
@@ -211,5 +216,9 @@
     "react-i18next": "13.5.0",
     "react-router-dom": "7.18.2",
     "typescript": "5.9.2"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

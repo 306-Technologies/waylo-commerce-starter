@@ -1,7 +1,12 @@
 {
   "name": "@waylo-commerce/product-lists",
   "version": "0.0.0",
-  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/306-Technologies/waylo-commerce-starter.git",
+    "directory": "plugins/product-lists"
+  },
   "description": "Product lists: named lists of products a buyer orders again, shared with their company",
   "files": [
     ".medusa/server",
@@ -81,5 +86,9 @@
   },
   "engines": {
     "node": ">=22.22.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

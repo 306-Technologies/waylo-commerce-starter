@@ -4,18 +4,33 @@
   "commit": false,
   "fixed": [
     [
-      "@waylo-commerce/types",
-      "@waylo-commerce/preset",
-      "@waylo-commerce/b2b-settings",
-      "@waylo-commerce/company",
-      "@waylo-commerce/quote",
+      "@waylo-commerce/access-control",
+      "@waylo-commerce/admin-ui",
+      "@waylo-commerce/analytics",
       "@waylo-commerce/approval",
-      "@waylo-commerce/tax",
+      "@waylo-commerce/automation",
+      "@waylo-commerce/b2b-settings",
+      "@waylo-commerce/business-applications",
       "@waylo-commerce/catalog-rules",
-      "@waylo-commerce/product-attributes",
+      "@waylo-commerce/cms-sync",
+      "@waylo-commerce/company",
+      "@waylo-commerce/data-sync",
+      "@waylo-commerce/import",
       "@waylo-commerce/invoices",
+      "@waylo-commerce/mcp",
+      "@waylo-commerce/preset",
+      "@waylo-commerce/product-attributes",
+      "@waylo-commerce/product-lists",
+      "@waylo-commerce/quick-order",
+      "@waylo-commerce/quote",
+      "@waylo-commerce/saved-carts",
       "@waylo-commerce/scheduled-orders",
-      "@waylo-commerce/analytics"
+      "@waylo-commerce/search",
+      "@waylo-commerce/tax",
+      "@waylo-commerce/types",
+      "@waylo-commerce/ui",
+      "@waylo-commerce/utils",
+      "@waylo-commerce/waylo-pay"
     ]
   ],
   "linked": [],
@@ -26,5 +41,9 @@
     "version": true,
     "tag": false
   },
-  "ignore": ["@waylo-commerce/api", "@waylo-commerce/web", "@waylo-commerce/cms"]
+  "ignore": [
+    "@waylo-commerce/api",
+    "@waylo-commerce/web",
+    "@waylo-commerce/cms"
+  ]
 }

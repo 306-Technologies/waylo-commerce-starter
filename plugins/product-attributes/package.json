@@ -1,7 +1,12 @@
 {
   "name": "@waylo-commerce/product-attributes",
   "version": "0.0.0",
-  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/306-Technologies/waylo-commerce-starter.git",
+    "directory": "plugins/product-attributes"
+  },
   "description": "Merchant-defined product attributes with options, per-product values, specifications and search facets",
   "files": [
     ".medusa/server",
@@ -86,5 +91,9 @@
   },
   "engines": {
     "node": ">=22.22.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

@@ -1,0 +1,24 @@
+type: object
+additionalProperties: false
+required: [id, requirement_code, requirement_name, side, file_name, mime_type, size, parsed_fields, created_at]
+properties:
+  id:
+    type: string
+  requirement_code:
+    type: string
+  requirement_name:
+    type: string
+  side:
+    $ref: ./ApplicationDocumentSide.yaml
+  file_name:
+    type: string
+  mime_type:
+    type: string
+  size:
+    type: integer
+  parsed_fields:
+    description: What was read from this document when it was uploaded. Empty when nothing could be read.
+    $ref: ./BusinessApplicationFields.yaml
+  created_at:
+    type: string
+    format: date-time

@@ -1,7 +1,12 @@
 {
   "name": "@waylo-commerce/scheduled-orders",
   "version": "0.0.0",
-  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/306-Technologies/waylo-commerce-starter.git",
+    "directory": "plugins/scheduled-orders"
+  },
   "description": "Scheduled orders: a buyer's cart placed on a later date, once or on repeat, paid by invoice",
   "files": [
     ".medusa/server",
@@ -81,5 +86,9 @@
   },
   "engines": {
     "node": ">=22.22.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

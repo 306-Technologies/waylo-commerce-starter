@@ -1,0 +1,57 @@
+parameters:
+  - name: id
+    in: path
+    required: true
+    description: The document region.
+    schema:
+      type: string
+post:
+  tags: [Document Requirements]
+  operationId: createAdminDocumentRequirement
+  summary: Add a document requirement
+  description: |
+    Adds a document to a country or a state or province. On a state or province, a code its country already has
+    replaces the country's requirement there. Needs `document_requirements:edit`.
+  security:
+    - jwt_token: []
+    - cookie_auth: []
+    - secret_api_key: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/schemas/AdminDocumentRequirementFields.yaml
+        example: { "code": "tobacco_license", "name": "Tobacco license", "needs_back": false, "is_required": true }
+  responses:
+    "201":
+      description: The new requirement.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [document_requirement]
+            properties:
+              document_requirement:
+                $ref: ../components/schemas/DocumentRequirement.yaml
+          example:
+            {
+              "document_requirement": {
+                "id": "docreq_01JF2B7H8J",
+                "document_region_id": "docreg_01JF2B5F6G",
+                "code": "tobacco_license",
+                "name": "Tobacco license",
+                "needs_back": false,
+                "is_required": true,
+                "created_at": "2026-12-14T09:06:00.000Z",
+                "updated_at": "2026-12-14T09:06:00.000Z"
+              }
+            }
+    "400":
+      $ref: ../components/responses/BadRequest.yaml
+    "401":
+      $ref: ../components/responses/Unauthorized.yaml
+    "403":
+      $ref: ../components/responses/AccessForbidden.yaml
+    "404":
+      $ref: ../components/responses/NotFound.yaml

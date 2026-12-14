@@ -1,7 +1,12 @@
 {
   "name": "@waylo-commerce/waylo-pay",
   "version": "0.0.0",
-  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/306-Technologies/waylo-commerce-starter.git",
+    "directory": "plugins/waylo-pay"
+  },
   "description": "Waylo Pay payment providers: card and ACH through Authorize.net, and pay by invoice",
   "files": [
     ".medusa/server",
@@ -65,5 +70,9 @@
   },
   "engines": {
     "node": ">=22.22.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

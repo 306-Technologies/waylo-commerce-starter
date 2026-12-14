@@ -1,0 +1,13 @@
+type: object
+additionalProperties: false
+required: [country_code]
+properties:
+  country_code:
+    type: string
+    minLength: 2
+    maxLength: 2
+  province_code:
+    type: string
+    minLength: 1
+    maxLength: 10
+    description: ISO 3166-2, for example `us-in`.

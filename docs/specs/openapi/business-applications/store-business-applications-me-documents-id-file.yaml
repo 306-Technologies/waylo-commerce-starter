@@ -1,0 +1,31 @@
+parameters:
+  - name: id
+    in: path
+    required: true
+    schema:
+      type: string
+get:
+  tags: [Business Applications]
+  operationId: storeGetApplicationDocumentFile
+  summary: Download a document
+  description: |
+    The uploaded file, for the applicant's own application only.
+  security:
+    - publishable_api_key: []
+      jwt_token: []
+    - publishable_api_key: []
+      cookie_auth: []
+  x-waylo-permission: none
+  responses:
+    "200":
+      description: The file as uploaded.
+      content:
+        application/octet-stream:
+          schema:
+            type: string
+            format: binary
+          example: (the uploaded bytes)
+    "401":
+      $ref: ../components/responses/Unauthorized.yaml
+    "404":
+      $ref: ../components/responses/NotFound.yaml

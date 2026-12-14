@@ -1,7 +1,12 @@
 {
   "name": "@waylo-commerce/search",
   "version": "0.0.0",
-  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/306-Technologies/waylo-commerce-starter.git",
+    "directory": "plugins/search"
+  },
   "description": "Product and category search on Typesense, as a provider of Medusa's Search module",
   "files": [
     ".medusa/server",
@@ -51,5 +56,9 @@
   },
   "engines": {
     "node": ">=22.22.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

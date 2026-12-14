@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:waylo-commerce:event:business-application.approved:v1",
+  "title": "business-application.approved",
+  "description": "A submitted application was approved and its business account created: an active company with the applicant as owner. Also emits company.created. Consumers read current state from the API; the payload carries IDs only. New fields may be added in v1; consumers ignore fields they do not know.",
+  "type": "object",
+  "required": [
+    "id",
+    "customer_id",
+    "company_id"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Business application ID"
+    },
+    "customer_id": {
+      "type": "string",
+      "description": "The applicant's customer ID"
+    },
+    "company_id": {
+      "type": "string",
+      "description": "The new company's ID"
+    }
+  },
+  "examples": [
+    {
+      "id": "bizapp_01JF3C1D2E",
+      "customer_id": "cus_01JF3B9Z8Y",
+      "company_id": "comp_01JF3D5H6J"
+    }
+  ]
+}

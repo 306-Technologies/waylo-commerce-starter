@@ -1,0 +1,94 @@
+parameters:
+  - name: id
+    in: path
+    required: true
+    schema:
+      type: string
+post:
+  tags: [Business Applications]
+  operationId: approveAdminBusinessApplication
+  summary: Approve a business application
+  description: |
+    Creates the business account from a submitted application: an active company with the application's details, the
+    applicant as its owner, and its address as the default billing address. Emits `business-application.approved`.
+    Refused with `400` unless the application is submitted and the applicant isn't in a company yet. Needs
+    `business_applications:edit`.
+  security:
+    - jwt_token: []
+    - cookie_auth: []
+    - secret_api_key: []
+  responses:
+    "200":
+      description: The approved application, with its new company.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [business_application]
+            properties:
+              business_application:
+                $ref: ../components/schemas/AdminBusinessApplication.yaml
+          example:
+            {
+              "business_application": {
+                "id": "bizapp_01JF3C1D2E",
+                "status": "approved",
+                "customer_id": "cus_01JF3B9Z8Y",
+                "email": "jordan@northwind.example",
+                "country_code": "us",
+                "province_code": "us-in",
+                "fields": {
+                  "company_name": "Northwind Supply LLC",
+                  "tax_id": "35-1234567",
+                  "address_1": "200 Market St",
+                  "city": "Indianapolis",
+                  "postal_code": "46204",
+                  "contact_first_name": "Jordan",
+                  "contact_last_name": "Lee"
+                },
+                "requirements": [
+                  {
+                    "code": "sales_tax_license",
+                    "name": "Sales tax license",
+                    "needs_back": false,
+                    "is_required": true
+                  }
+                ],
+                "documents": [
+                  {
+                    "id": "appdoc_01JF3C3F4G",
+                    "requirement_code": "sales_tax_license",
+                    "requirement_name": "Sales tax license",
+                    "side": "front",
+                    "file_name": "sales-tax.jpg",
+                    "mime_type": "image/jpeg",
+                    "size": 482113,
+                    "parsed_fields": {
+                      "company_name": "Northwind Supply LLC",
+                      "tax_id": "35-1234567"
+                    },
+                    "created_at": "2026-12-14T10:02:00.000Z"
+                  }
+                ],
+                "signature": {
+                  "signer_name": "Jordan Lee",
+                  "signed_at": "2026-12-14T10:05:00.000Z",
+                  "signed_ip": "203.0.113.7"
+                },
+                "submitted_at": "2026-12-14T10:06:00.000Z",
+                "reviewed_at": "2026-12-14T11:00:00.000Z",
+                "reviewed_by": "user_01JF0A1B2C",
+                "rejection_reason": null,
+                "company_id": "comp_01JF3D5H6J",
+                "created_at": "2026-12-14T10:00:00.000Z",
+                "updated_at": "2026-12-14T10:06:00.000Z"
+              }
+            }
+    "400":
+      $ref: ../components/responses/BadRequest.yaml
+    "401":
+      $ref: ../components/responses/Unauthorized.yaml
+    "403":
+      $ref: ../components/responses/AccessForbidden.yaml
+    "404":
+      $ref: ../components/responses/NotFound.yaml

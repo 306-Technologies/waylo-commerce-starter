@@ -4,6 +4,182 @@
  */
 
 export interface paths {
+    "/store/business-applications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Start an application
+         * @description Starts a draft application for a business account for the signed-in customer. Refused with `400` when the customer
+         *     already belongs to a company or has an application that is a draft or submitted; a rejected applicant can start again.
+         */
+        post: operations["storeCreateBusinessApplication"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/store/business-applications/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get my application
+         * @description The signed-in customer's latest application, with the documents to upload for its country and state.
+         */
+        get: operations["storeGetBusinessApplication"];
+        put?: never;
+        /**
+         * Update my application
+         * @description Changes the country, state or province, or the fields, while the application is a draft. Uploads for documents the new
+         *     location doesn't ask for are deleted.
+         */
+        post: operations["storeUpdateBusinessApplication"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/store/business-applications/me/documents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Upload a document
+         * @description Uploads one side of a document as a JPEG, PNG, WebP, HEIC or PDF up to 10 MB. It replaces an earlier upload of the
+         *     same document and side. The file is stored privately. Where the document can be read, its details fill the
+         *     application's empty fields, which the applicant can correct. Draft only.
+         */
+        post: operations["storeUploadApplicationDocument"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/store/business-applications/me/documents/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove a document
+         * @description Removes an upload. Draft only. Fields filled from it stay.
+         */
+        delete: operations["storeDeleteApplicationDocument"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/store/business-applications/me/documents/{id}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        /**
+         * Download a document
+         * @description The uploaded file, for the applicant's own application only.
+         */
+        get: operations["storeGetApplicationDocumentFile"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/store/business-applications/me/signature": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Sign my application
+         * @description Saves the applicant's signature, drawn as a PNG up to 1 MB, with their typed name. Signing again replaces it. Draft
+         *     only.
+         */
+        post: operations["storeSignBusinessApplication"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/store/business-applications/me/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Submit my application
+         * @description Sends the application for review. Refused with `400`, naming what is missing, without an upload of each side of every
+         *     required document, a signature, or the required fields. Emits `business-application.submitted`.
+         */
+        post: operations["storeSubmitBusinessApplication"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/store/document-requirements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the documents an applicant uploads
+         * @description The documents an applicant from this country, and state or province, uploads to apply for a business account: the
+         *     country's requirements, with the state or province's own added or replacing those with the same code. A state or
+         *     province without its own requirements gets the country's. Empty when the store sets none for the country.
+         */
+        get: operations["listStoreDocumentRequirements"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/store/b2b-settings": {
         parameters: {
             query?: never;
@@ -1544,13 +1720,86 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
-        /** @description The settings the storefront may read. Hints only. The server enforces every rule. */
-        StoreB2BSettings: {
-            /** @enum {string} */
-            "catalog.visibility": "public" | "login_to_see_prices" | "login_to_view";
-            /** @enum {string} */
-            "catalog.mode": "commerce" | "catalog_only";
-            "quote.enabled": boolean;
+        StoreCreateBusinessApplication: {
+            country_code: string;
+            /** @description ISO 3166-2, for example `us-in`. */
+            province_code?: string;
+        };
+        /**
+         * @description `draft` while the applicant uploads and edits, `submitted` once sent for review, then `approved` (the business account
+         *     exists) or `rejected`.
+         * @enum {string}
+         */
+        BusinessApplicationStatus: "draft" | "submitted" | "approved" | "rejected";
+        /**
+         * @description What the application says about the business, filled in from the uploaded documents where they can be read. The
+         *     applicant reviews and corrects them. All are optional while the application is a draft; submitting needs
+         *     `company_name`, `address_1`, `city`, `postal_code`, `contact_first_name` and `contact_last_name`.
+         */
+        BusinessApplicationFields: {
+            company_name?: string;
+            tax_id?: string;
+            license_number?: string;
+            /** Format: date */
+            license_expires_on?: string;
+            address_1?: string;
+            address_2?: string;
+            city?: string;
+            province?: string;
+            postal_code?: string;
+            phone?: string;
+            contact_first_name?: string;
+            contact_last_name?: string;
+        };
+        /** @description A document an applicant from the given country and state or province uploads. */
+        StoreDocumentRequirement: {
+            code: string;
+            name: string;
+            /** @description Upload the front and the back. */
+            needs_back: boolean;
+            /** @description The application can't be submitted without it. */
+            is_required: boolean;
+        };
+        /** @enum {string} */
+        ApplicationDocumentSide: "front" | "back";
+        /** @description An uploaded photo or scan of one side of a required or optional document. */
+        StoreApplicationDocument: {
+            id: string;
+            requirement_code: string;
+            /** @description The requirement's name when it was uploaded. */
+            requirement_name: string;
+            side: components["schemas"]["ApplicationDocumentSide"];
+            file_name: string;
+            mime_type: string;
+            /** @description Bytes. */
+            size: number;
+            /** Format: date-time */
+            created_at: string;
+        };
+        ApplicationSignature: {
+            signer_name: string;
+            /** Format: date-time */
+            signed_at: string;
+        };
+        /** @description The signed-in customer's application for a business account. */
+        StoreBusinessApplication: {
+            id: string;
+            status: components["schemas"]["BusinessApplicationStatus"];
+            country_code: string;
+            province_code: string | null;
+            fields: components["schemas"]["BusinessApplicationFields"];
+            /** @description The documents to upload for this country and state or province. */
+            requirements: components["schemas"]["StoreDocumentRequirement"][];
+            documents: components["schemas"]["StoreApplicationDocument"][];
+            /** @description Set once the applicant signs. `null` before. */
+            signature: components["schemas"]["ApplicationSignature"] | null;
+            rejection_reason: string | null;
+            /** Format: date-time */
+            submitted_at: string | null;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            updated_at: string;
         };
         /** @description Error body returned by every route. */
         Error: {
@@ -1560,6 +1809,20 @@ export interface components {
             message: string;
             /** @description Machine-readable reason code, when the route defines one. */
             code?: string;
+        };
+        /** @description Only while the application is a draft. Changing the country or state keeps uploads that still apply. */
+        StoreUpdateBusinessApplication: {
+            country_code?: string;
+            province_code?: string | null;
+            fields?: components["schemas"]["BusinessApplicationFields"];
+        };
+        /** @description The settings the storefront may read. Hints only. The server enforces every rule. */
+        StoreB2BSettings: {
+            /** @enum {string} */
+            "catalog.visibility": "public" | "login_to_see_prices" | "login_to_view";
+            /** @enum {string} */
+            "catalog.mode": "commerce" | "catalog_only";
+            "quote.enabled": boolean;
         };
         CompanyInput: {
             name: string;
@@ -2629,6 +2892,36 @@ export interface components {
                 "application/json": components["schemas"]["Error"];
             };
         };
+        /** @description The caller is not signed in, or the credentials are invalid. */
+        Unauthorized: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                /**
+                 * @example {
+                 *       "type": "unauthorized",
+                 *       "message": "Unauthorized"
+                 *     }
+                 */
+                "application/json": components["schemas"]["Error"];
+            };
+        };
+        /** @description Not found, or not visible to the caller. */
+        NotFound: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                /**
+                 * @example {
+                 *       "type": "not_found",
+                 *       "message": "Company address with id caddr_01JB2X7QC2 was not found"
+                 *     }
+                 */
+                "application/json": components["schemas"]["Error"];
+            };
+        };
         /** @description Invalid input, or a company rule was broken. Rule failures carry a `CompanyErrorCode`; schema validation failures carry no code. */
         CompanyBadRequest: {
             headers: {
@@ -2645,21 +2938,6 @@ export interface components {
                 "application/json": components["schemas"]["CompanyError"] | components["schemas"]["Error"];
             };
         };
-        /** @description The caller is not signed in, or the credentials are invalid. */
-        Unauthorized: {
-            headers: {
-                [name: string]: unknown;
-            };
-            content: {
-                /**
-                 * @example {
-                 *       "type": "unauthorized",
-                 *       "message": "Unauthorized"
-                 *     }
-                 */
-                "application/json": components["schemas"]["Error"];
-            };
-        };
         /** @description The caller's role lacks the permission, or only an owner may do this. */
         CompanyForbidden: {
             headers: {
@@ -2674,21 +2952,6 @@ export interface components {
                  *     }
                  */
                 "application/json": components["schemas"]["CompanyError"];
-            };
-        };
-        /** @description Not found, or not visible to the caller. */
-        NotFound: {
-            headers: {
-                [name: string]: unknown;
-            };
-            content: {
-                /**
-                 * @example {
-                 *       "type": "not_found",
-                 *       "message": "Company address with id caddr_01JB2X7QC2 was not found"
-                 *     }
-                 */
-                "application/json": components["schemas"]["Error"];
             };
         };
         /** @description Quotes are switched off, the caller's role lacks the permission, or `catalog.mode` is `catalog_only` (code `catalog_only`, from the catalog-only gate). */
@@ -2763,6 +3026,675 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    storeCreateBusinessApplication: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "country_code": "us",
+                 *       "province_code": "us-in"
+                 *     }
+                 */
+                "application/json": components["schemas"]["StoreCreateBusinessApplication"];
+            };
+        };
+        responses: {
+            /** @description The new draft. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "business_application": {
+                     *         "id": "bizapp_01JF3C1D2E",
+                     *         "status": "draft",
+                     *         "country_code": "us",
+                     *         "province_code": "us-in",
+                     *         "fields": {},
+                     *         "requirements": [
+                     *           {
+                     *             "code": "drivers_license",
+                     *             "name": "Driver's license",
+                     *             "needs_back": true,
+                     *             "is_required": true
+                     *           },
+                     *           {
+                     *             "code": "sales_tax_license",
+                     *             "name": "Sales tax license",
+                     *             "needs_back": false,
+                     *             "is_required": true
+                     *           },
+                     *           {
+                     *             "code": "tobacco_license",
+                     *             "name": "Tobacco license",
+                     *             "needs_back": false,
+                     *             "is_required": true
+                     *           }
+                     *         ],
+                     *         "documents": [],
+                     *         "signature": null,
+                     *         "rejection_reason": null,
+                     *         "submitted_at": null,
+                     *         "created_at": "2026-12-14T10:00:00.000Z",
+                     *         "updated_at": "2026-12-14T10:02:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        business_application: components["schemas"]["StoreBusinessApplication"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+        };
+    };
+    storeGetBusinessApplication: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The application. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "business_application": {
+                     *         "id": "bizapp_01JF3C1D2E",
+                     *         "status": "draft",
+                     *         "country_code": "us",
+                     *         "province_code": "us-in",
+                     *         "fields": {
+                     *           "company_name": "Northwind Supply LLC",
+                     *           "tax_id": "35-1234567",
+                     *           "address_1": "200 Market St",
+                     *           "city": "Indianapolis",
+                     *           "postal_code": "46204",
+                     *           "contact_first_name": "Jordan",
+                     *           "contact_last_name": "Lee"
+                     *         },
+                     *         "requirements": [
+                     *           {
+                     *             "code": "drivers_license",
+                     *             "name": "Driver's license",
+                     *             "needs_back": true,
+                     *             "is_required": true
+                     *           },
+                     *           {
+                     *             "code": "sales_tax_license",
+                     *             "name": "Sales tax license",
+                     *             "needs_back": false,
+                     *             "is_required": true
+                     *           },
+                     *           {
+                     *             "code": "tobacco_license",
+                     *             "name": "Tobacco license",
+                     *             "needs_back": false,
+                     *             "is_required": true
+                     *           }
+                     *         ],
+                     *         "documents": [
+                     *           {
+                     *             "id": "appdoc_01JF3C3F4G",
+                     *             "requirement_code": "sales_tax_license",
+                     *             "requirement_name": "Sales tax license",
+                     *             "side": "front",
+                     *             "file_name": "sales-tax.jpg",
+                     *             "mime_type": "image/jpeg",
+                     *             "size": 482113,
+                     *             "created_at": "2026-12-14T10:02:00.000Z"
+                     *           }
+                     *         ],
+                     *         "signature": null,
+                     *         "rejection_reason": null,
+                     *         "submitted_at": null,
+                     *         "created_at": "2026-12-14T10:00:00.000Z",
+                     *         "updated_at": "2026-12-14T10:02:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        business_application: components["schemas"]["StoreBusinessApplication"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    storeUpdateBusinessApplication: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "fields": {
+                 *         "company_name": "Northwind Supply LLC",
+                 *         "phone": "+1 317 555 0100"
+                 *       }
+                 *     }
+                 */
+                "application/json": components["schemas"]["StoreUpdateBusinessApplication"];
+            };
+        };
+        responses: {
+            /** @description The updated application. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "business_application": {
+                     *         "id": "bizapp_01JF3C1D2E",
+                     *         "status": "draft",
+                     *         "country_code": "us",
+                     *         "province_code": "us-in",
+                     *         "fields": {
+                     *           "company_name": "Northwind Supply LLC",
+                     *           "tax_id": "35-1234567",
+                     *           "address_1": "200 Market St",
+                     *           "city": "Indianapolis",
+                     *           "postal_code": "46204",
+                     *           "contact_first_name": "Jordan",
+                     *           "contact_last_name": "Lee"
+                     *         },
+                     *         "requirements": [
+                     *           {
+                     *             "code": "drivers_license",
+                     *             "name": "Driver's license",
+                     *             "needs_back": true,
+                     *             "is_required": true
+                     *           },
+                     *           {
+                     *             "code": "sales_tax_license",
+                     *             "name": "Sales tax license",
+                     *             "needs_back": false,
+                     *             "is_required": true
+                     *           },
+                     *           {
+                     *             "code": "tobacco_license",
+                     *             "name": "Tobacco license",
+                     *             "needs_back": false,
+                     *             "is_required": true
+                     *           }
+                     *         ],
+                     *         "documents": [
+                     *           {
+                     *             "id": "appdoc_01JF3C3F4G",
+                     *             "requirement_code": "sales_tax_license",
+                     *             "requirement_name": "Sales tax license",
+                     *             "side": "front",
+                     *             "file_name": "sales-tax.jpg",
+                     *             "mime_type": "image/jpeg",
+                     *             "size": 482113,
+                     *             "created_at": "2026-12-14T10:02:00.000Z"
+                     *           }
+                     *         ],
+                     *         "signature": null,
+                     *         "rejection_reason": null,
+                     *         "submitted_at": null,
+                     *         "created_at": "2026-12-14T10:00:00.000Z",
+                     *         "updated_at": "2026-12-14T10:02:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        business_application: components["schemas"]["StoreBusinessApplication"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    storeUploadApplicationDocument: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "file": "(binary)",
+                 *       "requirement_code": "sales_tax_license",
+                 *       "side": "front"
+                 *     }
+                 */
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                    /** @description One of the application's `requirements`. */
+                    requirement_code: string;
+                    side: components["schemas"]["ApplicationDocumentSide"];
+                };
+            };
+        };
+        responses: {
+            /** @description The application with the new document and any fields read from it. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "business_application": {
+                     *         "id": "bizapp_01JF3C1D2E",
+                     *         "status": "draft",
+                     *         "country_code": "us",
+                     *         "province_code": "us-in",
+                     *         "fields": {
+                     *           "company_name": "Northwind Supply LLC",
+                     *           "tax_id": "35-1234567",
+                     *           "address_1": "200 Market St",
+                     *           "city": "Indianapolis",
+                     *           "postal_code": "46204",
+                     *           "contact_first_name": "Jordan",
+                     *           "contact_last_name": "Lee"
+                     *         },
+                     *         "requirements": [
+                     *           {
+                     *             "code": "drivers_license",
+                     *             "name": "Driver's license",
+                     *             "needs_back": true,
+                     *             "is_required": true
+                     *           },
+                     *           {
+                     *             "code": "sales_tax_license",
+                     *             "name": "Sales tax license",
+                     *             "needs_back": false,
+                     *             "is_required": true
+                     *           },
+                     *           {
+                     *             "code": "tobacco_license",
+                     *             "name": "Tobacco license",
+                     *             "needs_back": false,
+                     *             "is_required": true
+                     *           }
+                     *         ],
+                     *         "documents": [
+                     *           {
+                     *             "id": "appdoc_01JF3C3F4G",
+                     *             "requirement_code": "sales_tax_license",
+                     *             "requirement_name": "Sales tax license",
+                     *             "side": "front",
+                     *             "file_name": "sales-tax.jpg",
+                     *             "mime_type": "image/jpeg",
+                     *             "size": 482113,
+                     *             "created_at": "2026-12-14T10:02:00.000Z"
+                     *           }
+                     *         ],
+                     *         "signature": null,
+                     *         "rejection_reason": null,
+                     *         "submitted_at": null,
+                     *         "created_at": "2026-12-14T10:00:00.000Z",
+                     *         "updated_at": "2026-12-14T10:02:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        business_application: components["schemas"]["StoreBusinessApplication"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    storeDeleteApplicationDocument: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The application without the document. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "business_application": {
+                     *         "id": "bizapp_01JF3C1D2E",
+                     *         "status": "draft",
+                     *         "country_code": "us",
+                     *         "province_code": "us-in",
+                     *         "fields": {
+                     *           "company_name": "Northwind Supply LLC",
+                     *           "tax_id": "35-1234567",
+                     *           "address_1": "200 Market St",
+                     *           "city": "Indianapolis",
+                     *           "postal_code": "46204",
+                     *           "contact_first_name": "Jordan",
+                     *           "contact_last_name": "Lee"
+                     *         },
+                     *         "requirements": [
+                     *           {
+                     *             "code": "drivers_license",
+                     *             "name": "Driver's license",
+                     *             "needs_back": true,
+                     *             "is_required": true
+                     *           },
+                     *           {
+                     *             "code": "sales_tax_license",
+                     *             "name": "Sales tax license",
+                     *             "needs_back": false,
+                     *             "is_required": true
+                     *           },
+                     *           {
+                     *             "code": "tobacco_license",
+                     *             "name": "Tobacco license",
+                     *             "needs_back": false,
+                     *             "is_required": true
+                     *           }
+                     *         ],
+                     *         "documents": [],
+                     *         "signature": null,
+                     *         "rejection_reason": null,
+                     *         "submitted_at": null,
+                     *         "created_at": "2026-12-14T10:00:00.000Z",
+                     *         "updated_at": "2026-12-14T10:02:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        business_application: components["schemas"]["StoreBusinessApplication"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    storeGetApplicationDocumentFile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The file as uploaded. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /** @example (the uploaded bytes) */
+                    "application/octet-stream": string;
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    storeSignBusinessApplication: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "file": "(binary)",
+                 *       "signer_name": "Jordan Lee"
+                 *     }
+                 */
+                "multipart/form-data": {
+                    /**
+                     * Format: binary
+                     * @description The drawn signature, PNG.
+                     */
+                    file: string;
+                    signer_name: string;
+                };
+            };
+        };
+        responses: {
+            /** @description The signed application. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "business_application": {
+                     *         "id": "bizapp_01JF3C1D2E",
+                     *         "status": "draft",
+                     *         "country_code": "us",
+                     *         "province_code": "us-in",
+                     *         "fields": {
+                     *           "company_name": "Northwind Supply LLC",
+                     *           "tax_id": "35-1234567",
+                     *           "address_1": "200 Market St",
+                     *           "city": "Indianapolis",
+                     *           "postal_code": "46204",
+                     *           "contact_first_name": "Jordan",
+                     *           "contact_last_name": "Lee"
+                     *         },
+                     *         "requirements": [
+                     *           {
+                     *             "code": "drivers_license",
+                     *             "name": "Driver's license",
+                     *             "needs_back": true,
+                     *             "is_required": true
+                     *           },
+                     *           {
+                     *             "code": "sales_tax_license",
+                     *             "name": "Sales tax license",
+                     *             "needs_back": false,
+                     *             "is_required": true
+                     *           },
+                     *           {
+                     *             "code": "tobacco_license",
+                     *             "name": "Tobacco license",
+                     *             "needs_back": false,
+                     *             "is_required": true
+                     *           }
+                     *         ],
+                     *         "documents": [
+                     *           {
+                     *             "id": "appdoc_01JF3C3F4G",
+                     *             "requirement_code": "sales_tax_license",
+                     *             "requirement_name": "Sales tax license",
+                     *             "side": "front",
+                     *             "file_name": "sales-tax.jpg",
+                     *             "mime_type": "image/jpeg",
+                     *             "size": 482113,
+                     *             "created_at": "2026-12-14T10:02:00.000Z"
+                     *           }
+                     *         ],
+                     *         "signature": {
+                     *           "signer_name": "Jordan Lee",
+                     *           "signed_at": "2026-12-14T10:05:00.000Z"
+                     *         },
+                     *         "rejection_reason": null,
+                     *         "submitted_at": null,
+                     *         "created_at": "2026-12-14T10:00:00.000Z",
+                     *         "updated_at": "2026-12-14T10:02:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        business_application: components["schemas"]["StoreBusinessApplication"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    storeSubmitBusinessApplication: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The submitted application. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "business_application": {
+                     *         "id": "bizapp_01JF3C1D2E",
+                     *         "status": "submitted",
+                     *         "country_code": "us",
+                     *         "province_code": "us-in",
+                     *         "fields": {
+                     *           "company_name": "Northwind Supply LLC",
+                     *           "tax_id": "35-1234567",
+                     *           "address_1": "200 Market St",
+                     *           "city": "Indianapolis",
+                     *           "postal_code": "46204",
+                     *           "contact_first_name": "Jordan",
+                     *           "contact_last_name": "Lee"
+                     *         },
+                     *         "requirements": [
+                     *           {
+                     *             "code": "drivers_license",
+                     *             "name": "Driver's license",
+                     *             "needs_back": true,
+                     *             "is_required": true
+                     *           },
+                     *           {
+                     *             "code": "sales_tax_license",
+                     *             "name": "Sales tax license",
+                     *             "needs_back": false,
+                     *             "is_required": true
+                     *           },
+                     *           {
+                     *             "code": "tobacco_license",
+                     *             "name": "Tobacco license",
+                     *             "needs_back": false,
+                     *             "is_required": true
+                     *           }
+                     *         ],
+                     *         "documents": [
+                     *           {
+                     *             "id": "appdoc_01JF3C3F4G",
+                     *             "requirement_code": "sales_tax_license",
+                     *             "requirement_name": "Sales tax license",
+                     *             "side": "front",
+                     *             "file_name": "sales-tax.jpg",
+                     *             "mime_type": "image/jpeg",
+                     *             "size": 482113,
+                     *             "created_at": "2026-12-14T10:02:00.000Z"
+                     *           }
+                     *         ],
+                     *         "signature": {
+                     *           "signer_name": "Jordan Lee",
+                     *           "signed_at": "2026-12-14T10:05:00.000Z"
+                     *         },
+                     *         "rejection_reason": null,
+                     *         "submitted_at": "2026-12-14T10:06:00.000Z",
+                     *         "created_at": "2026-12-14T10:00:00.000Z",
+                     *         "updated_at": "2026-12-14T10:02:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        business_application: components["schemas"]["StoreBusinessApplication"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    listStoreDocumentRequirements: {
+        parameters: {
+            query: {
+                country_code: string;
+                /** @description ISO 3166-2 code of the state or province, for example `us-in`. */
+                province_code?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Required documents first, then optional ones, each by name. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "document_requirements": [
+                     *         {
+                     *           "code": "sales_tax_license",
+                     *           "name": "Sales tax license",
+                     *           "needs_back": false,
+                     *           "is_required": true
+                     *         },
+                     *         {
+                     *           "code": "tobacco_license",
+                     *           "name": "Tobacco license",
+                     *           "needs_back": false,
+                     *           "is_required": true
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": {
+                        document_requirements: components["schemas"]["StoreDocumentRequirement"][];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+        };
+    };
     getStoreB2BSettings: {
         parameters: {
             query?: never;

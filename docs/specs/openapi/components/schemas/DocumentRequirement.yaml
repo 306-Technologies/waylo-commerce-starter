@@ -1,0 +1,27 @@
+type: object
+description: A document an applicant uploads to apply for a business account, set on a country or a state or province.
+additionalProperties: false
+required: [id, document_region_id, code, name, needs_back, is_required, created_at, updated_at]
+properties:
+  id:
+    type: string
+  document_region_id:
+    type: string
+  code:
+    type: string
+    description: Identifies the document across a country and its regions. A region's requirement with the same code as one of its country's replaces it there.
+  name:
+    type: string
+    description: Shown to the applicant, for example "Sales tax license".
+  needs_back:
+    type: boolean
+    description: The applicant uploads the front and the back, as for a driver's license.
+  is_required:
+    type: boolean
+    description: An application can't be submitted without it. Optional documents can be skipped.
+  created_at:
+    type: string
+    format: date-time
+  updated_at:
+    type: string
+    format: date-time

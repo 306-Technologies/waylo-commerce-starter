@@ -1,7 +1,12 @@
 {
   "name": "@waylo-commerce/data-sync",
   "version": "0.0.0",
-  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/306-Technologies/waylo-commerce-starter.git",
+    "directory": "plugins/data-sync"
+  },
   "description": "Inbound bulk data APIs for products, prices, customer groups and stock, keyed by source system IDs",
   "files": [
     ".medusa/server",
@@ -59,5 +64,9 @@
   },
   "engines": {
     "node": ">=22.22.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

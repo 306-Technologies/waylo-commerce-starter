@@ -1,7 +1,12 @@
 {
   "name": "@waylo-commerce/catalog-rules",
   "version": "0.0.0",
-  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/306-Technologies/waylo-commerce-starter.git",
+    "directory": "plugins/catalog-rules"
+  },
   "description": "Minimum order quantities and case increments per product variant, and the gated and catalog-only store modes",
   "files": [
     ".medusa/server",
@@ -87,5 +92,9 @@
   },
   "engines": {
     "node": ">=22.22.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

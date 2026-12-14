@@ -6,7 +6,7 @@ test("takes the folder, keeps its own flags and passes the rest to setup", () =>
   assert.deepEqual(parseArgs(["my-store", "--docker", "--email", "a@b.co", "--branch", "next"]), {
     directory: "my-store",
     branch: "next",
-    repo: "306-Technologies/waylo-commerce",
+    repo: "306-Technologies/waylo-commerce-starter",
     setupArgs: ["--docker", "--email", "a@b.co"],
   })
   assert.equal(parseArgs(["--docker"]).directory, "")

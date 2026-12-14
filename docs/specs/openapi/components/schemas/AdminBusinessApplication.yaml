@@ -1,0 +1,64 @@
+type: object
+description: An application for a business account, with its documents and signature.
+additionalProperties: false
+required: [id, status, customer_id, email, country_code, province_code, fields, requirements, documents, signature, submitted_at, reviewed_at, reviewed_by, rejection_reason, company_id, created_at, updated_at]
+properties:
+  id:
+    type: string
+  status:
+    $ref: ./BusinessApplicationStatus.yaml
+  customer_id:
+    type: string
+  email:
+    type: string
+  country_code:
+    type: string
+  province_code:
+    type:
+      - string
+      - "null"
+  fields:
+    $ref: ./BusinessApplicationFields.yaml
+  requirements:
+    type: array
+    description: The documents its country and state ask for now.
+    items:
+      $ref: ./StoreDocumentRequirement.yaml
+  documents:
+    type: array
+    items:
+      $ref: ./AdminApplicationDocument.yaml
+  signature:
+    oneOf:
+      - $ref: ./AdminApplicationSignature.yaml
+      - type: "null"
+  submitted_at:
+    type:
+      - string
+      - "null"
+    format: date-time
+  reviewed_at:
+    type:
+      - string
+      - "null"
+    format: date-time
+  reviewed_by:
+    type:
+      - string
+      - "null"
+    description: The admin user who approved or rejected it.
+  rejection_reason:
+    type:
+      - string
+      - "null"
+  company_id:
+    type:
+      - string
+      - "null"
+    description: The business account created on approval.
+  created_at:
+    type: string
+    format: date-time
+  updated_at:
+    type: string
+    format: date-time

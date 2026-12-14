@@ -37,6 +37,7 @@ export const CORE_PLUGINS = [
   "@waylo-commerce/product-lists",
   "@waylo-commerce/scheduled-orders",
   "@waylo-commerce/analytics",
+  "@waylo-commerce/business-applications",
 ] as const
 
 // Resolved from this package, not the project, so a core plugin loads even

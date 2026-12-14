@@ -1,0 +1,33 @@
+type: object
+description: |
+  Where a set of document requirements applies, modeled on Medusa's tax regions: a country, or a state or province under
+  its country (`parent_id`). A state or province gets its country's requirements plus its own.
+additionalProperties: false
+required: [id, country_code, province_code, parent_id, requirements, created_at, updated_at]
+properties:
+  id:
+    type: string
+  country_code:
+    type: string
+    description: ISO 3166-1 alpha-2, lower case.
+  province_code:
+    type:
+      - string
+      - "null"
+    description: ISO 3166-2 subdivision code, lower case, for a state or province. `null` for a country.
+  parent_id:
+    type:
+      - string
+      - "null"
+    description: The country's document region, for a state or province. `null` for a country.
+  requirements:
+    type: array
+    description: This region's own requirements, by name. A state or province's list doesn't repeat its country's.
+    items:
+      $ref: ./DocumentRequirement.yaml
+  created_at:
+    type: string
+    format: date-time
+  updated_at:
+    type: string
+    format: date-time

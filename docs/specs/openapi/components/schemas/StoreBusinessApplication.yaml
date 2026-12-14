@@ -1,0 +1,46 @@
+type: object
+description: The signed-in customer's application for a business account.
+additionalProperties: false
+required: [id, status, country_code, province_code, fields, requirements, documents, signature, rejection_reason, submitted_at, created_at, updated_at]
+properties:
+  id:
+    type: string
+  status:
+    $ref: ./BusinessApplicationStatus.yaml
+  country_code:
+    type: string
+  province_code:
+    type:
+      - string
+      - "null"
+  fields:
+    $ref: ./BusinessApplicationFields.yaml
+  requirements:
+    type: array
+    description: The documents to upload for this country and state or province.
+    items:
+      $ref: ./StoreDocumentRequirement.yaml
+  documents:
+    type: array
+    items:
+      $ref: ./StoreApplicationDocument.yaml
+  signature:
+    description: Set once the applicant signs. `null` before.
+    oneOf:
+      - $ref: ./ApplicationSignature.yaml
+      - type: "null"
+  rejection_reason:
+    type:
+      - string
+      - "null"
+  submitted_at:
+    type:
+      - string
+      - "null"
+    format: date-time
+  created_at:
+    type: string
+    format: date-time
+  updated_at:
+    type: string
+    format: date-time

@@ -1,0 +1,112 @@
+get:
+  tags: [Business Applications]
+  operationId: listAdminBusinessApplications
+  summary: List business applications
+  description: |
+    Applications for a business account, most recently submitted first. Drafts are left out unless asked for. Needs `business_applications:view`.
+  security:
+    - jwt_token: []
+    - cookie_auth: []
+    - secret_api_key: []
+  parameters:
+    - name: status
+      in: query
+      description: Only these statuses. Without it, every status but `draft`.
+      schema:
+        type: array
+        items:
+          $ref: ../components/schemas/BusinessApplicationStatus.yaml
+    - name: limit
+      in: query
+      schema:
+        type: integer
+        default: 20
+    - name: offset
+      in: query
+      schema:
+        type: integer
+        default: 0
+  responses:
+    "200":
+      description: Applications.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [business_applications, count, limit, offset]
+            properties:
+              business_applications:
+                type: array
+                items:
+                  $ref: ../components/schemas/AdminBusinessApplication.yaml
+              count:
+                type: integer
+              limit:
+                type: integer
+              offset:
+                type: integer
+          example:
+            {
+              "business_applications": [
+                {
+                  "id": "bizapp_01JF3C1D2E",
+                  "status": "submitted",
+                  "customer_id": "cus_01JF3B9Z8Y",
+                  "email": "jordan@northwind.example",
+                  "country_code": "us",
+                  "province_code": "us-in",
+                  "fields": {
+                    "company_name": "Northwind Supply LLC",
+                    "tax_id": "35-1234567",
+                    "address_1": "200 Market St",
+                    "city": "Indianapolis",
+                    "postal_code": "46204",
+                    "contact_first_name": "Jordan",
+                    "contact_last_name": "Lee"
+                  },
+                  "requirements": [
+                    {
+                      "code": "sales_tax_license",
+                      "name": "Sales tax license",
+                      "needs_back": false,
+                      "is_required": true
+                    }
+                  ],
+                  "documents": [
+                    {
+                      "id": "appdoc_01JF3C3F4G",
+                      "requirement_code": "sales_tax_license",
+                      "requirement_name": "Sales tax license",
+                      "side": "front",
+                      "file_name": "sales-tax.jpg",
+                      "mime_type": "image/jpeg",
+                      "size": 482113,
+                      "parsed_fields": {
+                        "company_name": "Northwind Supply LLC",
+                        "tax_id": "35-1234567"
+                      },
+                      "created_at": "2026-12-14T10:02:00.000Z"
+                    }
+                  ],
+                  "signature": {
+                    "signer_name": "Jordan Lee",
+                    "signed_at": "2026-12-14T10:05:00.000Z",
+                    "signed_ip": "203.0.113.7"
+                  },
+                  "submitted_at": "2026-12-14T10:06:00.000Z",
+                  "reviewed_at": null,
+                  "reviewed_by": null,
+                  "rejection_reason": null,
+                  "company_id": null,
+                  "created_at": "2026-12-14T10:00:00.000Z",
+                  "updated_at": "2026-12-14T10:06:00.000Z"
+                }
+              ],
+              "count": 1,
+              "limit": 20,
+              "offset": 0
+            }
+    "401":
+      $ref: ../components/responses/Unauthorized.yaml
+    "403":
+      $ref: ../components/responses/AccessForbidden.yaml

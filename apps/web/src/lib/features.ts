@@ -15,6 +15,7 @@
 // - productLists: named and shared product lists, from the `product-lists` plugin.
 // - scheduledOrders: carts ordered later, once or on repeat, from the `scheduled-orders` plugin.
 // - invites: company employee invites by email, from the `company` plugin.
+// - businessApplications: apply for a business account with documents, from the `business-applications` plugin.
 // - freeShipping: the free-shipping progress route (not planned for Phase 1).
 export const FEATURES = {
   quotes: true,
@@ -27,4 +28,5 @@ export const FEATURES = {
   scheduledOrders: true,
   freeShipping: false,
   invites: true,
+  businessApplications: true,
 } as const

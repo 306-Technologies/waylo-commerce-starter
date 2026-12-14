@@ -1,4 +1,4 @@
-export const REPO = "306-Technologies/waylo-commerce"
+export const REPO = "306-Technologies/waylo-commerce-starter"
 
 const OWN_FLAGS = new Set(["--branch", "--repo"])
 

@@ -1,0 +1,45 @@
+get:
+  tags: [Business Applications]
+  operationId: listStoreDocumentRequirements
+  summary: List the documents an applicant uploads
+  description: |
+    The documents an applicant from this country, and state or province, uploads to apply for a business account: the
+    country's requirements, with the state or province's own added or replacing those with the same code. A state or
+    province without its own requirements gets the country's. Empty when the store sets none for the country.
+  security:
+    - publishable_api_key: []
+  parameters:
+    - name: country_code
+      in: query
+      required: true
+      schema:
+        type: string
+        minLength: 2
+        maxLength: 2
+    - name: province_code
+      in: query
+      description: ISO 3166-2 code of the state or province, for example `us-in`.
+      schema:
+        type: string
+  responses:
+    "200":
+      description: Required documents first, then optional ones, each by name.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [document_requirements]
+            properties:
+              document_requirements:
+                type: array
+                items:
+                  $ref: ../components/schemas/StoreDocumentRequirement.yaml
+          example:
+            {
+              "document_requirements": [
+                { "code": "sales_tax_license", "name": "Sales tax license", "needs_back": false, "is_required": true },
+                { "code": "tobacco_license", "name": "Tobacco license", "needs_back": false, "is_required": true }
+              ]
+            }
+    "400":
+      $ref: ../components/responses/BadRequest.yaml

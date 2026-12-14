@@ -11,6 +11,8 @@ servers:
         default: http://localhost:9000
         description: Backend URL. Local development runs on http://localhost:9000.
 tags:
+  - name: Business Applications
+    description: Apply for a business account by uploading documents. The documents depend on the applicant's country and state or province.
   - name: B2B Settings
     description: Tenant B2B settings the storefront needs for UI hints.
   - name: Companies
@@ -191,6 +193,22 @@ tags:
       Invoices of the buyer's orders. Callers see the invoices of orders they placed. With `view_company_orders`
       they also see those of their company's orders. Anything else is 404.
 paths:
+  /store/business-applications:
+    $ref: ./business-applications/store-business-applications.yaml
+  /store/business-applications/me:
+    $ref: ./business-applications/store-business-applications-me.yaml
+  /store/business-applications/me/documents:
+    $ref: ./business-applications/store-business-applications-me-documents.yaml
+  /store/business-applications/me/documents/{id}:
+    $ref: ./business-applications/store-business-applications-me-documents-id.yaml
+  /store/business-applications/me/documents/{id}/file:
+    $ref: ./business-applications/store-business-applications-me-documents-id-file.yaml
+  /store/business-applications/me/signature:
+    $ref: ./business-applications/store-business-applications-me-signature.yaml
+  /store/business-applications/me/submit:
+    $ref: ./business-applications/store-business-applications-me-submit.yaml
+  /store/document-requirements:
+    $ref: ./business-applications/store-document-requirements.yaml
   /store/b2b-settings:
     $ref: ./b2b-settings/store-b2b-settings.yaml
   /store/companies:

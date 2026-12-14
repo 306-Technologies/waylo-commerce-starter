@@ -267,6 +267,24 @@ export const ACCESS_AREAS: AccessArea[] = [
     ),
   },
   {
+    key: "business_applications",
+    label: "Business applications",
+    group: "B2B",
+    description: "Applications for a business account, with their documents and signature. Approving creates the company",
+    pages: ["/business-applications*"],
+    // Includes the applications table's columns and saved views.
+    routes: [...routes("business-applications"), "/admin/views/business-applications*"],
+  },
+  {
+    key: "document_requirements",
+    label: "Document requirements",
+    group: "General settings",
+    description: "Documents a business uploads to apply for an account, per country and state or province",
+    pages: ["/settings/document-requirements*"],
+    // Includes the document requirements table's columns and saved views.
+    routes: [...routes("document-regions", "document-requirements"), "/admin/views/document-regions*"],
+  },
+  {
     key: "tax_rules",
     label: "Tax rules",
     group: "General settings",

@@ -1,6 +1,6 @@
 import type { BaseLayoutProps } from "fumadocs-ui/layouts/shared"
 
-export const gitHubUrl = "https://github.com/306-Technologies/waylo-commerce"
+export const gitHubUrl = "https://github.com/306-Technologies/waylo-commerce-starter"
 
 export function baseOptions(): BaseLayoutProps {
   return {

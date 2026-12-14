@@ -1,7 +1,12 @@
 {
   "name": "@waylo-commerce/saved-carts",
   "version": "0.0.0",
-  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/306-Technologies/waylo-commerce-starter.git",
+    "directory": "plugins/saved-carts"
+  },
   "description": "Saved carts: named carts a buyer checks out later, shared with their company",
   "files": [
     ".medusa/server",
@@ -82,5 +87,9 @@
   },
   "engines": {
     "node": ">=22.22.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

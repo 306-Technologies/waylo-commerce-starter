@@ -1,7 +1,12 @@
 {
   "name": "@waylo-commerce/preset",
   "version": "0.0.0",
-  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/306-Technologies/waylo-commerce-starter.git",
+    "directory": "packages/preset"
+  },
   "description": "Installs and registers every Waylo Commerce core plugin",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -43,7 +48,8 @@
     "@waylo-commerce/saved-carts": "workspace:*",
     "@waylo-commerce/product-lists": "workspace:*",
     "@waylo-commerce/scheduled-orders": "workspace:*",
-    "@waylo-commerce/analytics": "workspace:*"
+    "@waylo-commerce/analytics": "workspace:*",
+    "@waylo-commerce/business-applications": "workspace:*"
   },
   "devDependencies": {
     "@medusajs/framework": "2.22.0",
@@ -53,5 +59,9 @@
   },
   "peerDependencies": {
     "@medusajs/framework": "2.22.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

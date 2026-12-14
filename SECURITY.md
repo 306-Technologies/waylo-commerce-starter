@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Report it privately through [GitHub private reporting](https://github.com/306-Technologies/waylo-commerce/security/advisories/new). Don't open a public issue, discussion, or PR.
+Report it privately through [GitHub private reporting](https://github.com/306-Technologies/waylo-commerce-starter/security/advisories/new). Don't open a public issue, discussion, or PR.
 
 Include what you can:
 

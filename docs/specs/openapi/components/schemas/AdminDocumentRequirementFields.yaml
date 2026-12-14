@@ -1,0 +1,18 @@
+type: object
+additionalProperties: false
+required: [code, name, needs_back, is_required]
+properties:
+  code:
+    type: string
+    minLength: 1
+    maxLength: 60
+    pattern: "^[a-z0-9_]+$"
+    description: Lower case letters, digits and underscores, for example `sales_tax_license`. Unique within the region.
+  name:
+    type: string
+    minLength: 1
+    maxLength: 120
+  needs_back:
+    type: boolean
+  is_required:
+    type: boolean

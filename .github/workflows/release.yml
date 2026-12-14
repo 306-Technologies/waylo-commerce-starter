@@ -1,0 +1,108 @@
+name: Release
+
+# Versions are cut here and published from the public starter, the copy "Publish starter" keeps in step with this
+# repo: npm provenance needs a public source repo. In this repo, pending changesets open the "Version packages" PR.
+# In the starter, every push publishes the versions npm doesn't have yet. Run by hand in the starter to publish a
+# snapshot of a branch under the `next` tag for testing.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  version:
+    name: Version packages PR
+    if: github.event_name == 'push' && github.repository == '306-Technologies/waylo-commerce'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: changesets/action@v1
+        with:
+          version: pnpm changeset version
+          title: "chore: version packages"
+          commit: "chore: version packages"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  publish:
+    name: Publish to npm
+    if: github.event_name == 'push' && github.repository == '306-Technologies/waylo-commerce-starter'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      # Pending changesets mean the "Version packages" PR hasn't been merged yet, so these versions aren't a release.
+      - name: Check this is a release
+        id: release
+        run: |
+          pending=$(find .changeset -name '*.md' ! -name README.md | wc -l)
+          if [ -z "$NPM_TOKEN" ] || [ "$pending" -gt 0 ]; then
+            echo "Not publishing: NPM_TOKEN set: $([ -n "$NPM_TOKEN" ] && echo yes || echo no), pending changesets: $pending"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: pnpm/action-setup@v4
+        if: steps.release.outputs.ready == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.release.outputs.ready == 'true'
+        with:
+          node-version: 22
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - if: steps.release.outputs.ready == 'true'
+        run: pnpm install --frozen-lockfile
+      - name: Build the published packages
+        if: steps.release.outputs.ready == 'true'
+        run: pnpm turbo run build --filter=@waylo-commerce/preset... --filter=@waylo-commerce/ui
+      - name: Publish the versions npm doesn't have yet
+        if: steps.release.outputs.ready == 'true'
+        run: pnpm changeset publish --no-git-tag
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_PROVENANCE: true
+
+  snapshot:
+    name: Snapshot under the next tag
+    if: github.event_name == 'workflow_dispatch' && github.repository == '306-Technologies/waylo-commerce-starter'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm turbo run build --filter=@waylo-commerce/preset... --filter=@waylo-commerce/ui
+      - name: Version as 0.0.0-next-<timestamp>
+        run: pnpm changeset version --snapshot next
+      # Never publish a snapshot without a tag, or it becomes `latest`.
+      - run: pnpm changeset publish --tag next --no-git-tag
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_PROVENANCE: true

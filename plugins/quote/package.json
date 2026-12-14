@@ -1,7 +1,12 @@
 {
   "name": "@waylo-commerce/quote",
   "version": "0.0.0",
-  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/306-Technologies/waylo-commerce-starter.git",
+    "directory": "plugins/quote"
+  },
   "description": "Buyer quotes over native draft orders, with merchant edits and messages",
   "files": [
     ".medusa/server",
@@ -91,5 +96,9 @@
   },
   "engines": {
     "node": ">=22.22.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

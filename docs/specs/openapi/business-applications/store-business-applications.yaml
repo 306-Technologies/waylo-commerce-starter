@@ -1,0 +1,71 @@
+post:
+  tags: [Business Applications]
+  operationId: storeCreateBusinessApplication
+  summary: Start an application
+  description: |
+    Starts a draft application for a business account for the signed-in customer. Refused with `400` when the customer
+    already belongs to a company or has an application that is a draft or submitted; a rejected applicant can start again.
+  security:
+    - publishable_api_key: []
+      jwt_token: []
+    - publishable_api_key: []
+      cookie_auth: []
+  x-waylo-permission: none
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/schemas/StoreCreateBusinessApplication.yaml
+        example: {"country_code": "us", "province_code": "us-in"}
+  responses:
+    "201":
+      description: The new draft.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [business_application]
+            properties:
+              business_application:
+                $ref: ../components/schemas/StoreBusinessApplication.yaml
+          example:
+            {
+              "business_application": {
+                "id": "bizapp_01JF3C1D2E",
+                "status": "draft",
+                "country_code": "us",
+                "province_code": "us-in",
+                "fields": {},
+                "requirements": [
+                  {
+                    "code": "drivers_license",
+                    "name": "Driver's license",
+                    "needs_back": true,
+                    "is_required": true
+                  },
+                  {
+                    "code": "sales_tax_license",
+                    "name": "Sales tax license",
+                    "needs_back": false,
+                    "is_required": true
+                  },
+                  {
+                    "code": "tobacco_license",
+                    "name": "Tobacco license",
+                    "needs_back": false,
+                    "is_required": true
+                  }
+                ],
+                "documents": [],
+                "signature": null,
+                "rejection_reason": null,
+                "submitted_at": null,
+                "created_at": "2026-12-14T10:00:00.000Z",
+                "updated_at": "2026-12-14T10:02:00.000Z"
+              }
+            }
+    "400":
+      $ref: ../components/responses/BadRequest.yaml
+    "401":
+      $ref: ../components/responses/Unauthorized.yaml

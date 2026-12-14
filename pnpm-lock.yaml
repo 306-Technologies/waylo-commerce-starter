@@ -149,6 +149,9 @@ importers:
       '@waylo-commerce/approval':
         specifier: workspace:*
         version: link:../../plugins/approval
+      '@waylo-commerce/business-applications':
+        specifier: workspace:*
+        version: link:../../plugins/business-applications
       '@waylo-commerce/catalog-rules':
         specifier: workspace:*
         version: link:../../plugins/catalog-rules
@@ -677,6 +680,9 @@ importers:
       '@waylo-commerce/b2b-settings':
         specifier: workspace:*
         version: link:../../plugins/b2b-settings
+      '@waylo-commerce/business-applications':
+        specifier: workspace:*
+        version: link:../../plugins/business-applications
       '@waylo-commerce/catalog-rules':
         specifier: workspace:*
         version: link:../../plugins/catalog-rules
@@ -1283,6 +1289,112 @@ importers:
       typescript:
         specifier: 5.9.2
         version: 5.9.2
+
+  plugins/business-applications:
+    dependencies:
+      '@waylo-commerce/admin-ui':
+        specifier: workspace:*
+        version: link:../../packages/admin-ui
+      '@waylo-commerce/company':
+        specifier: workspace:*
+        version: link:../company
+      '@waylo-commerce/types':
+        specifier: workspace:*
+        version: link:../../packages/types
+      '@waylo-commerce/utils':
+        specifier: workspace:*
+        version: link:../../packages/utils
+      multer:
+        specifier: 2.4.0
+        version: 2.4.0
+    devDependencies:
+      '@hookform/resolvers':
+        specifier: 5.5.7
+        version: 5.5.7(ajv-formats@3.0.1)(ajv@8.20.0)(react-hook-form@7.83.0)(zod@4.2.0)
+      '@medusajs/admin-sdk':
+        specifier: 2.22.0
+        version: 2.22.0
+      '@medusajs/cli':
+        specifier: 2.22.0
+        version: 2.22.0(@types/node@20.19.43)
+      '@medusajs/dashboard':
+        specifier: 2.22.0
+        version: 2.22.0(@types/react-dom@19.0.5)(@types/react@19.0.5)(ajv-formats@3.0.1)(ajv@8.20.0)(typescript@5.9.2)
+      '@medusajs/eslint-plugin':
+        specifier: 2.22.0
+        version: 2.22.0(eslint@9.39.5)(typescript@5.9.2)
+      '@medusajs/framework':
+        specifier: 2.22.0
+        version: 2.22.0(@medusajs/cli@2.22.0)(@types/node@20.19.43)(zod@4.2.0)
+      '@medusajs/icons':
+        specifier: 2.22.0
+        version: 2.22.0(react@18.3.1)
+      '@medusajs/js-sdk':
+        specifier: 2.22.0
+        version: 2.22.0
+      '@medusajs/medusa':
+        specifier: 2.22.0
+        version: 2.22.0(@medusajs/admin-sdk@2.22.0)(@medusajs/cli@2.22.0)(@medusajs/dashboard@2.22.0)(@medusajs/framework@2.22.0)(@medusajs/icons@2.22.0)(@medusajs/test-utils@2.22.0)(@medusajs/ui@4.2.7)(@swc/core@1.16.18)(@types/node@20.19.43)(@types/react-dom@19.0.5)(@types/react@19.0.5)(ajv-formats@3.0.1)(ajv@8.20.0)(awilix@8.0.1)(jiti@2.7.0)(posthog-node@5.56.2)(react-dom@18.3.1)(react-router-dom@7.18.2)(react@18.3.1)(typescript@5.9.2)
+      '@medusajs/test-utils':
+        specifier: 2.22.0
+        version: 2.22.0(@medusajs/framework@2.22.0)(@medusajs/medusa@2.22.0)
+      '@medusajs/ui':
+        specifier: 4.2.7
+        version: 4.2.7(@types/react-dom@19.0.5)(@types/react@19.0.5)(react-dom@18.3.1)(react@18.3.1)(typescript@5.9.2)
+      '@swc/core':
+        specifier: ^1.7.28
+        version: 1.16.18
+      '@swc/jest':
+        specifier: ^0.2.36
+        version: 0.2.39(@swc/core@1.16.18)
+      '@tanstack/react-query':
+        specifier: 5.64.2
+        version: 5.64.2(react@18.3.1)
+      '@types/jest':
+        specifier: ^29.5.13
+        version: 29.5.14
+      '@types/multer':
+        specifier: ^2.3.0
+        version: 2.3.0
+      '@types/node':
+        specifier: ^20.12.11
+        version: 20.19.43
+      '@types/react':
+        specifier: 19.0.5
+        version: 19.0.5
+      '@types/react-dom':
+        specifier: 19.0.5
+        version: 19.0.5(@types/react@19.0.5)
+      eslint:
+        specifier: ^9.39.4
+        version: 9.39.5(jiti@2.7.0)
+      jest:
+        specifier: ^29.7.0
+        version: 29.7.0(@types/node@20.19.43)(ts-node@10.9.2)
+      jiti:
+        specifier: ^2.7.0
+        version: 2.7.0
+      react:
+        specifier: ^18.3.1
+        version: 18.3.1
+      react-dom:
+        specifier: ^18.3.1
+        version: 18.3.1(react@18.3.1)
+      react-hook-form:
+        specifier: 7.83.0
+        version: 7.83.0(react@18.3.1)
+      react-router-dom:
+        specifier: 7.18.2
+        version: 7.18.2(react-dom@18.3.1)(react@18.3.1)
+      ts-node:
+        specifier: ^10.9.2
+        version: 10.9.2(@swc/core@1.16.18)(@types/node@20.19.43)(typescript@5.9.2)
+      typescript:
+        specifier: 5.9.2
+        version: 5.9.2
+      zod:
+        specifier: 4.2.0
+        version: 4.2.0
 
   plugins/catalog-import:
     dependencies:

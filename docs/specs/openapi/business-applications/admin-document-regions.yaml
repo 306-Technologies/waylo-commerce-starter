@@ -1,0 +1,125 @@
+get:
+  tags: [Document Requirements]
+  operationId: listAdminDocumentRegions
+  summary: List document regions
+  description: Countries and their states or provinces, each with its own requirements. Needs `document_requirements:view`.
+  security:
+    - jwt_token: []
+    - cookie_auth: []
+    - secret_api_key: []
+  parameters:
+    - name: parent_id
+      in: query
+      description: Only this country's states or provinces. Without it, only countries are listed.
+      schema:
+        type: string
+    - name: limit
+      in: query
+      schema:
+        type: integer
+        default: 50
+    - name: offset
+      in: query
+      schema:
+        type: integer
+        default: 0
+  responses:
+    "200":
+      description: Document regions, by country then state or province code.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [document_regions, count, limit, offset]
+            properties:
+              document_regions:
+                type: array
+                items:
+                  $ref: ../components/schemas/DocumentRegion.yaml
+              count:
+                type: integer
+              limit:
+                type: integer
+              offset:
+                type: integer
+          example:
+            {
+              "document_regions": [
+                {
+                  "id": "docreg_01JF2A1B2C",
+                  "country_code": "us",
+                  "province_code": null,
+                  "parent_id": null,
+                  "requirements": [
+                    {
+                      "id": "docreq_01JF2A3D4E",
+                      "document_region_id": "docreg_01JF2A1B2C",
+                      "code": "sales_tax_license",
+                      "name": "Sales tax license",
+                      "needs_back": false,
+                      "is_required": true,
+                      "created_at": "2026-12-14T09:00:00.000Z",
+                      "updated_at": "2026-12-14T09:00:00.000Z"
+                    }
+                  ],
+                  "created_at": "2026-12-14T09:00:00.000Z",
+                  "updated_at": "2026-12-14T09:00:00.000Z"
+                }
+              ],
+              "count": 1,
+              "limit": 50,
+              "offset": 0
+            }
+    "401":
+      $ref: ../components/responses/Unauthorized.yaml
+    "403":
+      $ref: ../components/responses/AccessForbidden.yaml
+post:
+  tags: [Document Requirements]
+  operationId: createAdminDocumentRegion
+  summary: Create a document region
+  description: |
+    A country, or a state or province of a country that already has one. A country or state can only have one. Needs
+    `document_requirements:edit`.
+  security:
+    - jwt_token: []
+    - cookie_auth: []
+    - secret_api_key: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/schemas/AdminCreateDocumentRegion.yaml
+        example: { "country_code": "us", "province_code": "us-in" }
+  responses:
+    "201":
+      description: The new document region.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [document_region]
+            properties:
+              document_region:
+                $ref: ../components/schemas/DocumentRegion.yaml
+          example:
+            {
+              "document_region": {
+                "id": "docreg_01JF2B5F6G",
+                "country_code": "us",
+                "province_code": "us-in",
+                "parent_id": "docreg_01JF2A1B2C",
+                "requirements": [],
+                "created_at": "2026-12-14T09:05:00.000Z",
+                "updated_at": "2026-12-14T09:05:00.000Z"
+              }
+            }
+    "400":
+      $ref: ../components/responses/BadRequest.yaml
+    "401":
+      $ref: ../components/responses/Unauthorized.yaml
+    "403":
+      $ref: ../components/responses/AccessForbidden.yaml
+    "404":
+      $ref: ../components/responses/NotFound.yaml

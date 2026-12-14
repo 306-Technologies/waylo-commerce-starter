@@ -1,0 +1,107 @@
+post:
+  tags: [Business Applications]
+  operationId: storeSignBusinessApplication
+  summary: Sign my application
+  description: |
+    Saves the applicant's signature, drawn as a PNG up to 1 MB, with their typed name. Signing again replaces it. Draft
+    only.
+  security:
+    - publishable_api_key: []
+      jwt_token: []
+    - publishable_api_key: []
+      cookie_auth: []
+  x-waylo-permission: none
+  requestBody:
+    required: true
+    content:
+      multipart/form-data:
+        schema:
+          type: object
+          required: [file, signer_name]
+          properties:
+            file:
+              type: string
+              format: binary
+              description: The drawn signature, PNG.
+            signer_name:
+              type: string
+              minLength: 1
+              maxLength: 200
+        example:
+          file: (binary)
+          signer_name: Jordan Lee
+  responses:
+    "200":
+      description: The signed application.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [business_application]
+            properties:
+              business_application:
+                $ref: ../components/schemas/StoreBusinessApplication.yaml
+          example:
+            {
+              "business_application": {
+                "id": "bizapp_01JF3C1D2E",
+                "status": "draft",
+                "country_code": "us",
+                "province_code": "us-in",
+                "fields": {
+                  "company_name": "Northwind Supply LLC",
+                  "tax_id": "35-1234567",
+                  "address_1": "200 Market St",
+                  "city": "Indianapolis",
+                  "postal_code": "46204",
+                  "contact_first_name": "Jordan",
+                  "contact_last_name": "Lee"
+                },
+                "requirements": [
+                  {
+                    "code": "drivers_license",
+                    "name": "Driver's license",
+                    "needs_back": true,
+                    "is_required": true
+                  },
+                  {
+                    "code": "sales_tax_license",
+                    "name": "Sales tax license",
+                    "needs_back": false,
+                    "is_required": true
+                  },
+                  {
+                    "code": "tobacco_license",
+                    "name": "Tobacco license",
+                    "needs_back": false,
+                    "is_required": true
+                  }
+                ],
+                "documents": [
+                  {
+                    "id": "appdoc_01JF3C3F4G",
+                    "requirement_code": "sales_tax_license",
+                    "requirement_name": "Sales tax license",
+                    "side": "front",
+                    "file_name": "sales-tax.jpg",
+                    "mime_type": "image/jpeg",
+                    "size": 482113,
+                    "created_at": "2026-12-14T10:02:00.000Z"
+                  }
+                ],
+                "signature": {
+                  "signer_name": "Jordan Lee",
+                  "signed_at": "2026-12-14T10:05:00.000Z"
+                },
+                "rejection_reason": null,
+                "submitted_at": null,
+                "created_at": "2026-12-14T10:00:00.000Z",
+                "updated_at": "2026-12-14T10:02:00.000Z"
+              }
+            }
+    "400":
+      $ref: ../components/responses/BadRequest.yaml
+    "401":
+      $ref: ../components/responses/Unauthorized.yaml
+    "404":
+      $ref: ../components/responses/NotFound.yaml

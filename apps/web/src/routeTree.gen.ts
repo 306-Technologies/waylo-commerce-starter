@@ -29,6 +29,7 @@ import { Route as CountryCodeMainProductsHandleRouteImport } from './routes/$cou
 import { Route as CountryCodeMainAccountDashboardAddressesRouteImport } from './routes/$countryCode/_main/account/_dashboard/addresses'
 import { Route as CountryCodeMainAccountDashboardAiClientsRouteImport } from './routes/$countryCode/_main/account/_dashboard/ai-clients'
 import { Route as CountryCodeMainAccountDashboardApprovalsRouteImport } from './routes/$countryCode/_main/account/_dashboard/approvals'
+import { Route as CountryCodeMainAccountDashboardBusinessApplicationRouteImport } from './routes/$countryCode/_main/account/_dashboard/business-application'
 import { Route as CountryCodeMainAccountDashboardCompanyRouteImport } from './routes/$countryCode/_main/account/_dashboard/company'
 import { Route as CountryCodeMainAccountDashboardProfileRouteImport } from './routes/$countryCode/_main/account/_dashboard/profile'
 import { Route as CountryCodeMainAccountDashboardQuickOrderRouteImport } from './routes/$countryCode/_main/account/_dashboard/quick-order'
@@ -151,6 +152,12 @@ const CountryCodeMainAccountDashboardApprovalsRoute =
     path: '/approvals',
     getParentRoute: () => CountryCodeMainAccountDashboardRoute,
   } as any)
+const CountryCodeMainAccountDashboardBusinessApplicationRoute =
+  CountryCodeMainAccountDashboardBusinessApplicationRouteImport.update({
+    id: '/business-application',
+    path: '/business-application',
+    getParentRoute: () => CountryCodeMainAccountDashboardRoute,
+  } as any)
 const CountryCodeMainAccountDashboardCompanyRoute =
   CountryCodeMainAccountDashboardCompanyRouteImport.update({
     id: '/company',
@@ -255,6 +262,7 @@ export interface FileRoutesByFullPath {
   '/$countryCode/account/addresses': typeof CountryCodeMainAccountDashboardAddressesRoute
   '/$countryCode/account/ai-clients': typeof CountryCodeMainAccountDashboardAiClientsRoute
   '/$countryCode/account/approvals': typeof CountryCodeMainAccountDashboardApprovalsRoute
+  '/$countryCode/account/business-application': typeof CountryCodeMainAccountDashboardBusinessApplicationRoute
   '/$countryCode/account/company': typeof CountryCodeMainAccountDashboardCompanyRoute
   '/$countryCode/account/profile': typeof CountryCodeMainAccountDashboardProfileRoute
   '/$countryCode/account/quick-order': typeof CountryCodeMainAccountDashboardQuickOrderRoute
@@ -287,6 +295,7 @@ export interface FileRoutesByTo {
   '/$countryCode/account/addresses': typeof CountryCodeMainAccountDashboardAddressesRoute
   '/$countryCode/account/ai-clients': typeof CountryCodeMainAccountDashboardAiClientsRoute
   '/$countryCode/account/approvals': typeof CountryCodeMainAccountDashboardApprovalsRoute
+  '/$countryCode/account/business-application': typeof CountryCodeMainAccountDashboardBusinessApplicationRoute
   '/$countryCode/account/company': typeof CountryCodeMainAccountDashboardCompanyRoute
   '/$countryCode/account/profile': typeof CountryCodeMainAccountDashboardProfileRoute
   '/$countryCode/account/quick-order': typeof CountryCodeMainAccountDashboardQuickOrderRoute
@@ -324,6 +333,7 @@ export interface FileRoutesById {
   '/$countryCode/_main/account/_dashboard/addresses': typeof CountryCodeMainAccountDashboardAddressesRoute
   '/$countryCode/_main/account/_dashboard/ai-clients': typeof CountryCodeMainAccountDashboardAiClientsRoute
   '/$countryCode/_main/account/_dashboard/approvals': typeof CountryCodeMainAccountDashboardApprovalsRoute
+  '/$countryCode/_main/account/_dashboard/business-application': typeof CountryCodeMainAccountDashboardBusinessApplicationRoute
   '/$countryCode/_main/account/_dashboard/company': typeof CountryCodeMainAccountDashboardCompanyRoute
   '/$countryCode/_main/account/_dashboard/profile': typeof CountryCodeMainAccountDashboardProfileRoute
   '/$countryCode/_main/account/_dashboard/quick-order': typeof CountryCodeMainAccountDashboardQuickOrderRoute
@@ -360,6 +370,7 @@ export interface FileRouteTypes {
     | '/$countryCode/account/addresses'
     | '/$countryCode/account/ai-clients'
     | '/$countryCode/account/approvals'
+    | '/$countryCode/account/business-application'
     | '/$countryCode/account/company'
     | '/$countryCode/account/profile'
     | '/$countryCode/account/quick-order'
@@ -392,6 +403,7 @@ export interface FileRouteTypes {
     | '/$countryCode/account/addresses'
     | '/$countryCode/account/ai-clients'
     | '/$countryCode/account/approvals'
+    | '/$countryCode/account/business-application'
     | '/$countryCode/account/company'
     | '/$countryCode/account/profile'
     | '/$countryCode/account/quick-order'
@@ -428,6 +440,7 @@ export interface FileRouteTypes {
     | '/$countryCode/_main/account/_dashboard/addresses'
     | '/$countryCode/_main/account/_dashboard/ai-clients'
     | '/$countryCode/_main/account/_dashboard/approvals'
+    | '/$countryCode/_main/account/_dashboard/business-application'
     | '/$countryCode/_main/account/_dashboard/company'
     | '/$countryCode/_main/account/_dashboard/profile'
     | '/$countryCode/_main/account/_dashboard/quick-order'
@@ -595,6 +608,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CountryCodeMainAccountDashboardApprovalsRouteImport
       parentRoute: typeof CountryCodeMainAccountDashboardRoute
     }
+    '/$countryCode/_main/account/_dashboard/business-application': {
+      id: '/$countryCode/_main/account/_dashboard/business-application'
+      path: '/business-application'
+      fullPath: '/$countryCode/account/business-application'
+      preLoaderRoute: typeof CountryCodeMainAccountDashboardBusinessApplicationRouteImport
+      parentRoute: typeof CountryCodeMainAccountDashboardRoute
+    }
     '/$countryCode/_main/account/_dashboard/company': {
       id: '/$countryCode/_main/account/_dashboard/company'
       path: '/company'
@@ -711,6 +731,7 @@ interface CountryCodeMainAccountDashboardRouteChildren {
   CountryCodeMainAccountDashboardAddressesRoute: typeof CountryCodeMainAccountDashboardAddressesRoute
   CountryCodeMainAccountDashboardAiClientsRoute: typeof CountryCodeMainAccountDashboardAiClientsRoute
   CountryCodeMainAccountDashboardApprovalsRoute: typeof CountryCodeMainAccountDashboardApprovalsRoute
+  CountryCodeMainAccountDashboardBusinessApplicationRoute: typeof CountryCodeMainAccountDashboardBusinessApplicationRoute
   CountryCodeMainAccountDashboardCompanyRoute: typeof CountryCodeMainAccountDashboardCompanyRoute
   CountryCodeMainAccountDashboardProfileRoute: typeof CountryCodeMainAccountDashboardProfileRoute
   CountryCodeMainAccountDashboardQuickOrderRoute: typeof CountryCodeMainAccountDashboardQuickOrderRoute
@@ -734,6 +755,8 @@ const CountryCodeMainAccountDashboardRouteChildren: CountryCodeMainAccountDashbo
       CountryCodeMainAccountDashboardAiClientsRoute,
     CountryCodeMainAccountDashboardApprovalsRoute:
       CountryCodeMainAccountDashboardApprovalsRoute,
+    CountryCodeMainAccountDashboardBusinessApplicationRoute:
+      CountryCodeMainAccountDashboardBusinessApplicationRoute,
     CountryCodeMainAccountDashboardCompanyRoute:
       CountryCodeMainAccountDashboardCompanyRoute,
     CountryCodeMainAccountDashboardProfileRoute:

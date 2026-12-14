@@ -1,0 +1,15 @@
+type: object
+additionalProperties: false
+description: Only while the application is a draft. Changing the country or state keeps uploads that still apply.
+properties:
+  country_code:
+    type: string
+    minLength: 2
+    maxLength: 2
+  province_code:
+    type:
+      - string
+      - "null"
+    maxLength: 10
+  fields:
+    $ref: ./BusinessApplicationFields.yaml
