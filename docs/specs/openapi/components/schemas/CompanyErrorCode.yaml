@@ -17,6 +17,9 @@ description: |
   - `net_terms_required` (400): pay by invoice needs a company with `active` net terms.
   - `net_terms_overdue` (400): the company has an overdue net-terms order, so it can't pay by invoice until it's paid.
   - `net_terms_open_invoices` (400): the company still owes money on invoices, so its net terms can't be removed or moved to another currency.
+  - `already_invited` (400): the email already has a pending invite to this company. Resend it instead.
+  - `invite_invalid` (400): the invite link is unknown, already used, revoked or expired.
+  - `invite_email_mismatch` (400): the signed-in customer's email isn't the one the invite was sent to.
   - `credit_limit_exceeded` (400): the order would take the company's open balance over its credit limit, the company has no limit, or the cart is in another currency.
 enum:
   - company_not_active
@@ -37,3 +40,6 @@ enum:
   - net_terms_overdue
   - credit_limit_exceeded
   - net_terms_open_invoices
+  - already_invited
+  - invite_invalid
+  - invite_email_mismatch

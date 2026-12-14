@@ -1,0 +1,54 @@
+type: object
+required:
+  - id
+  - deleted
+  - created_at
+  - updated_at
+  - status
+  - company_id
+  - customer_id
+  - draft_order_id
+  - expires_at
+  - accepted_at
+  - currency_code
+  - total
+  - items
+description: |
+  A quote with the lines and total of its draft order. An accepted quote's draft order becomes the
+  order with the same ID (`draft_order_id`), exported with the orders. Messages aren't exported.
+properties:
+  id:
+    type: string
+  deleted:
+    type: boolean
+    enum: [false]
+  created_at:
+    type: string
+    format: date-time
+  updated_at:
+    type: string
+    format: date-time
+  status:
+    type: string
+    enum: [pending_merchant, pending_customer, accepted, customer_rejected, merchant_rejected, expired]
+  company_id:
+    type: string
+  customer_id:
+    type: string
+  draft_order_id:
+    type: string
+  expires_at:
+    type: [string, "null"]
+    format: date-time
+  accepted_at:
+    type: [string, "null"]
+    format: date-time
+  currency_code:
+    type: [string, "null"]
+    description: Null when the draft order is gone.
+  total:
+    type: [number, "null"]
+  items:
+    type: array
+    items:
+      $ref: ./DataSyncExportOrderItem.yaml

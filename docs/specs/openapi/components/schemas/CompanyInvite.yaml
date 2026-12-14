@@ -1,0 +1,27 @@
+type: object
+required: [id, company_id, email, role, status, expires_at, accepted_at, created_at, updated_at]
+description: An invitation to join a company. The link's token is never returned; it's only sent by email.
+properties:
+  id:
+    type: string
+  company_id:
+    type: string
+  email:
+    type: string
+    format: email
+  role:
+    $ref: ./CompanyRole.yaml
+  status:
+    $ref: ./CompanyInviteStatus.yaml
+  expires_at:
+    type: string
+    format: date-time
+  accepted_at:
+    type: [string, "null"]
+    format: date-time
+  created_at:
+    type: string
+    format: date-time
+  updated_at:
+    type: string
+    format: date-time

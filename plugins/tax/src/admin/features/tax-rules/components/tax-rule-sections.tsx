@@ -1,15 +1,18 @@
 import { Combobox } from "@medusajs/dashboard/components";
-import { Trash } from "@medusajs/icons";
-import { Button, IconButton, Input, Select, Text } from "@medusajs/ui";
+import { Button, Input, Select, Text } from "@medusajs/ui";
 import {
   Callout,
   ChoiceCards,
+  createDataGridHelper,
+  DataGrid,
   Field,
   FormSection,
   SummaryCard,
 } from "@waylo-commerce/admin-ui";
+import { useMemo } from "react";
 import {
   Controller,
+  type FieldPath,
   useFieldArray,
   useFormContext,
   useWatch,
@@ -68,35 +71,142 @@ export const TaxRuleDetailsSection = ({ compact }: SectionProps) => {
   );
 };
 
-export const TaxRuleCalculationSection = ({ compact }: SectionProps) => {
+export const TaxRuleMethodSection = () => {
+  const { control, clearErrors } = useFormContext<TaxRuleFormValues>();
+  return (
+    <FormSection title="How is the tax calculated?">
+      <Controller
+        control={control}
+        name="method"
+        render={({ field }) => (
+          <ChoiceCards
+            aria-label="Method"
+            value={field.value}
+            onValueChange={(method) => {
+              field.onChange(method);
+              clearErrors();
+            }}
+            options={METHODS}
+          />
+        )}
+      />
+    </FormSection>
+  );
+};
+
+type AmountRow = { id: string };
+
+const grid = createDataGridHelper<AmountRow, TaxRuleFormValues>();
+
+const numberColumn = ({
+  id,
+  header,
+  field,
+  min,
+  placeholder,
+}: {
+  id: string;
+  header: string;
+  field: (index: number) => FieldPath<TaxRuleFormValues>;
+  min: number;
+  placeholder?: string;
+}) =>
+  grid.column({
+    id,
+    name: header,
+    header,
+    type: "number",
+    disableHiding: true,
+    size: 220,
+    field: ({ row }) => field(row.index),
+    cell: (context) => (
+      <DataGrid.NumberCell
+        context={context}
+        min={min}
+        placeholder={placeholder}
+      />
+    ),
+  });
+
+const SINGLE_ROW: AmountRow[] = [{ id: "amounts" }];
+
+const amountColumns = (
+  method: TaxRuleFormValues["method"],
+  currency: string,
+  unit: string,
+) => {
+  const money = currency ? ` (${currency.toUpperCase()})` : "";
+  if (method === "percentage") {
+    return [
+      numberColumn({
+        id: "rate",
+        header: "Rate (%)",
+        field: () => "rate",
+        min: 0,
+        placeholder: "5",
+      }),
+    ];
+  }
+  if (method === "volume") {
+    return [
+      numberColumn({
+        id: "min_quantity",
+        header: "From quantity",
+        field: (index) => `volume_tiers.${index}.min_quantity`,
+        min: 1,
+      }),
+      numberColumn({
+        id: "tier_amount",
+        header: `Tax per unit${money}`,
+        field: (index) => `volume_tiers.${index}.amount`,
+        min: 0,
+      }),
+    ];
+  }
+  const amount = numberColumn({
+    id: "amount",
+    header: `${method === "flat" ? "Amount per line" : method === "per_unit" ? "Amount per unit" : "Amount"}${money}`,
+    field: () => "amount",
+    min: 0,
+    placeholder: "2.00",
+  });
+  if (method === "per_measure") {
+    return [
+      amount,
+      numberColumn({
+        id: "measure_quantity",
+        header: `Per (${unit})`,
+        field: () => "measure_quantity",
+        min: 1,
+        placeholder: "100",
+      }),
+    ];
+  }
+  return [amount];
+};
+
+// Only the chosen method's fields, entered in a grid; the step can't continue until they're valid.
+export const TaxRuleAmountsSection = () => {
+  const form = useFormContext<TaxRuleFormValues>();
   const {
     control,
-    register,
     formState: { errors },
-  } = useFormContext<TaxRuleFormValues>();
+  } = form;
   const targets = useRuleTargets();
   const tiers = useFieldArray({ control, name: "volume_tiers" });
   const values = useWatch({ control }) as TaxRuleFormValues;
   const method = values.method;
+  const unit =
+    MEASURES.find((measure) => measure.value === values.measure)?.unit ?? "g";
+  const columns = useMemo(
+    () => amountColumns(method, values.currency_code, unit),
+    [method, values.currency_code, unit],
+  );
+  const rows = method === "volume" ? tiers.fields : SINGLE_ROW;
   const example = describeExample(values);
 
   return (
     <>
-      <FormSection title="How is the tax calculated?">
-        <Controller
-          control={control}
-          name="method"
-          render={({ field }) => (
-            <ChoiceCards
-              aria-label="Method"
-              value={field.value}
-              onValueChange={field.onChange}
-              options={METHODS}
-            />
-          )}
-        />
-      </FormSection>
-
       <FormSection
         title={
           method === "percentage"
@@ -115,26 +225,8 @@ export const TaxRuleCalculationSection = ({ compact }: SectionProps) => {
                 : "Lines in other currencies aren't taxed."
         }
       >
-        {method === "percentage" ? (
-          <div className={compact ? "" : "grid grid-cols-2 gap-4"}>
-            <Field label="Rate (%)" htmlFor="rate" error={errors.rate?.message}>
-              <Input
-                id="rate"
-                type="number"
-                min={0}
-                max={100}
-                step="0.0001"
-                placeholder="5"
-                {...register("rate")}
-              />
-            </Field>
-          </div>
-        ) : (
-          <div
-            className={
-              compact ? "flex flex-col gap-y-4" : "grid grid-cols-2 gap-4"
-            }
-          >
+        {method !== "percentage" && (
+          <div className="grid grid-cols-2 gap-4">
             <Field
               label="Currency"
               htmlFor="currency_code"
@@ -164,141 +256,76 @@ export const TaxRuleCalculationSection = ({ compact }: SectionProps) => {
                 </Text>
               )}
             </Field>
-            {(method === "flat" ||
-              method === "per_unit" ||
-              method === "per_measure") && (
+            {method === "per_measure" && (
               <Field
-                label={
-                  method === "flat"
-                    ? "Amount per line"
-                    : method === "per_unit"
-                      ? "Amount per unit"
-                      : "Amount"
-                }
-                htmlFor="amount"
-                error={errors.amount?.message}
+                label="Charged on"
+                htmlFor="measure"
+                error={errors.measure?.message}
               >
-                <Input
-                  id="amount"
-                  type="number"
-                  min={0}
-                  step="0.0001"
-                  placeholder="2.00"
-                  {...register("amount")}
+                <Controller
+                  control={control}
+                  name="measure"
+                  render={({ field }) => (
+                    <Select value={field.value} onValueChange={field.onChange}>
+                      <Select.Trigger id="measure">
+                        <Select.Value />
+                      </Select.Trigger>
+                      <Select.Content>
+                        {MEASURES.map((measure) => (
+                          <Select.Item
+                            key={measure.value}
+                            value={measure.value}
+                          >
+                            {measure.label}
+                          </Select.Item>
+                        ))}
+                      </Select.Content>
+                    </Select>
+                  )}
                 />
               </Field>
-            )}
-            {method === "per_measure" && (
-              <>
-                <Field
-                  label="Charged on"
-                  htmlFor="measure"
-                  error={errors.measure?.message}
-                >
-                  <Controller
-                    control={control}
-                    name="measure"
-                    render={({ field }) => (
-                      <Select
-                        value={field.value}
-                        onValueChange={field.onChange}
-                      >
-                        <Select.Trigger id="measure">
-                          <Select.Value />
-                        </Select.Trigger>
-                        <Select.Content>
-                          {MEASURES.map((measure) => (
-                            <Select.Item
-                              key={measure.value}
-                              value={measure.value}
-                            >
-                              {measure.label}
-                            </Select.Item>
-                          ))}
-                        </Select.Content>
-                      </Select>
-                    )}
-                  />
-                </Field>
-                <Field
-                  label={`Per (${MEASURES.find((measure) => measure.value === values.measure)?.unit ?? "g"})`}
-                  htmlFor="measure_quantity"
-                  error={errors.measure_quantity?.message}
-                >
-                  <Input
-                    id="measure_quantity"
-                    type="number"
-                    min={1}
-                    step="1"
-                    placeholder="100"
-                    {...register("measure_quantity")}
-                  />
-                </Field>
-              </>
             )}
           </div>
         )}
 
+        <div
+          className="overflow-hidden rounded-lg border"
+          style={{ height: 108 + rows.length * 40 }}
+        >
+          <DataGrid<AmountRow, TaxRuleFormValues>
+            key={method}
+            data={rows}
+            columns={columns}
+            state={form}
+          />
+        </div>
+
         {method === "volume" && (
           <div className="flex flex-col gap-y-2">
-            <div className="divide-y overflow-hidden rounded-lg border">
-              {tiers.fields.map((tier, index) => (
-                <div
-                  key={tier.id}
-                  className="grid grid-cols-[1fr_1fr_auto] items-end gap-x-3 px-4 py-3"
-                >
-                  <Field
-                    label="From quantity"
-                    htmlFor={`tier-${index}-quantity`}
-                    error={errors.volume_tiers?.[index]?.min_quantity?.message}
-                  >
-                    <Input
-                      id={`tier-${index}-quantity`}
-                      type="number"
-                      min={1}
-                      step="1"
-                      {...register(`volume_tiers.${index}.min_quantity`)}
-                    />
-                  </Field>
-                  <Field
-                    label={`Tax per unit${values.currency_code ? ` (${values.currency_code.toUpperCase()})` : ""}`}
-                    htmlFor={`tier-${index}-amount`}
-                    error={errors.volume_tiers?.[index]?.amount?.message}
-                  >
-                    <Input
-                      id={`tier-${index}-amount`}
-                      type="number"
-                      min={0}
-                      step="0.0001"
-                      {...register(`volume_tiers.${index}.amount`)}
-                    />
-                  </Field>
-                  <IconButton
-                    type="button"
-                    variant="transparent"
-                    aria-label="Remove tier"
-                    disabled={tiers.fields.length === 1}
-                    onClick={() => tiers.remove(index)}
-                  >
-                    <Trash />
-                  </IconButton>
-                </div>
-              ))}
-            </div>
             {errors.volume_tiers?.message && (
               <Text size="small" className="text-ui-fg-error">
                 {errors.volume_tiers.message}
               </Text>
             )}
-            <Button
-              type="button"
-              size="small"
-              variant="secondary"
-              className="self-start"
-              onClick={() => tiers.append({ min_quantity: "", amount: "" })}
-            >
-              Add tier
-            </Button>
+            <div className="flex items-center gap-x-2">
+              <Button
+                type="button"
+                size="small"
+                variant="secondary"
+                onClick={() => tiers.append({ min_quantity: "", amount: "" })}
+              >
+                Add tier
+              </Button>
+              <Button
+                type="button"
+                size="small"
+                variant="transparent"
+                disabled={tiers.fields.length === 1}
+                onClick={() => tiers.remove(tiers.fields.length - 1)}
+              >
+                Remove last tier
+              </Button>
+            </div>
           </div>
         )}
       </FormSection>

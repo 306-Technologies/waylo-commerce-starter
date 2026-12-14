@@ -1,4 +1,5 @@
 import { sdk } from "../../lib/sdk"
+import type { RegionCurrency, StoreCurrency } from "./default-currency"
 import type {
   CreateTaxRule,
   TargetOption,
@@ -61,10 +62,30 @@ export const targetsApi = {
       const { product_tags, count } = await sdk.admin.productTag.list({ limit: LIMIT, offset, fields: "id,value" })
       return { items: product_tags.map((tag) => ({ id: tag.id, label: tag.value })), count }
     }),
-  currencies: async (): Promise<string[]> => {
-    const { stores } = await sdk.admin.store.list({ fields: "supported_currencies.currency_code" })
-    return (stores[0]?.supported_currencies ?? []).map((currency) => currency.currency_code)
+  currencies: async (): Promise<StoreCurrency[]> => {
+    const { stores } = await sdk.admin.store.list({
+      fields: "supported_currencies.currency_code,supported_currencies.is_default",
+    })
+    return (stores[0]?.supported_currencies ?? []).map((currency) => ({
+      code: currency.currency_code,
+      is_default: currency.is_default,
+    }))
   },
+  regionCurrencies: (): Promise<RegionCurrency[]> =>
+    listAll(async (offset) => {
+      const { regions, count } = await sdk.admin.region.list({
+        limit: LIMIT,
+        offset,
+        fields: "currency_code,countries.iso_2",
+      })
+      return {
+        items: regions.map((region) => ({
+          currency_code: region.currency_code,
+          countries: (region.countries ?? []).flatMap((country) => (country.iso_2 ? [country.iso_2] : [])),
+        })),
+        count,
+      }
+    }),
   taxRegion: async (id: string): Promise<TaxRegionSummary> => {
     const { tax_region } = await sdk.admin.taxRegion.retrieve(id, {
       fields: "id,country_code,province_code,provider_id,parent_id,parent.provider_id",

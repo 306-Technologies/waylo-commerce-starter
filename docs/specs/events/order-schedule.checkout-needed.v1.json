@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:waylo-commerce:event:order-schedule.checkout-needed:v1",
+  "title": "order-schedule.checkout-needed",
+  "description": "A scheduled order's run built its cart but couldn't place the order: the company has no active net terms, or checkout was refused (an overdue invoice, the credit or spending limit, an approval, shipping or payment). The buyer finishes checkout of the cart; the run's reason_code says why. Waylo Commerce emails the buyer when an email notification provider is set up. Consumers read current state from the API; the payload carries IDs only. New fields may be added in v1; consumers ignore fields they do not know.",
+  "type": "object",
+  "required": [
+    "id",
+    "run_id",
+    "cart_id"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Order schedule ID"
+    },
+    "run_id": {
+      "type": "string",
+      "description": "Order schedule run ID"
+    },
+    "cart_id": {
+      "type": "string",
+      "description": "ID of the cart waiting for checkout"
+    }
+  },
+  "examples": [
+    {
+      "id": "osch_01JEX4K2M0",
+      "run_id": "oschrun_01JEX9D1F2",
+      "cart_id": "cart_01JEX9D0Z1"
+    }
+  ]
+}

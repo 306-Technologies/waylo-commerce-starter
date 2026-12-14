@@ -1,0 +1,80 @@
+type: object
+required: [id, deleted, created_at, updated_at, email, first_name, last_name, company_name, phone, has_account, metadata, group_ids, addresses]
+properties:
+  id:
+    type: string
+  deleted:
+    type: boolean
+    enum: [false]
+  created_at:
+    type: string
+    format: date-time
+  updated_at:
+    type: string
+    format: date-time
+  email:
+    type: [string, "null"]
+  first_name:
+    type: [string, "null"]
+  last_name:
+    type: [string, "null"]
+  company_name:
+    type: [string, "null"]
+  phone:
+    type: [string, "null"]
+  has_account:
+    type: boolean
+  metadata:
+    $ref: ./Metadata.yaml
+  group_ids:
+    type: array
+    items:
+      type: string
+  addresses:
+    type: array
+    items:
+      type: object
+      required:
+        - id
+        - address_name
+        - is_default_shipping
+        - is_default_billing
+        - company
+        - first_name
+        - last_name
+        - address_1
+        - address_2
+        - city
+        - province
+        - postal_code
+        - country_code
+        - phone
+      properties:
+        id:
+          type: string
+        address_name:
+          type: [string, "null"]
+        is_default_shipping:
+          type: boolean
+        is_default_billing:
+          type: boolean
+        company:
+          type: [string, "null"]
+        first_name:
+          type: [string, "null"]
+        last_name:
+          type: [string, "null"]
+        address_1:
+          type: [string, "null"]
+        address_2:
+          type: [string, "null"]
+        city:
+          type: [string, "null"]
+        province:
+          type: [string, "null"]
+        postal_code:
+          type: [string, "null"]
+        country_code:
+          type: [string, "null"]
+        phone:
+          type: [string, "null"]

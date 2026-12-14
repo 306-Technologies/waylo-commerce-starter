@@ -49,6 +49,7 @@ flowchart LR
 | `@waylo-commerce/quote` | Quotes and messages over native draft orders and order edits | `company` |
 | `@waylo-commerce/quick-order` | Validated bulk add, SKU entry, CSV upload, reorder | `types` |
 | `@waylo-commerce/saved-carts` | Named carts checked out later, shared with the buyer's company | `types`, `company`, `quick-order` |
+| `@waylo-commerce/product-lists` | Named product lists with default quantities, shared with the buyer's company and added to the cart | `types`, `company`, `quick-order` |
 | `@waylo-commerce/webhooks` | Outbound webhook subscriptions, signing, delivery, and the delivery log | `types` |
 | `@waylo-commerce/data-sync` | Inbound data APIs (catalog, prices, customer groups, stock) with source system IDs and idempotency, the full-sync export, and the reconciliation report | `types`, `webhooks` |
 | `@waylo-commerce/waylo-pay` | The Waylo Pay payment provider module, and the offline methods that record a payment without processing it | `types` |
@@ -111,10 +112,11 @@ Route paths and event names below are the proposed shape. The contract in `specs
   - `GET /store/companies/me/employees`, `POST|DELETE /store/companies/me/employees/:id`
   - `/me` resolves the company from the signed-in customer, so there is no company ID to tamper with.
 - **Routes (admin, Phase 1):** `GET|POST /admin/companies`, `GET|POST|DELETE /admin/companies/:id`, and addresses and employees under `/admin/companies/:id/...`. Approval and suspension are status changes on `POST /admin/companies/:id`, not separate routes. Employees are added from existing customers by `customer_id`. `GET|POST|DELETE /admin/companies/:id/credit` sets net terms and the credit limit, and `GET /admin/companies/:id/credit/balance` reads the open balance and outstanding invoices, both in the `company_credit` access area.
-- **Routes (later):** `POST /store/companies/me/invites`, `POST /store/company-invites/accept`, `POST /store/companies/me/identity-token`, and admin invites. Each gets its spec before it is built.
+- **Invites:** `company_invite` rows hold the SHA-256 of a single-use token that is only emailed (template `company-invite`, link `${STOREFRONT_URL}/invite?token=…`). Store `GET|POST /store/companies/me/invites`, `DELETE /store/companies/me/invites/:id`, `POST /store/companies/me/invites/:id/resend` (`manage_employees`); `POST /store/company-invites/preview` and `POST /store/company-invites/accept`; admin the same under `/admin/companies/:id/invites`. Accepting needs the signed-in customer's email to match, re-checks expiry, and runs `addEmployeeWorkflow`. Resend rotates the token.
+- **Routes (later):** `POST /store/companies/me/identity-token`. It gets its spec before it is built.
 - **Sales rep ordering (admin API):** `GET /admin/sales-reps/me/companies` lists the companies assigned to the signed-in user. `POST /admin/companies/:id/draft-orders` creates a draft order for a chosen employee of that company, so the company's customer group prices and terms apply, then follows the native draft order flow to an order. Every action checks the assignment. Merchant users without an assignment use the native draft order routes.
 - **Buyer identity token:** a short-lived signed JWT (EdDSA) for connected services. Claims: `sub` (customer ID), `company_id`, `role`, `tenant` (`TENANT_ID`), `iat`, `exp` (`buyer_token.ttl_minutes`). Public keys at `GET /store/identity/jwks`, with `kid` so keys rotate with overlap. The private key comes from `BUYER_TOKEN_SIGNING_KEY`.
-- **Events:** Phase 1: `company.created`, `company.updated`, `company.deleted`, `company.approved`, `employee.created`, `employee.updated`, `employee.removed`, `company-credit.updated`. Later: `company-invite.created`, `company-invite.accepted`. Address changes emit no event in Phase 1.
+- **Events:** Phase 1: `company.created`, `company.updated`, `company.deleted`, `company.approved`, `employee.created`, `employee.updated`, `employee.removed`, `company-credit.updated`. `company-invite.created`, `company-invite.accepted`. Address changes emit no event in Phase 1.
 - **Admin:** Companies list and detail pages (employees, addresses, limits, overrides). A widget on the customer detail page showing the company.
 
 ### `catalog-rules`
@@ -126,6 +128,7 @@ Route paths and event names below are the proposed shape. The contract in `specs
   - `login_to_view` with no customer session returns 401.
   - `login_to_see_prices` with no customer session removes every price from the response body (`calculated_price`, `prices`, `price_set`, `price_tiers`, and the search index's `min_price_*`, `max_price_*`, `original_price_*`, `on_sale_*` fields and facets). A search that filters or sorts on an indexed price returns 400, so a guest can't narrow a price down.
   - With either setting, `/store/carts*` returns 401 to a guest: a cart shows prices.
+  - `/store/product-lists*` is gated like the catalog, and its add to cart route like carts.
 - **Middleware (catalog-only):** with `catalog.mode` set to `catalog_only`, `/store/carts*`, `/store/payment-collections*` and `/store/quotes*` return 403 with code `catalog_only`, for everyone. Catalog, prices, and stock still arrive through `data-sync`.
 - The storefront reads both settings from `GET /store/b2b-settings` to hide prices, add to cart, the cart and checkout, and under `login_to_view` sends guests from the store, product, category and cart pages to sign in. CMS pages and the account stay open. It only hides; the middleware enforces.
 - **Price tiers:** quantity breaks per variant, stored as native price list prices with `min_quantity` and `max_quantity` (no model of our own), so carts price them natively and the price list's customer groups and dates decide who gets them. Not on the variant's own price set: Medusa's product price editor replaces every price in it on save. `GET /store/products/:id/price-tiers?region_id=` works the tiers out with the cart's pricing context (region, customer groups, quantity), so it shows what the cart charges.
@@ -171,6 +174,16 @@ Route paths and event names below are the proposed shape. The contract in `specs
 - Sharing makes it visible to active employees of the owner's company; colleagues with `shop` add to it and copy it into their own cart. Only the owner checks out the saved cart itself.
 - **Events:** none.
 
+### `product-lists`
+- **Models:** `product_list` (`customer_id`, `company_id` nullable, `name`, `shared`) and `product_list_item` (`list_id`, `variant_id`, `product_id`, `quantity` default 1, `note` nullable; unique per list and variant).
+- **Links:** read-only `product_list_item` to `product_variant` on `variant_id`, so item reads get the variant and product without a link table.
+- **Routes (store):** `GET|POST /store/product-lists`, `GET|POST|DELETE /store/product-lists/:id`, `POST /store/product-lists/:id/items`, `POST|DELETE /store/product-lists/:id/items/:item_id`, `POST /store/product-lists/:id/add-to-cart`, `POST /store/product-lists/:id/copy`.
+- **Routes (admin):** `GET /admin/customers/:id/product-lists` (in the `customers` access area).
+- Visibility is the saved carts rule: the owner, and active employees of the owner's company while the list is shared. Colleagues with `shop` add items, add the list to their cart and copy it into their own lists; only the owner renames, shares, deletes, or changes and removes items.
+- Add to cart ends in native `addToCartWorkflow`, so pricing, inventory, quantity rules and the approval lock apply. Variants no longer sold come back per item as `unavailable` instead of failing the add.
+- **Events:** none.
+- **Admin:** a read-only widget on the customer page listing the customer's lists.
+
 ### `webhooks`
 - **Models:**
   - `webhook_subscription`: `url`, `secret` (encrypted at rest *(verify, encryption approach)*), `event_types` (text array), `status` (`active`, `paused`, `disabled`), `consecutive_failures` (int), `api_version`.
@@ -190,7 +203,7 @@ Route paths and event names below are the proposed shape. The contract in `specs
 - Updates find the existing record through `source_reference`, so product and variant IDs never change, and nothing is deleted and recreated.
 - **Native workflows used:** `batchProductsWorkflow`, `upsertVariantPricesWorkflow`, `batchPriceListPricesWorkflow`, `createCustomerGroupsWorkflow`, `linkCustomersToCustomerGroupWorkflow`, `batchInventoryItemLevelsWorkflow`. Native batches run all or nothing, so a failed chunk is retried item by item to give per-item results *(verify)*.
 - Stock writes set `stocked_quantity` on inventory levels. Reservations stay ours (see Inventory and reservations).
-- **Routes (admin, full sync):** `GET /admin/data-sync/export/:entity?updated_after=&cursor=&limit=`, cursor-paged on (`updated_at`, `id`). Deleted records come back as tombstones, so a connected service can rebuild a tenant from nothing.
+- **Routes (admin, full sync):** `GET /admin/data-sync/export/:entity?updated_after=&cursor=&limit=`, cursor-paged on (`updated_at`, `id`), for `products`, `product-categories`, `price-lists`, `customer-groups`, `customers`, `inventory-levels` and `companies`. Returns `{ entity, items, limit, next_cursor, has_more }`. Deleted records come back as tombstones (`{ id, deleted: true, deleted_at }`), so a connected service can rebuild a tenant from nothing. Reading needs `data_sync:view`.
 - **Routes (admin, reconciliation):** `GET /admin/data-sync/reconciliation`: per entity type, record counts by source system, items that failed in the window, and outbound deliveries in `failed` or `dead` (read through an export of `webhooks`).
 - **Events:** `data-sync.batch-completed` (counts only, no records).
 - **Admin:** a Data sync page with recent batches, failures, and the reconciliation report.

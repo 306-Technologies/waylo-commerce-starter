@@ -14,9 +14,9 @@ export const StripeContext = createContext(false)
 
 const stripeKey =
   import.meta.env.NEXT_PUBLIC_STRIPE_KEY ||
-  import.meta.env.NEXT_PUBLIC_MEDUSA_PAYMENTS_PUBLISHABLE_KEY
+  import.meta.env.NEXT_PUBLIC_WAYLO_PAYMENTS_PUBLISHABLE_KEY
 
-const medusaAccountId = import.meta.env.NEXT_PUBLIC_MEDUSA_PAYMENTS_ACCOUNT_ID
+const medusaAccountId = import.meta.env.NEXT_PUBLIC_WAYLO_PAYMENTS_ACCOUNT_ID
 const stripePromise = stripeKey
   ? loadStripe(
       stripeKey,

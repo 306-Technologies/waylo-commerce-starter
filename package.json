@@ -10,6 +10,8 @@
     "dev:cms": "turbo run dev --filter=@waylo-commerce/cms",
     "dev:docs": "turbo run dev --filter=@waylo-commerce/docs",
     "waylo:setup": "node scripts/setup.mjs",
+    "waylo:doctor": "node scripts/doctor.mjs",
+    "test:scripts": "node --test scripts/setup/*.test.mjs",
     "dev:plugins:build": "turbo run build --filter='./plugins/*'",
     "db:up": "docker compose up -d",
     "db:down": "docker compose down",

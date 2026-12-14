@@ -42,6 +42,16 @@ const openSavedCartFn = createServerFn({
   .validator((id: string) => id)
   .handler(({ data }) => savedCarts.openSavedCart(data))
 
+const closeSavedCartFn = createServerFn({
+  method: "POST",
+  strict: { output: false },
+}).handler(() => savedCarts.closeSavedCart())
+
+const retrieveActiveSavedCartFn = createServerFn({
+  method: "GET",
+  strict: { output: false },
+}).handler(() => savedCarts.retrieveActiveSavedCart())
+
 const copySavedCartFn = createServerFn({
   method: "POST",
   strict: { output: false },
@@ -57,3 +67,5 @@ export const updateSavedCart = (data: { id: string; name?: string; shared?: bool
 export const deleteSavedCart = (id: string) => mutate(() => deleteSavedCartFn({ data: id }))
 export const openSavedCart = (id: string) => mutate(() => openSavedCartFn({ data: id }))
 export const copySavedCart = (data: { id: string; countryCode: string }) => mutate(() => copySavedCartFn({ data }))
+export const closeSavedCart = () => mutate(() => closeSavedCartFn())
+export const retrieveActiveSavedCart = () => retrieveActiveSavedCartFn()

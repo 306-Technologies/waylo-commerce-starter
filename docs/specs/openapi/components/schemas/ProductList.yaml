@@ -1,0 +1,34 @@
+type: object
+description: |
+  A named list of products a buyer keeps to order again. `is_owner` is true for the buyer who made it; colleagues see
+  it only while `shared` is true. `item_count` is the number of products (lines) in it.
+required: [id, name, shared, is_owner, owner, company_id, item_count, created_at, updated_at]
+properties:
+  id:
+    type: string
+  name:
+    type: string
+  shared:
+    type: boolean
+  is_owner:
+    type: boolean
+  owner:
+    type: object
+    required: [customer_id, first_name, last_name]
+    properties:
+      customer_id:
+        type: string
+      first_name:
+        type: [string, "null"]
+      last_name:
+        type: [string, "null"]
+  company_id:
+    type: [string, "null"]
+  item_count:
+    type: integer
+  created_at:
+    type: string
+    format: date-time
+  updated_at:
+    type: string
+    format: date-time

@@ -1,0 +1,71 @@
+parameters:
+  - name: id
+    in: path
+    required: true
+    schema:
+      type: string
+  - name: saved_cart_id
+    in: path
+    required: true
+    schema:
+      type: string
+get:
+  tags:
+    - Saved Carts
+  operationId: adminGetCompanySavedCart
+  summary: Get a company's saved cart
+  description: |
+    A saved cart with its owner, company and lines, shared or not, checked out or not. A cart saved in another company
+    is 404.
+  security:
+    - jwt_token: []
+    - cookie_auth: []
+    - secret_api_key: []
+  responses:
+    "200":
+      description: Saved cart
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [saved_cart]
+            properties:
+              saved_cart:
+                $ref: ../components/schemas/AdminSavedCartDetail.yaml
+          example:
+            saved_cart:
+              id: scart_01JBC2N0A1
+              cart_id: cart_01JBC2M1A0
+              name: Monthly cleaning restock
+              shared: true
+              owner:
+                customer_id: cus_01JB2X7QB0
+                first_name: Sam
+                last_name: Park
+                email: sam@example.com
+              company_id: comp_01JB2X7Q8R
+              company:
+                id: comp_01JB2X7Q8R
+                name: Northwind Supply
+              currency_code: eur
+              line_count: 1
+              item_count: 24
+              checked_out_at: null
+              created_at: "2026-11-02T09:00:00.000Z"
+              updated_at: "2026-11-20T14:12:00.000Z"
+              items:
+                - id: cali_01JBC2M1B0
+                  product_id: prod_01JB2X7R00
+                  variant_id: variant_01JB2X7R10
+                  sku: CLN-500
+                  title: Surface cleaner
+                  variant_title: 500 ml
+                  thumbnail: null
+                  quantity: 24
+                  unit_price: 4.5
+                  subtotal: 108
+              item_subtotal: 108
+    "401":
+      $ref: ../components/responses/Unauthorized.yaml
+    "404":
+      $ref: ../components/responses/NotFound.yaml

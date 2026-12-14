@@ -40,7 +40,7 @@ const AccountHeader = ({
   const pathname = useLocation({ select: (location) => location.pathname })
   const { countryCode = "" } = useParams({ strict: false })
   const employee = customer.employee
-  const { canOrder } = useCatalogAccess()
+  const { canOrder, signInToView } = useCatalogAccess()
   const canApprove = employee?.permissions.includes("approve") ?? false
 
   const tabs: Tab[] = [
@@ -71,6 +71,12 @@ const AccountHeader = ({
       : []),
     ...(FEATURES.savedCarts && canOrder
       ? [{ href: "/account/saved-carts", label: "Saved carts", testId: "saved-carts-link" }]
+      : []),
+    ...(FEATURES.scheduledOrders && canOrder
+      ? [{ href: "/account/scheduled-orders", label: "Scheduled orders", testId: "scheduled-orders-link" }]
+      : []),
+    ...(FEATURES.productLists && !signInToView
+      ? [{ href: "/account/lists", label: "Lists", testId: "product-lists-link" }]
       : []),
     { href: "/account/company", label: "Company", testId: "company-link" },
     {

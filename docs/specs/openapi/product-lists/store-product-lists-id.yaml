@@ -1,0 +1,154 @@
+parameters:
+  - name: id
+    in: path
+    required: true
+    schema:
+      type: string
+get:
+  tags:
+    - Product Lists
+  operationId: storeGetProductList
+  summary: Get a product list
+  description: |
+    A product list with its items, oldest first. Visible to its owner, and to active employees of the owner's company
+    while it is shared. Anything else is 404.
+  security:
+    - publishable_api_key: []
+      jwt_token: []
+    - publishable_api_key: []
+      cookie_auth: []
+  x-waylo-permission: none
+  responses:
+    "200":
+      description: Product list
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [product_list]
+            properties:
+              product_list:
+                $ref: ../components/schemas/ProductListDetail.yaml
+          example:
+            product_list:
+              id: plist_01JBC2N0A1
+              name: Cleaning supplies
+              shared: true
+              is_owner: true
+              owner:
+                customer_id: cus_01JB2X7QB0
+                first_name: Sam
+                last_name: Park
+              company_id: comp_01JB2X7Q8R
+              item_count: 1
+              created_at: "2026-11-02T09:00:00.000Z"
+              updated_at: "2026-11-20T14:12:00.000Z"
+              items:
+                - id: plitem_01JBC2M1B3
+                  variant_id: variant_01JBC2M1A0
+                  product_id: prod_01JBC2M0Z9
+                  product_handle: shop-towel
+                  title: Shop towel
+                  variant_title: Pack of 12
+                  sku: TOWEL-12
+                  thumbnail: null
+                  quantity: 24
+                  note: For the workshop
+                  available: true
+    "401":
+      $ref: ../components/responses/Unauthorized.yaml
+    "404":
+      $ref: ../components/responses/NotFound.yaml
+post:
+  tags:
+    - Product Lists
+  operationId: storeUpdateProductList
+  summary: Rename or share a product list
+  description: |
+    Owner only. Sharing makes the list visible to the owner's colleagues; it needs an active employee of an active
+    company with `shop` (403 `permission_denied` or `company_not_active` otherwise, 404 `company_not_found` with no
+    company). Unsharing is always allowed.
+  security:
+    - publishable_api_key: []
+      jwt_token: []
+    - publishable_api_key: []
+      cookie_auth: []
+  x-waylo-permission: none
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/schemas/UpdateProductList.yaml
+        example:
+          shared: true
+  responses:
+    "200":
+      description: Product list
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [product_list]
+            properties:
+              product_list:
+                $ref: ../components/schemas/ProductList.yaml
+          example:
+            product_list:
+              id: plist_01JBC2N0A1
+              name: Cleaning supplies
+              shared: true
+              is_owner: true
+              owner:
+                customer_id: cus_01JB2X7QB0
+                first_name: Sam
+                last_name: Park
+              company_id: comp_01JB2X7Q8R
+              item_count: 4
+              created_at: "2026-11-02T09:00:00.000Z"
+              updated_at: "2026-11-20T14:12:00.000Z"
+    "400":
+      $ref: ../components/responses/BadRequest.yaml
+    "401":
+      $ref: ../components/responses/Unauthorized.yaml
+    "403":
+      $ref: ../components/responses/CompanyForbidden.yaml
+    "404":
+      $ref: ../components/responses/NotFound.yaml
+delete:
+  tags:
+    - Product Lists
+  operationId: storeDeleteProductList
+  summary: Delete a product list
+  description: Owner only. Deletes the list and its items.
+  security:
+    - publishable_api_key: []
+      jwt_token: []
+    - publishable_api_key: []
+      cookie_auth: []
+  x-waylo-permission: none
+  responses:
+    "200":
+      description: Deleted
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [id, object, deleted]
+            properties:
+              id:
+                type: string
+              object:
+                type: string
+                enum: [product_list]
+              deleted:
+                type: boolean
+                enum: [true]
+          example:
+            id: plist_01JBC2N0A1
+            object: product_list
+            deleted: true
+    "401":
+      $ref: ../components/responses/Unauthorized.yaml
+    "404":
+      $ref: ../components/responses/NotFound.yaml

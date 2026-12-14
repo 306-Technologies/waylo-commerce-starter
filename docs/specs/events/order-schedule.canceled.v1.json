@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:waylo-commerce:event:order-schedule.canceled:v1",
+  "title": "order-schedule.canceled",
+  "description": "A scheduled order was canceled by the buyer or a merchant and won't run again. Consumers read current state from the API; the payload carries IDs only. New fields may be added in v1; consumers ignore fields they do not know.",
+  "type": "object",
+  "required": [
+    "id"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Order schedule ID"
+    }
+  },
+  "examples": [
+    {
+      "id": "osch_01JEX4K2M0"
+    }
+  ]
+}

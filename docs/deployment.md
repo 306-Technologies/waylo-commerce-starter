@@ -52,8 +52,8 @@ Setup in GitHub:
 | `COOLIFY_STOREFRONT_UUID` | variable | Storefront application UUID |
 | `COOLIFY_CMS_UUID` | variable | CMS application UUID |
 | `COOLIFY_DOCS_UUID` | variable | Docs site application UUID |
-| `NEXT_PUBLIC_MEDUSA_BACKEND_URL` | variable | Public API URL |
-| `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY` | variable | Storefront publishable key (public by design) |
+| `NEXT_PUBLIC_WAYLO_BACKEND_URL` | variable | Public API URL |
+| `NEXT_PUBLIC_WAYLO_PUBLISHABLE_KEY` | variable | Storefront publishable key (public by design) |
 | `NEXT_PUBLIC_BASE_URL` | variable | Public storefront URL |
 | `NEXT_PUBLIC_DEFAULT_REGION` | variable | Default country code, for example `dk` |
 | `NEXT_PUBLIC_STORE_NAME` | variable | Store name in the header and titles |
@@ -108,7 +108,7 @@ The GHCR packages are private, so the server needs a GHCR login with a token tha
 1. Create Postgres, Redis, and the four app resources with the environment above.
 2. Create the `payload` role and schema with the SQL in [0014](adr/0014-payload-runs-inside-the-storefront.md), grant `CREATE ON DATABASE` for the first deploy, and revoke it after.
 3. Deploy. Create the admin user with an invite, so no password lands in shell history: `./node_modules/.bin/medusa user -e <email> --invite` in the server container's terminal.
-4. Create a publishable key in the admin and set `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY`, then redeploy the storefront.
+4. Create a publishable key in the admin and set `NEXT_PUBLIC_WAYLO_PUBLISHABLE_KEY`, then redeploy the storefront.
 5. Set `PAYLOAD_ALLOW_FIRST_USER=true` on the CMS, create the first CMS user at the CMS host's `/admin`, then remove it.
 
 ## Docs site

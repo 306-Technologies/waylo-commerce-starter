@@ -1,10 +1,10 @@
 import { standardSchemaResolver } from "@hookform/resolvers/standard-schema";
 import { useRouteModal } from "@medusajs/dashboard/components";
 import { Heading, Text, toast } from "@medusajs/ui";
-import { StepFocusForm } from "@waylo-commerce/admin-ui";
+import { Callout, StepFocusForm } from "@waylo-commerce/admin-ui";
 import { useForm } from "react-hook-form";
 import { useSaveTaxRule } from "../mutations";
-import { useRuleTargets, useTaxRules } from "../queries";
+import { useTaxRegionForRules, useTaxRules } from "../queries";
 import {
   STEP_FIELDS,
   TaxRuleFormSchema,
@@ -12,9 +12,11 @@ import {
   toTaxRuleBody,
   type TaxRuleFormValues,
 } from "../schemas/tax-rule-form.schema";
+import { providerNotice } from "../types";
 import {
-  TaxRuleCalculationSection,
+  TaxRuleAmountsSection,
   TaxRuleDetailsSection,
+  TaxRuleMethodSection,
   TaxRuleProductsSection,
   TaxRuleSummary,
 } from "./tax-rule-sections";
@@ -36,15 +38,22 @@ const StepTitle = ({
   </div>
 );
 
-// Creating a rule in three steps (details, calculation, products), so each screen asks one question.
-export const TaxRuleCreateForm = ({ taxRegionId }: { taxRegionId: string }) => {
+// Creating a rule in four steps (details, calculation, amounts, products), so each screen asks one question.
+export const TaxRuleCreateForm = ({
+  taxRegionId,
+  defaultCurrency,
+}: {
+  taxRegionId: string;
+  defaultCurrency: string;
+}) => {
   const { handleSuccess } = useRouteModal();
-  const targets = useRuleTargets();
   const save = useSaveTaxRule(taxRegionId);
   const existing = useTaxRules(taxRegionId);
+  const region = useTaxRegionForRules(taxRegionId);
+  const notice = region.data ? providerNotice(region.data) : null;
   const form = useForm<TaxRuleFormValues>({
     resolver: standardSchemaResolver(TaxRuleFormSchema),
-    defaultValues: toFormValues(undefined, targets.currencies[0] ?? ""),
+    defaultValues: toFormValues(undefined, defaultCurrency),
   });
 
   const onSubmit = async (values: TaxRuleFormValues) => {
@@ -86,6 +95,9 @@ export const TaxRuleCreateForm = ({ taxRegionId }: { taxRegionId: string }) => {
                 title="Create tax rule"
                 description="Add a tax such as excise, deposits or eco fees on top of the tax region's rate."
               />
+              {notice && (
+                <Callout title="This rule won't apply yet">{notice}</Callout>
+              )}
               <TaxRuleDetailsSection />
             </>
           ),
@@ -97,7 +109,18 @@ export const TaxRuleCreateForm = ({ taxRegionId }: { taxRegionId: string }) => {
           content: (
             <>
               <StepTitle title="Calculation" />
-              <TaxRuleCalculationSection />
+              <TaxRuleMethodSection />
+            </>
+          ),
+        },
+        {
+          id: "amounts",
+          label: "Amounts",
+          fields: STEP_FIELDS.amounts,
+          content: (
+            <>
+              <StepTitle title="Amounts" />
+              <TaxRuleAmountsSection />
             </>
           ),
         },

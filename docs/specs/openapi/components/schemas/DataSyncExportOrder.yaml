@@ -1,0 +1,75 @@
+type: object
+required:
+  - id
+  - deleted
+  - created_at
+  - updated_at
+  - display_id
+  - status
+  - email
+  - currency_code
+  - customer_id
+  - company_id
+  - region_id
+  - sales_channel_id
+  - subtotal
+  - discount_total
+  - shipping_total
+  - tax_total
+  - total
+  - metadata
+  - shipping_address
+  - billing_address
+  - items
+description: |
+  A placed order with its lines, addresses and totals in the currency's main unit. Draft orders are left out; quotes
+  are exported on their own. Payments, fulfillments, returns and the order's change history aren't exported.
+properties:
+  id:
+    type: string
+  deleted:
+    type: boolean
+    enum: [false]
+  created_at:
+    type: string
+    format: date-time
+  updated_at:
+    type: string
+    format: date-time
+  display_id:
+    type: number
+  status:
+    type: string
+  email:
+    type: [string, "null"]
+  currency_code:
+    type: string
+  customer_id:
+    type: [string, "null"]
+  company_id:
+    type: [string, "null"]
+    description: The company the order was placed for, or null.
+  region_id:
+    type: [string, "null"]
+  sales_channel_id:
+    type: [string, "null"]
+  subtotal:
+    type: number
+  discount_total:
+    type: number
+  shipping_total:
+    type: number
+  tax_total:
+    type: number
+  total:
+    type: number
+  metadata:
+    $ref: ./Metadata.yaml
+  shipping_address:
+    $ref: ./DataSyncExportOrderAddress.yaml
+  billing_address:
+    $ref: ./DataSyncExportOrderAddress.yaml
+  items:
+    type: array
+    items:
+      $ref: ./DataSyncExportOrderItem.yaml

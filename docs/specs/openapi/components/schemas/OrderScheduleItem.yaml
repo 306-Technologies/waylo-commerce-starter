@@ -1,0 +1,23 @@
+type: object
+description: |
+  A line the schedule orders. The product fields are read from the variant now and are null once it was deleted;
+  prices come from the cart each run builds.
+required: [variant_id, quantity, product_id, product_handle, sku, title, variant_title, thumbnail]
+properties:
+  variant_id:
+    type: string
+  quantity:
+    type: integer
+    minimum: 1
+  product_id:
+    type: [string, "null"]
+  product_handle:
+    type: [string, "null"]
+  sku:
+    type: [string, "null"]
+  title:
+    type: [string, "null"]
+  variant_title:
+    type: [string, "null"]
+  thumbnail:
+    type: [string, "null"]

@@ -1,0 +1,59 @@
+parameters:
+  - name: id
+    in: path
+    required: true
+    schema:
+      type: string
+post:
+  tags:
+    - Scheduled Orders
+  operationId: storePauseOrderSchedule
+  summary: Pause a scheduled order
+  description: |
+    Owner only. An active schedule stops running until it is resumed; dates that pass while it is paused are skipped.
+    Only an active schedule can be paused (400). Stopping a schedule needs no buyer permission, so an owner who lost
+    `shop` can still stop their orders.
+  security:
+    - publishable_api_key: []
+      jwt_token: []
+    - publishable_api_key: []
+      cookie_auth: []
+  x-waylo-permission: none
+  responses:
+    "200":
+      description: The paused schedule
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [order_schedule]
+            properties:
+              order_schedule:
+                $ref: ../components/schemas/OrderSchedule.yaml
+          example:
+            order_schedule:
+              id: osch_01JEX4K2M0
+              name: Monthly cleaning restock
+              status: paused
+              frequency: monthly
+              next_run_at: "2027-01-05T08:00:00.000Z"
+              ends_at: null
+              last_run_at: "2026-12-05T08:00:00.000Z"
+              is_owner: true
+              owner:
+                customer_id: cus_01JB2X7QB0
+                first_name: Sam
+                last_name: Park
+              company_id: comp_01JB2X7Q8R
+              region_id: reg_01JB2X1A0B
+              currency_code: eur
+              line_count: 2
+              item_count: 30
+              created_at: "2026-11-02T09:00:00.000Z"
+              updated_at: "2026-12-10T11:20:00.000Z"
+    "400":
+      $ref: ../components/responses/BadRequest.yaml
+    "401":
+      $ref: ../components/responses/Unauthorized.yaml
+    "404":
+      $ref: ../components/responses/NotFound.yaml

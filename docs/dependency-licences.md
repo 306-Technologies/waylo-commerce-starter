@@ -169,6 +169,7 @@ Every package in the production dependency tree of the workspace, grouped by the
 - `buffer-equal-constant-time`
 - `charenc`
 - `crypt`
+- `d3-ease`
 - `diff`
 - `fast-uri`
 - `hoist-non-react-statics`
@@ -197,6 +198,16 @@ Every package in the production dependency tree of the workspace, grouped by the
 - `anymatch`
 - `cli-width`
 - `cliui`
+- `d3-array`
+- `d3-color`
+- `d3-format`
+- `d3-interpolate`
+- `d3-path`
+- `d3-scale`
+- `d3-shape`
+- `d3-time`
+- `d3-time-format`
+- `d3-timer`
 - `electron-to-chromium`
 - `fastq`
 - `fs-exists-cached`
@@ -211,6 +222,7 @@ Every package in the production dependency tree of the workspace, grouped by the
 - `inflight`
 - `inherits`
 - `ini`
+- `internmap`
 - `isexe`
 - `lucide-react`
 - `mute-stream`
@@ -537,6 +549,7 @@ Every package in the production dependency tree of the workspace, grouped by the
 - `@radix-ui/react-use-size`
 - `@radix-ui/react-visually-hidden`
 - `@radix-ui/rect`
+- `@reduxjs/toolkit`
 - `@rolldown/pluginutils`
 - `@rushstack/node-core-library`
 - `@rushstack/terminal`
@@ -596,6 +609,15 @@ Every package in the production dependency tree of the workspace, grouped by the
 - `@types/body-parser`
 - `@types/busboy`
 - `@types/connect`
+- `@types/d3-array`
+- `@types/d3-color`
+- `@types/d3-ease`
+- `@types/d3-interpolate`
+- `@types/d3-path`
+- `@types/d3-scale`
+- `@types/d3-shape`
+- `@types/d3-time`
+- `@types/d3-timer`
 - `@types/debug`
 - `@types/dom-speech-recognition`
 - `@types/estree`
@@ -630,6 +652,7 @@ Every package in the production dependency tree of the workspace, grouped by the
 - `@types/triple-beam`
 - `@types/trusted-types`
 - `@types/unist`
+- `@types/use-sync-external-store`
 - `@types/whatwg-mimetype`
 - `@types/wrap-ansi`
 - `@types/ws`
@@ -714,6 +737,7 @@ Every package in the production dependency tree of the workspace, grouped by the
 - `clsx`
 - `cmdk`
 - `cn`
+- `cobe`
 - `collapse-white-space`
 - `color`
 - `color-convert`
@@ -755,6 +779,7 @@ Every package in the production dependency tree of the workspace, grouped by the
 - `dateformat`
 - `debug`
 - `decamelize`
+- `decimal.js-light`
 - `decode-named-character-reference`
 - `deeks`
 - `deepmerge`
@@ -790,6 +815,7 @@ Every package in the production dependency tree of the workspace, grouped by the
 - `es-module-lexer`
 - `es-object-atoms`
 - `es-set-tostringtag`
+- `es-toolkit`
 - `esast-util-from-estree`
 - `esast-util-from-js`
 - `esbuild`
@@ -807,6 +833,7 @@ Every package in the production dependency tree of the workspace, grouped by the
 - `estree-util-visit`
 - `estree-walker`
 - `etag`
+- `eventemitter3`
 - `events`
 - `eventsource`
 - `eventsource-parser`
@@ -897,6 +924,7 @@ Every package in the production dependency tree of the workspace, grouped by the
 - `iconv-lite`
 - `ignore`
 - `image-dimensions`
+- `immer`
 - `immutable`
 - `import-fresh`
 - `import-from`
@@ -1135,10 +1163,12 @@ Every package in the production dependency tree of the workspace, grouped by the
 - `pg`
 - `pg-cloudflare`
 - `pg-connection-string`
+- `pg-cursor`
 - `pg-pool`
 - `pg-protocol`
 - `pg-types`
 - `pgpass`
+- `phenomenon`
 - `picomatch`
 - `pino`
 - `pino-abstract-transport`
@@ -1196,6 +1226,7 @@ Every package in the production dependency tree of the workspace, grouped by the
 - `react-is`
 - `react-jwt`
 - `react-markdown`
+- `react-redux`
 - `react-refresh`
 - `react-remove-scroll`
 - `react-remove-scroll-bar`
@@ -1207,6 +1238,7 @@ Every package in the production dependency tree of the workspace, grouped by the
 - `readable-stream`
 - `readdirp`
 - `real-require`
+- `recharts`
 - `rechoir`
 - `recma-build-jsx`
 - `recma-jsx`
@@ -1214,6 +1246,8 @@ Every package in the production dependency tree of the workspace, grouped by the
 - `recma-stringify`
 - `redis-errors`
 - `redis-parser`
+- `redux`
+- `redux-thunk`
 - `regex`
 - `regex-recursion`
 - `regex-utilities`
@@ -1313,6 +1347,7 @@ Every package in the production dependency tree of the workspace, grouped by the
 - `through`
 - `tildify`
 - `tiny-inflate`
+- `tiny-invariant`
 - `tinyexec`
 - `tinyglobby`
 - `title-case`
@@ -1396,6 +1431,10 @@ Every package in the production dependency tree of the workspace, grouped by the
 - `zod`
 - `zod-validation-error`
 - `zwitch`
+
+## MIT AND ISC AND BSD-3-Clause
+
+- `victory-vendor`
 
 ## MIT/X11 (exception, see `scripts/licence-exceptions.json`)
 

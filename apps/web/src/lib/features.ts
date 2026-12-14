@@ -12,6 +12,9 @@
 //   plugin. Off, the variants table adds items one at a time instead.
 // - quickOrder: SKU entry, CSV upload and reorder, from the `quick-order` plugin.
 // - savedCarts: named and shared carts, from the `saved-carts` plugin.
+// - productLists: named and shared product lists, from the `product-lists` plugin.
+// - scheduledOrders: carts ordered later, once or on repeat, from the `scheduled-orders` plugin.
+// - invites: company employee invites by email, from the `company` plugin.
 // - freeShipping: the free-shipping progress route (not planned for Phase 1).
 export const FEATURES = {
   quotes: true,
@@ -20,6 +23,8 @@ export const FEATURES = {
   bulkAdd: true,
   quickOrder: true,
   savedCarts: true,
+  productLists: true,
+  scheduledOrders: true,
   freeShipping: false,
-  invites: false,
+  invites: true,
 } as const

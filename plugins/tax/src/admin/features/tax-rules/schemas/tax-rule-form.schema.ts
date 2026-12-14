@@ -27,7 +27,8 @@ export type TaxRuleScope = "all" | "specific"
 // The fields each step of the create form owns, validated before moving on.
 export const STEP_FIELDS = {
   details: ["name", "code"],
-  calculation: ["method", "rate", "amount", "currency_code", "volume_tiers", "measure", "measure_quantity"],
+  calculation: ["method"],
+  amounts: ["rate", "amount", "currency_code", "volume_tiers", "measure", "measure_quantity"],
   products: ["scope", "product_ids", "product_type_ids", "category_ids", "tag_ids"],
 } as const satisfies Record<string, readonly (keyof TaxRuleFormValues)[]>
 
@@ -92,6 +93,9 @@ export const TaxRuleFormSchema = z
           ctx.addIssue({ code: "custom", path: ["volume_tiers", index, "amount"], message: "0 or more" })
         }
       })
+      if (values.volume_tiers.length && values.volume_tiers.every((tier) => Number(tier.amount) <= 0)) {
+        ctx.addIssue({ code: "custom", path: ["volume_tiers"], message: "Enter an amount above 0 on at least one tier" })
+      }
       const quantities = values.volume_tiers.map((tier) => Number(tier.min_quantity))
       if (new Set(quantities).size !== quantities.length) {
         ctx.addIssue({ code: "custom", path: ["volume_tiers"], message: "Each tier needs its own quantity" })
@@ -139,10 +143,9 @@ export function toFormValues(rule: TaxRule | undefined, currency: string): TaxRu
     rate: rule?.rate === null || rule?.rate === undefined ? "" : String(rule.rate),
     amount: rule?.amount === null || rule?.amount === undefined ? "" : String(rule.amount),
     currency_code: rule?.currency_code ?? currency,
-    volume_tiers: (rule?.volume_tiers ?? [{ min_quantity: 1, amount: 0 }]).map((tier) => ({
-      min_quantity: String(tier.min_quantity),
-      amount: String(tier.amount),
-    })),
+    volume_tiers: rule?.volume_tiers?.length
+      ? rule.volume_tiers.map((tier) => ({ min_quantity: String(tier.min_quantity), amount: String(tier.amount) }))
+      : [{ min_quantity: "1", amount: "" }],
     measure: rule?.measure ?? "weight",
     measure_quantity: rule?.measure_quantity ? String(rule.measure_quantity) : "100",
     product_ids: rule?.applies_to?.product_ids ?? [],

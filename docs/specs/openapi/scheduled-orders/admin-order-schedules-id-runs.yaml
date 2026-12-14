@@ -1,0 +1,68 @@
+parameters:
+  - name: id
+    in: path
+    required: true
+    schema:
+      type: string
+get:
+  tags:
+    - Scheduled Orders
+  operationId: adminListOrderScheduleRuns
+  summary: List a scheduled order's runs
+  description: Every date the schedule ran, newest first, with the order it placed or the cart waiting for checkout.
+  security:
+    - jwt_token: []
+    - cookie_auth: []
+    - secret_api_key: []
+  parameters:
+    - name: limit
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+    - name: offset
+      in: query
+      schema:
+        type: integer
+        minimum: 0
+        default: 0
+  responses:
+    "200":
+      description: Runs
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [runs, count, limit, offset]
+            properties:
+              runs:
+                type: array
+                items:
+                  $ref: ../components/schemas/OrderScheduleRun.yaml
+              count:
+                type: integer
+              limit:
+                type: integer
+              offset:
+                type: integer
+          example:
+            runs:
+              - id: oschrun_01JEX9D1F2
+                scheduled_for: "2026-12-05T08:00:00.000Z"
+                status: placed
+                cart_id: cart_01JEX9D0Z1
+                order_id: order_01JEX9D2G3
+                reason_code: null
+                created_at: "2026-12-05T08:00:02.000Z"
+                updated_at: "2026-12-05T08:00:04.000Z"
+            count: 1
+            limit: 20
+            offset: 0
+    "401":
+      $ref: ../components/responses/Unauthorized.yaml
+    "403":
+      $ref: ../components/responses/AccessForbidden.yaml
+    "404":
+      $ref: ../components/responses/NotFound.yaml

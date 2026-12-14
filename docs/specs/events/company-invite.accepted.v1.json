@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:waylo-commerce:event:company-invite.accepted:v1",
+  "title": "company-invite.accepted",
+  "description": "An invite was accepted and the invitee became an active employee. `employee.created` is emitted too. New fields may be added in v1; consumers ignore fields they do not know.",
+  "type": "object",
+  "required": ["id", "company_id", "employee_id"],
+  "properties": {
+    "id": { "type": "string", "description": "Invite ID" },
+    "company_id": { "type": "string", "description": "Company ID" },
+    "employee_id": { "type": "string", "description": "The new employee's ID" }
+  },
+  "examples": [{ "id": "cinv_01JB2X7R2K", "company_id": "comp_01JB2X7Q8R", "employee_id": "emp_01JB2X7QA1" }]
+}

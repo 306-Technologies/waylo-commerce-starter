@@ -3,5 +3,6 @@ export const companyEmployeeKeys = {
   company: (companyId: string) => [...companyEmployeeKeys.all, companyId] as const,
   list: (companyId: string, includeRemoved: boolean) =>
     [...companyEmployeeKeys.company(companyId), { includeRemoved }] as const,
+  invites: (companyId: string) => [...companyEmployeeKeys.company(companyId), "invites"] as const,
   customerSearch: (q: string) => ["company-employees", "customer-search", q] as const,
 }

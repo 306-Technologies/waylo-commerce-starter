@@ -1,0 +1,124 @@
+parameters:
+  - name: entity
+    in: path
+    required: true
+    schema:
+      $ref: ../components/schemas/DataSyncExportEntity.yaml
+get:
+  tags: [Data Sync]
+  operationId: exportAdminDataSyncEntity
+  summary: Export records for a full sync
+  description: |
+    Reads every record of one type, a page at a time, so a connected system can rebuild its copy of the tenant from
+    nothing. Start without `cursor` and pass each page's `next_cursor` until `has_more` is `false`. Records are ordered
+    by `updated_at`, then `id`, and deleted records come back as tombstones (`deleted: true`). Products, variants and
+    customer groups carry the `source_references` they were synced with.
+
+    For an incremental sync, send `updated_after` set to when your previous run started, and keep it the same on every
+    page. It compares the record's own `updated_at`. Some changes don't move it: a product's variants, prices, sales
+    channels and categories, a price list's prices, a customer's groups and addresses, a company's employees, and a
+    quote's draft order lines. Run a full export to pick those up.
+
+    Orders are placed orders only; draft orders aren't exported, and a quote's lines come with the quote.
+
+    Customer, order and quote records are personal data, so this route needs `data_sync:view` (staff users; secret API
+    keys aren't limited by roles).
+  security:
+    - jwt_token: []
+    - cookie_auth: []
+    - secret_api_key: []
+  parameters:
+    - name: updated_after
+      in: query
+      description: Only records whose `updated_at` is later than this time (ISO 8601, with an offset or `Z`).
+      schema:
+        type: string
+        format: date-time
+    - name: cursor
+      in: query
+      description: The previous page's `next_cursor`. Opaque.
+      schema:
+        type: string
+        maxLength: 512
+    - name: limit
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 500
+        default: 100
+  responses:
+    "200":
+      description: One page of records.
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/DataSyncExportPage.yaml
+          example:
+            {
+              "entity": "products",
+              "items": [
+                {
+                  "id": "prod_01JDT3ZK8Q",
+                  "deleted": false,
+                  "created_at": "2026-12-01T09:00:00.000Z",
+                  "updated_at": "2026-12-02T10:15:00.000Z",
+                  "title": "Shop towel",
+                  "handle": "shop-towel",
+                  "subtitle": null,
+                  "description": "Cotton shop towels, pack of 25.",
+                  "status": "published",
+                  "thumbnail": null,
+                  "external_id": null,
+                  "collection_id": null,
+                  "type_id": null,
+                  "discountable": true,
+                  "weight": null,
+                  "metadata": null,
+                  "sales_channel_ids": ["sc_01JDT2S6M2"],
+                  "category_ids": [],
+                  "options": [
+                    { "id": "opt_01JDT3ZK9A", "title": "Size", "values": [{ "id": "optval_01JDT3ZK9B", "value": "M" }] }
+                  ],
+                  "variants": [
+                    {
+                      "id": "variant_01JDT3ZKA1",
+                      "title": "M",
+                      "sku": "TOWEL-M",
+                      "barcode": null,
+                      "ean": null,
+                      "upc": null,
+                      "manage_inventory": true,
+                      "allow_backorder": false,
+                      "weight": null,
+                      "variant_rank": 0,
+                      "metadata": null,
+                      "options": [{ "id": "optval_01JDT3ZK9B", "option_id": "opt_01JDT3ZK9A", "value": "M" }],
+                      "inventory_items": [{ "inventory_item_id": "iitem_01JDT3ZKB2", "required_quantity": 1 }],
+                      "prices": [
+                        { "id": "price_01JDT3ZKC3", "currency_code": "usd", "amount": 12.5, "min_quantity": null, "max_quantity": null, "rules": [] }
+                      ],
+                      "source_references": [{ "source_system": "erp", "source_id": "ITEM-1001-M" }]
+                    }
+                  ],
+                  "source_references": [{ "source_system": "erp", "source_id": "ITEM-1001" }]
+                },
+                {
+                  "id": "prod_01JDT40F2C",
+                  "deleted": true,
+                  "deleted_at": "2026-12-03T08:00:00.000Z",
+                  "updated_at": "2026-12-03T08:00:00.000Z"
+                }
+              ],
+              "limit": 100,
+              "next_cursor": null,
+              "has_more": false
+            }
+    "400":
+      $ref: ../components/responses/BadRequest.yaml
+    "401":
+      $ref: ../components/responses/Unauthorized.yaml
+    "403":
+      $ref: ../components/responses/AccessForbidden.yaml
+    "404":
+      $ref: ../components/responses/NotFound.yaml

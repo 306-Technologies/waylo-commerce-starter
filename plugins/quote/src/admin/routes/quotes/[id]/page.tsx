@@ -1,34 +1,34 @@
-import { LayoutComposer } from "@medusajs/dashboard/components"
-import { Container, Text } from "@medusajs/ui"
-import { useParams } from "react-router-dom"
-import type { LoaderFunctionArgs } from "react-router-dom"
-import { quotesApi } from "../../../features/quotes/api"
-import { QuoteCustomerSection } from "../../../features/quotes/components/quote-customer-section"
-import { QuoteGeneralSection } from "../../../features/quotes/components/quote-general-section"
-import { QuoteMessagesSection } from "../../../features/quotes/components/quote-messages-section"
-import { QuoteSummarySection } from "../../../features/quotes/components/quote-summary-section"
-import { useQuote, useQuotePreview } from "../../../features/quotes/queries"
-import type { QuoteResponse } from "../../../features/quotes/types"
+import { LayoutComposer } from "@medusajs/dashboard/components";
+import { Container, Text } from "@medusajs/ui";
+import { useParams } from "react-router-dom";
+import type { LoaderFunctionArgs } from "react-router-dom";
+import { quotesApi } from "../../../features/quotes/api";
+import { QuoteCustomerSection } from "../../../features/quotes/components/quote-customer-section";
+import { QuoteGeneralSection } from "../../../features/quotes/components/quote-general-section";
+import { QuoteMessagesSection } from "../../../features/quotes/components/quote-messages-section";
+import { QuoteSummarySection } from "../../../features/quotes/components/quote-summary-section";
+import { useQuote, useQuotePreview } from "../../../features/quotes/queries";
+import type { QuoteResponse } from "../../../features/quotes/types";
 
 export const loader = async ({
   params,
 }: LoaderFunctionArgs): Promise<QuoteResponse> => {
   if (!params.id) {
-    throw new Error("Quote ID is missing")
+    throw new Error("Quote ID is missing");
   }
 
-  return quotesApi.retrieve(params.id)
-}
+  return quotesApi.retrieve(params.id);
+};
 
 export const handle = {
   breadcrumb: ({ data }: { data?: QuoteResponse }) =>
     data ? `#${data.quote.draft_order.display_id}` : undefined,
-}
+};
 
 const QuotePage = () => {
-  const { id = "" } = useParams()
-  const { data, isLoading, isError } = useQuote(id)
-  const { data: preview } = useQuotePreview(data?.quote.draft_order_id)
+  const { id = "" } = useParams();
+  const { data, isLoading, isError } = useQuote(id);
+  const { data: preview } = useQuotePreview(data?.quote.draft_order_id);
 
   if (isLoading) {
     return (
@@ -37,7 +37,7 @@ const QuotePage = () => {
           Loading…
         </Text>
       </Container>
-    )
+    );
   }
 
   if (isError || !data) {
@@ -47,10 +47,10 @@ const QuotePage = () => {
           Couldn't load quote.
         </Text>
       </Container>
-    )
+    );
   }
 
-  const { quote } = data
+  const { quote } = data;
 
   return (
     <LayoutComposer
@@ -78,7 +78,7 @@ const QuotePage = () => {
         ),
       }}
     />
-  )
-}
+  );
+};
 
-export default QuotePage
+export default QuotePage;

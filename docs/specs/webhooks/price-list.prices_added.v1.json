@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:waylo-commerce:webhook:price-list.prices_added:v1",
+  "title": "price-list.prices_added",
+  "description": "Prices were added to a price list. Read the prices from the API. The webhook body an automation's webhook action POSTs for price-list.prices_added: the price list as it was when the event was handled, with the catalog's fields. Delivered at least once; dedupe on id. New fields may be added in v1; consumers ignore fields they do not know.",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "version",
+    "timestamp",
+    "data"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Event ID. The same for every action and retry of one event"
+    },
+    "type": {
+      "const": "price-list.prices_added",
+      "description": "Event name"
+    },
+    "version": {
+      "const": "v1",
+      "description": "Payload version"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the payload was built"
+    },
+    "data": {
+      "type": "object",
+      "description": "The price list",
+      "required": [
+        "id",
+        "title",
+        "description",
+        "status",
+        "type",
+        "starts_at",
+        "ends_at",
+        "created_at",
+        "updated_at"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Price list ID"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title"
+        },
+        "description": {
+          "type": "string",
+          "description": "Description"
+        },
+        "status": {
+          "type": "string",
+          "description": "Status: active or draft"
+        },
+        "type": {
+          "type": "string",
+          "description": "Type: sale or override"
+        },
+        "starts_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "description": "When the prices start to apply, null for no start"
+        },
+        "ends_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "description": "When the prices stop applying, null for no end"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the price list was created"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the price list last changed"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "evt_70726963652d6c6973742e7072",
+      "type": "price-list.prices_added",
+      "version": "v1",
+      "timestamp": "2026-11-12T09:00:01.000Z",
+      "data": {
+        "id": "plist_01JB2X7Q4E",
+        "title": "Contract prices",
+        "description": "Negotiated prices for key accounts",
+        "status": "active",
+        "type": "override",
+        "starts_at": null,
+        "ends_at": "2027-01-01T00:00:00.000Z",
+        "created_at": "2026-11-12T09:00:00.000Z",
+        "updated_at": "2026-11-12T09:05:00.000Z"
+      }
+    }
+  ]
+}

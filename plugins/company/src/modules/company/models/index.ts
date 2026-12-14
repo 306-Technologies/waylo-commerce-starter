@@ -1,6 +1,7 @@
 export { default as Company } from "./company"
 export { default as CompanyAddress } from "./company-address"
 export { default as CompanyCredit } from "./company-credit"
+export { default as CompanyInvite } from "./company-invite"
 export { default as Employee } from "./employee"
 export { default as NetTermsOrder } from "./net-terms-order"
 export { default as SalesRepAssignment } from "./sales-rep-assignment"

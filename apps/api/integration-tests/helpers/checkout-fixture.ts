@@ -135,6 +135,19 @@ export async function createCart(
   return response.data.cart.id
 }
 
+export async function createPaymentCollection(
+  api: TestApi,
+  cartId: string,
+  headers: Record<string, string>
+) {
+  const collection = await api.post<{ payment_collection: { id: string } }>(
+    "/store/payment-collections",
+    { cart_id: cartId },
+    { headers }
+  )
+  return collection.data.payment_collection.id
+}
+
 // Pays with the system provider, or the given one, and completes the cart.
 export async function checkout(
   api: TestApi,
@@ -142,13 +155,9 @@ export async function checkout(
   headers: Record<string, string>,
   providerId = "pp_system_default"
 ): Promise<CompleteResult> {
-  const collection = await api.post<{ payment_collection: { id: string } }>(
-    "/store/payment-collections",
-    { cart_id: cartId },
-    { headers }
-  )
+  const collectionId = await createPaymentCollection(api, cartId, headers)
   await api.post(
-    `/store/payment-collections/${collection.data.payment_collection.id}/payment-sessions`,
+    `/store/payment-collections/${collectionId}/payment-sessions`,
     { provider_id: providerId },
     { headers }
   )

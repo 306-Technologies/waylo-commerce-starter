@@ -65,12 +65,12 @@ const RemoveEmployeePrompt = ({ employee }: { employee: QueryEmployee }) => {
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel className="h-10 shadow-outline">
+          <AlertDialogCancel>
             Cancel
           </AlertDialogCancel>
           <AlertDialogAction
             variant="danger"
-            className="h-10 px-4 shadow-none"
+           
             onClick={handleRemove}
             disabled={isRemoving}
           >
@@ -82,7 +82,7 @@ const RemoveEmployeePrompt = ({ employee }: { employee: QueryEmployee }) => {
   )
 }
 
-const ROLE_LABELS: Record<CompanyRole, string> = {
+export const ROLE_LABELS: Record<CompanyRole, string> = {
   owner: "Owner",
   admin: "Admin",
   buyer: "Buyer",

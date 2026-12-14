@@ -42,6 +42,46 @@ const PRODUCT_FIELDS = [
   field("updated_at", "Updated at", "date"),
 ]
 
+const VARIANT_FIELDS = [
+  field("id", "Variant ID"),
+  field("title", "Title"),
+  field("sku", "SKU"),
+  field("product_id", "Product ID"),
+  field("manage_inventory", "Manages inventory", "boolean"),
+  field("allow_backorder", "Allows backorders", "boolean"),
+  field("prices.amount", "Price amounts", "number"),
+  field("prices.currency_code", "Price currencies"),
+  field("prices.min_quantity", "Price minimum quantities", "number"),
+  field("prices.max_quantity", "Price maximum quantities", "number"),
+  field("prices.price_list_id", "Price list IDs"),
+  field("created_at", "Created at", "date"),
+  field("updated_at", "Updated at", "date"),
+]
+
+const PRICE_LIST_FIELDS = [
+  field("id", "Price list ID"),
+  field("title", "Title"),
+  field("description", "Description"),
+  field("status", "Status"),
+  field("type", "Type"),
+  field("starts_at", "Starts at", "date"),
+  field("ends_at", "Ends at", "date"),
+  field("created_at", "Created at", "date"),
+  field("updated_at", "Updated at", "date"),
+]
+
+const STOCK_FIELDS = [
+  field("id", "Inventory level ID"),
+  field("inventory_item_id", "Inventory item ID"),
+  field("inventory_item.sku", "SKU"),
+  field("location_id", "Stock location ID"),
+  field("stocked_quantity", "Stocked quantity", "number"),
+  field("reserved_quantity", "Reserved quantity", "number"),
+  field("incoming_quantity", "Incoming quantity", "number"),
+  field("available_quantity", "Available quantity", "number"),
+  field("updated_at", "Updated at", "date"),
+]
+
 const QUOTE_FIELDS = [
   field("id", "Quote ID"),
   field("status", "Status"),
@@ -59,6 +99,18 @@ const COMPANY_FIELDS = [
   field("status", "Status"),
   field("currency_code", "Currency"),
   field("created_at", "Created at", "date"),
+]
+
+const EMPLOYEE_FIELDS = [
+  field("id", "Employee ID"),
+  field("company_id", "Company ID"),
+  field("customer_id", "Customer ID"),
+  field("role", "Role"),
+  field("status", "Status"),
+  field("customer.email", "Email"),
+  field("customer.first_name", "First name"),
+  field("customer.last_name", "Last name"),
+  field("created_at", "Joined at", "date"),
 ]
 
 const APPROVAL_FIELDS = [
@@ -97,15 +149,38 @@ export const AUTOMATION_EVENTS: AutomationEventDefinition[] = [
     ["product.created", "Product created"],
     ["product.updated", "Product updated"],
   ]),
+  ...events("Product variants", "product_variant", VARIANT_FIELDS, [
+    ["product-variant.created", "Variant created"],
+    ["product-variant.updated", "Variant or its prices updated"],
+  ]),
+  ...events("Price lists", "price_list", PRICE_LIST_FIELDS, [
+    ["price-list.created", "Price list created"],
+    ["price-list.updated", "Price list updated"],
+    ["price-list.prices_added", "Price list prices added"],
+    ["price-list.prices_updated", "Price list prices updated"],
+    ["price-list.prices_removed", "Price list prices removed"],
+  ]),
+  ...events("Stock", "inventory_level", STOCK_FIELDS, [
+    ["inventory-level.created", "Stock level created"],
+    ["inventory-level.updated", "Stock level updated"],
+  ]),
   ...events("Quotes", "quote", QUOTE_FIELDS, [
     ["quote.requested", "Quote requested"],
     ["quote.sent", "Quote sent"],
     ["quote.accepted", "Quote accepted"],
     ["quote.rejected", "Quote rejected"],
+    ["quote.changes-requested", "Quote changes requested"],
+    ["quote.expired", "Quote expired"],
   ]),
   ...events("Companies", "company", COMPANY_FIELDS, [
     ["company.created", "Company created"],
     ["company.approved", "Company approved"],
+    ["company.updated", "Company updated"],
+  ]),
+  ...events("Employees", "employee", EMPLOYEE_FIELDS, [
+    ["employee.created", "Employee added"],
+    ["employee.updated", "Employee updated"],
+    ["employee.removed", "Employee removed"],
   ]),
   ...events("Approvals", "approval_request", APPROVAL_FIELDS, [
     ["approval-request.created", "Approval requested"],
@@ -119,7 +194,7 @@ export const AUTOMATION_EVENT_NAMES = AUTOMATION_EVENTS.map((event) => event.nam
 export const TEST_EVENT = "automation.test"
 
 // Dotted fields under these keys are lists of records; others are one record.
-const LIST_FIELDS = ["items"]
+const LIST_FIELDS = ["items", "prices"]
 
 export const findAutomationEvent = (
   name: string

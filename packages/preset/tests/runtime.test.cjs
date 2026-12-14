@@ -8,8 +8,8 @@ test("stays in-memory and shared when no Redis or worker mode is configured", ()
   const config = withWayloCommerce({ projectConfig }, { env: {} })
 
   assert.deepEqual(
-    config.modules.map((module) => module.resolve),
-    ["@medusajs/medusa/payment", "@medusajs/medusa/tax"]
+    config.modules.map((module) => module.resolve.split("/").pop()),
+    ["analytics-workspace", "sales-facts", "analytics-reader", "analytics-sql", "payment", "tax"]
   )
   assert.equal(config.projectConfig.workerMode, "shared")
   assert.equal(config.admin.disable, false)
@@ -37,10 +37,10 @@ test("keeps project modules after the runtime modules", () => {
   const custom = { resolve: "./src/modules/custom" }
   const config = withWayloCommerce({ projectConfig, modules: [custom] }, { env: { REDIS_URL: "redis://r" } })
 
-  assert.equal(config.modules.length, 7)
-  assert.equal(config.modules[4], custom)
-  assert.equal(config.modules[5].resolve, "@medusajs/medusa/payment")
-  assert.equal(config.modules[6].resolve, "@medusajs/medusa/tax")
+  assert.equal(config.modules.length, 11)
+  assert.equal(config.modules[8], custom)
+  assert.equal(config.modules[9].resolve, "@medusajs/medusa/payment")
+  assert.equal(config.modules[10].resolve, "@medusajs/medusa/tax")
 })
 
 test("a worker disables the admin and a server keeps it", () => {
@@ -62,6 +62,11 @@ test("refuses a split server and worker without Redis, and production without a 
     () => runtimeModules({ REDIS_URL: "redis://r", NODE_ENV: "production" }),
     /TENANT_ID must be set/
   )
+})
+
+test("loads in server mode without Redis, as Medusa's db:migrate, exec and user commands run", () => {
+  const config = withWayloCommerce({ projectConfig }, { env: { MEDUSA_WORKER_MODE: "server" } })
+  assert.equal(config.projectConfig.workerMode, "server")
 })
 
 test("rejects an unknown worker mode, a bad tenant id and bad event attempts", () => {

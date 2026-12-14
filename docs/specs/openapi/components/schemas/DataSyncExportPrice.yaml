@@ -1,0 +1,27 @@
+type: object
+required: [id, currency_code, amount, min_quantity, max_quantity, rules]
+description: A price in major units (49.99 is `49.99`).
+properties:
+  id:
+    type: string
+  currency_code:
+    type: string
+  amount:
+    type: number
+  min_quantity:
+    type: [number, "null"]
+  max_quantity:
+    type: [number, "null"]
+  rules:
+    type: array
+    description: Conditions the price applies under, for example `region_id`.
+    items:
+      type: object
+      required: [attribute, operator, value]
+      properties:
+        attribute:
+          type: string
+        operator:
+          type: string
+        value:
+          type: string

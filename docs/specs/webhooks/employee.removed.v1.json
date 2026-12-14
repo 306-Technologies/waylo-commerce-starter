@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:waylo-commerce:webhook:employee.removed:v1",
+  "title": "employee.removed",
+  "description": "An employee was removed from their company, or their company was deleted. The row stays with status removed. The webhook body an automation's webhook action POSTs for employee.removed: the employee as it was when the event was handled, with the catalog's fields. Delivered at least once; dedupe on id. New fields may be added in v1; consumers ignore fields they do not know.",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "version",
+    "timestamp",
+    "data"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Event ID. The same for every action and retry of one event"
+    },
+    "type": {
+      "const": "employee.removed",
+      "description": "Event name"
+    },
+    "version": {
+      "const": "v1",
+      "description": "Payload version"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the payload was built"
+    },
+    "data": {
+      "type": "object",
+      "description": "The employee",
+      "required": [
+        "id",
+        "company_id",
+        "customer_id",
+        "role",
+        "status",
+        "created_at"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Employee ID"
+        },
+        "company_id": {
+          "type": "string",
+          "description": "Company ID"
+        },
+        "customer_id": {
+          "type": "string",
+          "description": "Customer ID of the buyer"
+        },
+        "role": {
+          "type": "string",
+          "description": "Role: owner, admin, buyer or viewer"
+        },
+        "status": {
+          "type": "string",
+          "description": "Status: invited, active or removed"
+        },
+        "customer": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "The buyer's customer record",
+          "required": [
+            "email",
+            "first_name",
+            "last_name"
+          ],
+          "properties": {
+            "email": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Email"
+            },
+            "first_name": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "First name"
+            },
+            "last_name": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Last name"
+            }
+          }
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the employee joined the company"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "evt_656d706c6f7965652e72656d6f",
+      "type": "employee.removed",
+      "version": "v1",
+      "timestamp": "2026-11-12T09:00:01.000Z",
+      "data": {
+        "id": "emp_01JB2X7QA1",
+        "company_id": "comp_01JB2X7Q8R",
+        "customer_id": "cus_01JB2X7Q9A",
+        "role": "buyer",
+        "status": "active",
+        "customer": {
+          "email": "buyer@example.com",
+          "first_name": "Ada",
+          "last_name": "Lovelace"
+        },
+        "created_at": "2026-11-12T09:00:00.000Z"
+      }
+    }
+  ]
+}

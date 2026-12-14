@@ -1,0 +1,15 @@
+type: object
+required: [cart_id]
+additionalProperties: false
+properties:
+  cart_id:
+    type: string
+    minLength: 1
+  item_ids:
+    type: array
+    description: The list items to add. Leave it out to add the whole list.
+    minItems: 1
+    maxItems: 500
+    items:
+      type: string
+      minLength: 1

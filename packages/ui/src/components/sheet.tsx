@@ -22,7 +22,7 @@ const SheetContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        "fixed inset-y-2 z-50 flex w-full flex-1 flex-col rounded-lg border border-border bg-card text-card-foreground shadow-modal outline-none max-sm:inset-x-2 max-sm:w-[calc(100%-1rem)] sm:right-2 sm:max-w-xl",
+        "fixed inset-y-2 z-50 flex w-full flex-1 flex-col rounded-3xl bg-card text-card-foreground shadow-modal outline-none max-sm:inset-x-2 max-sm:w-[calc(100%-1rem)] sm:right-2 sm:max-w-xl",
         "duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:slide-out-to-right-1/2 data-[state=open]:slide-in-from-right-1/2",
         className,
       )}
@@ -47,7 +47,7 @@ const SheetHeader = ({
     {...props}
   >
     <div className="flex flex-col gap-y-1">{children}</div>
-    <DialogPrimitive.Close className="rounded-sm p-1 text-muted-foreground outline-none transition hover:bg-muted hover:text-foreground focus-visible:shadow-focus">
+    <DialogPrimitive.Close className="rounded-lg p-1 text-muted-foreground outline-none transition hover:bg-muted hover:text-foreground focus-visible:shadow-focus">
       <X aria-hidden className="size-4" />
       <span className="sr-only">Close</span>
     </DialogPrimitive.Close>

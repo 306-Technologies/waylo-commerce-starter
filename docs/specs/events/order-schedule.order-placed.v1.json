@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:waylo-commerce:event:order-schedule.order-placed:v1",
+  "title": "order-schedule.order-placed",
+  "description": "A scheduled order's run placed its order, paid by invoice. Medusa's own order.placed is emitted for the order too. Consumers read current state from the API; the payload carries IDs only. New fields may be added in v1; consumers ignore fields they do not know.",
+  "type": "object",
+  "required": [
+    "id",
+    "run_id",
+    "order_id"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Order schedule ID"
+    },
+    "run_id": {
+      "type": "string",
+      "description": "Order schedule run ID"
+    },
+    "order_id": {
+      "type": "string",
+      "description": "ID of the order the run placed"
+    }
+  },
+  "examples": [
+    {
+      "id": "osch_01JEX4K2M0",
+      "run_id": "oschrun_01JD2P4Q7R",
+      "order_id": "order_01JD2P4R1S"
+    }
+  ]
+}

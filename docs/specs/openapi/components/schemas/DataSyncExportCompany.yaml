@@ -1,0 +1,49 @@
+type: object
+required: [id, deleted, created_at, updated_at, name, email, phone, tax_id, currency_code, status, customer_group_id, metadata, employees]
+description: Addresses, spending limits and net terms aren't exported.
+properties:
+  id:
+    type: string
+  deleted:
+    type: boolean
+    enum: [false]
+  created_at:
+    type: string
+    format: date-time
+  updated_at:
+    type: string
+    format: date-time
+  name:
+    type: string
+  email:
+    type: string
+  phone:
+    type: [string, "null"]
+  tax_id:
+    type: [string, "null"]
+  currency_code:
+    type: string
+  status:
+    type: string
+    enum: [pending, active, suspended]
+  customer_group_id:
+    type: string
+  metadata:
+    $ref: ./Metadata.yaml
+  employees:
+    type: array
+    description: Removed employees are included with status `removed`.
+    items:
+      type: object
+      required: [id, customer_id, role, status]
+      properties:
+        id:
+          type: string
+        customer_id:
+          type: string
+        role:
+          type: string
+          enum: [owner, admin, buyer, viewer]
+        status:
+          type: string
+          enum: [invited, active, removed]

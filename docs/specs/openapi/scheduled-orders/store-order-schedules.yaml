@@ -1,0 +1,120 @@
+get:
+  tags:
+    - Scheduled Orders
+  operationId: storeListOrderSchedules
+  summary: List scheduled orders
+  description: |
+    The signed-in customer's scheduled orders, then, with `view_company_orders`, their company's other schedules
+    (read-only), next run first. Canceled and completed schedules are listed too.
+  security:
+    - publishable_api_key: []
+      jwt_token: []
+    - publishable_api_key: []
+      cookie_auth: []
+  x-waylo-permission: none
+  responses:
+    "200":
+      description: Scheduled orders
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [order_schedules]
+            properties:
+              order_schedules:
+                type: array
+                items:
+                  $ref: ../components/schemas/OrderSchedule.yaml
+          example:
+            order_schedules:
+              - id: osch_01JEX4K2M0
+                name: Monthly cleaning restock
+                status: active
+                frequency: monthly
+                next_run_at: "2027-01-05T08:00:00.000Z"
+                ends_at: null
+                last_run_at: "2026-12-05T08:00:00.000Z"
+                is_owner: true
+                owner:
+                  customer_id: cus_01JB2X7QB0
+                  first_name: Sam
+                  last_name: Park
+                company_id: comp_01JB2X7Q8R
+                region_id: reg_01JB2X1A0B
+                currency_code: eur
+                line_count: 2
+                item_count: 30
+                created_at: "2026-11-02T09:00:00.000Z"
+                updated_at: "2026-12-05T08:00:03.000Z"
+    "401":
+      $ref: ../components/responses/Unauthorized.yaml
+post:
+  tags:
+    - Scheduled Orders
+  operationId: storeCreateOrderSchedule
+  summary: Schedule an order from a cart
+  description: |
+    Copies one of the signed-in customer's open carts (items, shipping and billing address, shipping option) into a
+    schedule that places the order on `next_run_at`, once or on repeat. The cart itself is left as it is. Each run
+    builds a new cart at that day's prices and pays it by invoice; when the company has no active net terms, or
+    checkout is refused, the run keeps the cart and the buyer finishes checkout. A cart with no items is 400; another
+    customer's cart is 404. Company members need `shop` in an active company (403 `permission_denied` or
+    `company_not_active`); customers without a company schedule for themselves.
+  security:
+    - publishable_api_key: []
+      jwt_token: []
+    - publishable_api_key: []
+      cookie_auth: []
+  x-waylo-permission: shop
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/schemas/CreateOrderSchedule.yaml
+        example:
+          cart_id: cart_01JBC2M1A0
+          name: Monthly cleaning restock
+          frequency: monthly
+          next_run_at: "2026-12-05T08:00:00.000Z"
+          ends_at: null
+  responses:
+    "201":
+      description: Scheduled order
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [order_schedule]
+            properties:
+              order_schedule:
+                $ref: ../components/schemas/OrderSchedule.yaml
+          example:
+            order_schedule:
+              id: osch_01JEX4K2M0
+              name: Monthly cleaning restock
+              status: active
+              frequency: monthly
+              next_run_at: "2026-12-05T08:00:00.000Z"
+              ends_at: null
+              last_run_at: null
+              is_owner: true
+              owner:
+                customer_id: cus_01JB2X7QB0
+                first_name: Sam
+                last_name: Park
+              company_id: comp_01JB2X7Q8R
+              region_id: reg_01JB2X1A0B
+              currency_code: eur
+              line_count: 2
+              item_count: 30
+              created_at: "2026-11-02T09:00:00.000Z"
+              updated_at: "2026-11-02T09:00:00.000Z"
+    "400":
+      $ref: ../components/responses/BadRequest.yaml
+    "401":
+      $ref: ../components/responses/Unauthorized.yaml
+    "403":
+      $ref: ../components/responses/CompanyForbidden.yaml
+    "404":
+      $ref: ../components/responses/NotFound.yaml

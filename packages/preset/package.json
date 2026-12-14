@@ -40,7 +40,10 @@
     "@waylo-commerce/data-sync": "workspace:*",
     "@waylo-commerce/invoices": "workspace:*",
     "@waylo-commerce/quick-order": "workspace:*",
-    "@waylo-commerce/saved-carts": "workspace:*"
+    "@waylo-commerce/saved-carts": "workspace:*",
+    "@waylo-commerce/product-lists": "workspace:*",
+    "@waylo-commerce/scheduled-orders": "workspace:*",
+    "@waylo-commerce/analytics": "workspace:*"
   },
   "devDependencies": {
     "@medusajs/framework": "2.22.0",

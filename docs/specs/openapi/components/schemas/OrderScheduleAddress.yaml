@@ -1,0 +1,24 @@
+type: object
+description: An address copied from the cart the schedule was made from.
+required: [first_name, last_name, company, address_1, address_2, city, province, postal_code, country_code, phone]
+properties:
+  first_name:
+    type: [string, "null"]
+  last_name:
+    type: [string, "null"]
+  company:
+    type: [string, "null"]
+  address_1:
+    type: string
+  address_2:
+    type: [string, "null"]
+  city:
+    type: [string, "null"]
+  province:
+    type: [string, "null"]
+  postal_code:
+    type: [string, "null"]
+  country_code:
+    type: string
+  phone:
+    type: [string, "null"]

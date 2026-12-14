@@ -52,3 +52,27 @@ export function useDeleteSpendingLimit(companyId: string) {
     onSuccess: invalidate,
   })
 }
+
+export function useInviteEmployee(companyId: string) {
+  const invalidate = useInvalidate(companyId)
+  return useMutation({
+    mutationFn: (body: { email: string; role?: CompanyRole }) => companyEmployeesApi.invite(companyId, body),
+    onSuccess: invalidate,
+  })
+}
+
+export function useResendInvite(companyId: string) {
+  const invalidate = useInvalidate(companyId)
+  return useMutation({
+    mutationFn: (id: string) => companyEmployeesApi.resendInvite(companyId, id),
+    onSuccess: invalidate,
+  })
+}
+
+export function useRevokeInvite(companyId: string) {
+  const invalidate = useInvalidate(companyId)
+  return useMutation({
+    mutationFn: (id: string) => companyEmployeesApi.revokeInvite(companyId, id),
+    onSuccess: invalidate,
+  })
+}

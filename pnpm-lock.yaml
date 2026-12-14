@@ -143,6 +143,9 @@ importers:
       '@waylo-commerce/access-control':
         specifier: workspace:*
         version: link:../../plugins/access-control
+      '@waylo-commerce/analytics':
+        specifier: workspace:*
+        version: link:../../plugins/analytics
       '@waylo-commerce/approval':
         specifier: workspace:*
         version: link:../../plugins/approval
@@ -170,6 +173,9 @@ importers:
       '@waylo-commerce/product-attributes':
         specifier: workspace:*
         version: link:../../plugins/product-attributes
+      '@waylo-commerce/product-lists':
+        specifier: workspace:*
+        version: link:../../plugins/product-lists
       '@waylo-commerce/quick-order':
         specifier: workspace:*
         version: link:../../plugins/quick-order
@@ -179,6 +185,9 @@ importers:
       '@waylo-commerce/saved-carts':
         specifier: workspace:*
         version: link:../../plugins/saved-carts
+      '@waylo-commerce/scheduled-orders':
+        specifier: workspace:*
+        version: link:../../plugins/scheduled-orders
       '@waylo-commerce/search':
         specifier: workspace:*
         version: link:../../plugins/search
@@ -656,6 +665,9 @@ importers:
       '@waylo-commerce/access-control':
         specifier: workspace:*
         version: link:../../plugins/access-control
+      '@waylo-commerce/analytics':
+        specifier: workspace:*
+        version: link:../../plugins/analytics
       '@waylo-commerce/approval':
         specifier: workspace:*
         version: link:../../plugins/approval
@@ -689,6 +701,9 @@ importers:
       '@waylo-commerce/product-attributes':
         specifier: workspace:*
         version: link:../../plugins/product-attributes
+      '@waylo-commerce/product-lists':
+        specifier: workspace:*
+        version: link:../../plugins/product-lists
       '@waylo-commerce/quick-order':
         specifier: workspace:*
         version: link:../../plugins/quick-order
@@ -698,6 +713,9 @@ importers:
       '@waylo-commerce/saved-carts':
         specifier: workspace:*
         version: link:../../plugins/saved-carts
+      '@waylo-commerce/scheduled-orders':
+        specifier: workspace:*
+        version: link:../../plugins/scheduled-orders
       '@waylo-commerce/search':
         specifier: workspace:*
         version: link:../../plugins/search
@@ -914,6 +932,103 @@ importers:
         specifier: 4.2.0
         version: 4.2.0
 
+  plugins/analytics:
+    dependencies:
+      cobe:
+        specifier: 0.6.3
+        version: 0.6.3
+      pg:
+        specifier: 8.20.0
+        version: 8.20.0
+      pg-cursor:
+        specifier: 2.19.0
+        version: 2.19.0(pg@8.20.0)
+      recharts:
+        specifier: 3.11.0
+        version: 3.11.0(@types/react@19.0.5)(react-dom@18.3.1)(react-is@18.3.1)(react@18.3.1)(redux@5.0.1)
+    devDependencies:
+      '@medusajs/admin-sdk':
+        specifier: 2.22.0
+        version: 2.22.0
+      '@medusajs/cli':
+        specifier: 2.22.0
+        version: 2.22.0(@types/node@20.19.43)
+      '@medusajs/dashboard':
+        specifier: 2.22.0
+        version: 2.22.0(@types/react-dom@19.0.5)(@types/react@19.0.5)(ajv-formats@3.0.1)(ajv@8.20.0)(typescript@5.9.2)
+      '@medusajs/eslint-plugin':
+        specifier: 2.22.0
+        version: 2.22.0(eslint@9.39.5)(typescript@5.9.2)
+      '@medusajs/framework':
+        specifier: 2.22.0
+        version: 2.22.0(@medusajs/cli@2.22.0)(@types/node@20.19.43)(zod@4.2.0)
+      '@medusajs/icons':
+        specifier: 2.22.0
+        version: 2.22.0(react@18.3.1)
+      '@medusajs/js-sdk':
+        specifier: 2.22.0
+        version: 2.22.0
+      '@medusajs/medusa':
+        specifier: 2.22.0
+        version: 2.22.0(@medusajs/admin-sdk@2.22.0)(@medusajs/cli@2.22.0)(@medusajs/dashboard@2.22.0)(@medusajs/framework@2.22.0)(@medusajs/icons@2.22.0)(@medusajs/test-utils@2.22.0)(@medusajs/ui@4.2.7)(@swc/core@1.16.18)(@types/node@20.19.43)(@types/react-dom@19.0.5)(@types/react@19.0.5)(ajv-formats@3.0.1)(ajv@8.20.0)(awilix@8.0.1)(jiti@2.7.0)(posthog-node@5.56.2)(react-dom@18.3.1)(react-router-dom@7.18.2)(react@18.3.1)(typescript@5.9.2)
+      '@medusajs/test-utils':
+        specifier: 2.22.0
+        version: 2.22.0(@medusajs/framework@2.22.0)(@medusajs/medusa@2.22.0)
+      '@medusajs/ui':
+        specifier: 4.2.7
+        version: 4.2.7(@types/react-dom@19.0.5)(@types/react@19.0.5)(react-dom@18.3.1)(react@18.3.1)(typescript@5.9.2)
+      '@swc/core':
+        specifier: ^1.7.28
+        version: 1.16.18
+      '@swc/jest':
+        specifier: ^0.2.36
+        version: 0.2.39(@swc/core@1.16.18)
+      '@tanstack/react-query':
+        specifier: 5.64.2
+        version: 5.64.2(react@18.3.1)
+      '@types/jest':
+        specifier: ^29.5.13
+        version: 29.5.14
+      '@types/node':
+        specifier: ^20.12.11
+        version: 20.19.43
+      '@types/pg':
+        specifier: 8.20.4
+        version: 8.20.4
+      '@types/pg-cursor':
+        specifier: 2.7.2
+        version: 2.7.2
+      '@types/react':
+        specifier: 19.0.5
+        version: 19.0.5
+      '@types/react-dom':
+        specifier: 19.0.5
+        version: 19.0.5(@types/react@19.0.5)
+      eslint:
+        specifier: ^9.39.4
+        version: 9.39.5(jiti@2.7.0)
+      jest:
+        specifier: ^29.7.0
+        version: 29.7.0(@types/node@20.19.43)(ts-node@10.9.2)
+      jiti:
+        specifier: ^2.7.0
+        version: 2.7.0
+      react:
+        specifier: ^18.3.1
+        version: 18.3.1
+      react-dom:
+        specifier: ^18.3.1
+        version: 18.3.1(react@18.3.1)
+      react-router-dom:
+        specifier: 7.18.2
+        version: 7.18.2(react-dom@18.3.1)(react@18.3.1)
+      ts-node:
+        specifier: ^10.9.2
+        version: 10.9.2(@swc/core@1.16.18)(@types/node@20.19.43)(typescript@5.9.2)
+      typescript:
+        specifier: 5.9.2
+        version: 5.9.2
+
   plugins/approval:
     dependencies:
       '@waylo-commerce/admin-ui':
@@ -1083,6 +1198,12 @@ importers:
       '@types/react-dom':
         specifier: 19.0.5
         version: 19.0.5(@types/react@19.0.5)
+      ajv:
+        specifier: 8.20.0
+        version: 8.20.0
+      ajv-formats:
+        specifier: 3.0.1
+        version: 3.0.1(ajv@8.20.0)
       eslint:
         specifier: ^9.39.4
         version: 9.39.5(jiti@2.7.0)
@@ -1567,6 +1688,10 @@ importers:
         version: 4.2.0
 
   plugins/data-sync:
+    dependencies:
+      '@waylo-commerce/types':
+        specifier: workspace:*
+        version: link:../../packages/types
     devDependencies:
       '@medusajs/admin-sdk':
         specifier: 2.22.0
@@ -1914,6 +2039,97 @@ importers:
         specifier: 4.2.0
         version: 4.2.0
 
+  plugins/product-lists:
+    dependencies:
+      '@waylo-commerce/company':
+        specifier: workspace:*
+        version: link:../company
+      '@waylo-commerce/quick-order':
+        specifier: workspace:*
+        version: link:../quick-order
+      '@waylo-commerce/types':
+        specifier: workspace:*
+        version: link:../../packages/types
+      '@waylo-commerce/utils':
+        specifier: workspace:*
+        version: link:../../packages/utils
+    devDependencies:
+      '@medusajs/admin-sdk':
+        specifier: 2.22.0
+        version: 2.22.0
+      '@medusajs/cli':
+        specifier: 2.22.0
+        version: 2.22.0(@types/node@20.19.43)
+      '@medusajs/dashboard':
+        specifier: 2.22.0
+        version: 2.22.0(@types/react-dom@19.0.5)(@types/react@19.0.5)(ajv-formats@3.0.1)(ajv@8.20.0)(typescript@5.9.2)
+      '@medusajs/eslint-plugin':
+        specifier: 2.22.0
+        version: 2.22.0(eslint@9.39.5)(typescript@5.9.2)
+      '@medusajs/framework':
+        specifier: 2.22.0
+        version: 2.22.0(@medusajs/cli@2.22.0)(@types/node@20.19.43)(zod@4.2.0)
+      '@medusajs/icons':
+        specifier: 2.22.0
+        version: 2.22.0(react@18.3.1)
+      '@medusajs/js-sdk':
+        specifier: 2.22.0
+        version: 2.22.0
+      '@medusajs/medusa':
+        specifier: 2.22.0
+        version: 2.22.0(@medusajs/admin-sdk@2.22.0)(@medusajs/cli@2.22.0)(@medusajs/dashboard@2.22.0)(@medusajs/framework@2.22.0)(@medusajs/icons@2.22.0)(@medusajs/test-utils@2.22.0)(@medusajs/ui@4.2.7)(@swc/core@1.16.18)(@types/node@20.19.43)(@types/react-dom@19.0.5)(@types/react@19.0.5)(ajv-formats@3.0.1)(ajv@8.20.0)(awilix@8.0.1)(jiti@2.7.0)(posthog-node@5.56.2)(react-dom@18.3.1)(react-router-dom@7.18.2)(react@18.3.1)(typescript@5.9.2)
+      '@medusajs/test-utils':
+        specifier: 2.22.0
+        version: 2.22.0(@medusajs/framework@2.22.0)(@medusajs/medusa@2.22.0)
+      '@medusajs/ui':
+        specifier: 4.2.7
+        version: 4.2.7(@types/react-dom@19.0.5)(@types/react@19.0.5)(react-dom@18.3.1)(react@18.3.1)(typescript@5.9.2)
+      '@swc/core':
+        specifier: ^1.7.28
+        version: 1.16.18
+      '@swc/jest':
+        specifier: ^0.2.36
+        version: 0.2.39(@swc/core@1.16.18)
+      '@tanstack/react-query':
+        specifier: 5.64.2
+        version: 5.64.2(react@18.3.1)
+      '@types/jest':
+        specifier: ^29.5.13
+        version: 29.5.14
+      '@types/node':
+        specifier: ^20.12.11
+        version: 20.19.43
+      '@types/react':
+        specifier: 19.0.5
+        version: 19.0.5
+      '@types/react-dom':
+        specifier: 19.0.5
+        version: 19.0.5(@types/react@19.0.5)
+      eslint:
+        specifier: ^9.39.4
+        version: 9.39.5(jiti@2.7.0)
+      jest:
+        specifier: ^29.7.0
+        version: 29.7.0(@types/node@20.19.43)(ts-node@10.9.2)
+      jiti:
+        specifier: ^2.7.0
+        version: 2.7.0
+      react:
+        specifier: ^18.3.1
+        version: 18.3.1
+      react-dom:
+        specifier: ^18.3.1
+        version: 18.3.1(react@18.3.1)
+      react-router-dom:
+        specifier: 7.18.2
+        version: 7.18.2(react-dom@18.3.1)(react@18.3.1)
+      ts-node:
+        specifier: ^10.9.2
+        version: 10.9.2(@swc/core@1.16.18)(@types/node@20.19.43)(typescript@5.9.2)
+      typescript:
+        specifier: 5.9.2
+        version: 5.9.2
+
   plugins/quick-order:
     dependencies:
       '@waylo-commerce/types':
@@ -2071,6 +2287,9 @@ importers:
 
   plugins/saved-carts:
     dependencies:
+      '@waylo-commerce/admin-ui':
+        specifier: workspace:*
+        version: link:../../packages/admin-ui
       '@waylo-commerce/company':
         specifier: workspace:*
         version: link:../company
@@ -2080,6 +2299,9 @@ importers:
       '@waylo-commerce/types':
         specifier: workspace:*
         version: link:../../packages/types
+      '@waylo-commerce/utils':
+        specifier: workspace:*
+        version: link:../../packages/utils
     devDependencies:
       '@medusajs/admin-sdk':
         specifier: 2.22.0
@@ -2087,30 +2309,51 @@ importers:
       '@medusajs/cli':
         specifier: 2.22.0
         version: 2.22.0(@types/node@20.19.43)
+      '@medusajs/dashboard':
+        specifier: 2.22.0
+        version: 2.22.0(@types/react-dom@19.0.5)(@types/react@19.0.5)(ajv-formats@3.0.1)(ajv@8.20.0)(typescript@5.9.2)
       '@medusajs/eslint-plugin':
         specifier: 2.22.0
         version: 2.22.0(eslint@9.39.5)(typescript@5.9.2)
       '@medusajs/framework':
         specifier: 2.22.0
         version: 2.22.0(@medusajs/cli@2.22.0)(@types/node@20.19.43)(zod@4.2.0)
+      '@medusajs/icons':
+        specifier: 2.22.0
+        version: 2.22.0(react@18.3.1)
+      '@medusajs/js-sdk':
+        specifier: 2.22.0
+        version: 2.22.0
       '@medusajs/medusa':
         specifier: 2.22.0
-        version: 2.22.0(@medusajs/admin-sdk@2.22.0)(@medusajs/cli@2.22.0)(@medusajs/framework@2.22.0)(@medusajs/test-utils@2.22.0)(@swc/core@1.16.18)(@types/node@20.19.43)(ajv-formats@3.0.1)(ajv@8.20.0)(awilix@8.0.1)(jiti@2.7.0)(posthog-node@5.56.2)(react-dom@18.3.1)(react@18.3.1)(typescript@5.9.2)
+        version: 2.22.0(@medusajs/admin-sdk@2.22.0)(@medusajs/cli@2.22.0)(@medusajs/dashboard@2.22.0)(@medusajs/framework@2.22.0)(@medusajs/icons@2.22.0)(@medusajs/test-utils@2.22.0)(@medusajs/ui@4.2.7)(@swc/core@1.16.18)(@types/node@20.19.43)(@types/react-dom@19.0.5)(@types/react@19.0.5)(ajv-formats@3.0.1)(ajv@8.20.0)(awilix@8.0.1)(jiti@2.7.0)(posthog-node@5.56.2)(react-dom@18.3.1)(react-router-dom@7.18.2)(react@18.3.1)(typescript@5.9.2)
       '@medusajs/test-utils':
         specifier: 2.22.0
         version: 2.22.0(@medusajs/framework@2.22.0)(@medusajs/medusa@2.22.0)
+      '@medusajs/ui':
+        specifier: 4.2.7
+        version: 4.2.7(@types/react-dom@19.0.5)(@types/react@19.0.5)(react-dom@18.3.1)(react@18.3.1)(typescript@5.9.2)
       '@swc/core':
         specifier: ^1.7.28
         version: 1.16.18
       '@swc/jest':
         specifier: ^0.2.36
         version: 0.2.39(@swc/core@1.16.18)
+      '@tanstack/react-query':
+        specifier: 5.64.2
+        version: 5.64.2(react@18.3.1)
       '@types/jest':
         specifier: ^29.5.13
         version: 29.5.14
       '@types/node':
         specifier: ^20.12.11
         version: 20.19.43
+      '@types/react':
+        specifier: 19.0.5
+        version: 19.0.5
+      '@types/react-dom':
+        specifier: 19.0.5
+        version: 19.0.5(@types/react@19.0.5)
       eslint:
         specifier: ^9.39.4
         version: 9.39.5(jiti@2.7.0)
@@ -2120,6 +2363,106 @@ importers:
       jiti:
         specifier: ^2.7.0
         version: 2.7.0
+      react:
+        specifier: ^18.3.1
+        version: 18.3.1
+      react-dom:
+        specifier: ^18.3.1
+        version: 18.3.1(react@18.3.1)
+      react-router-dom:
+        specifier: 7.18.2
+        version: 7.18.2(react-dom@18.3.1)(react@18.3.1)
+      ts-node:
+        specifier: ^10.9.2
+        version: 10.9.2(@swc/core@1.16.18)(@types/node@20.19.43)(typescript@5.9.2)
+      typescript:
+        specifier: 5.9.2
+        version: 5.9.2
+
+  plugins/scheduled-orders:
+    dependencies:
+      '@waylo-commerce/admin-ui':
+        specifier: workspace:*
+        version: link:../../packages/admin-ui
+      '@waylo-commerce/company':
+        specifier: workspace:*
+        version: link:../company
+      '@waylo-commerce/types':
+        specifier: workspace:*
+        version: link:../../packages/types
+      '@waylo-commerce/utils':
+        specifier: workspace:*
+        version: link:../../packages/utils
+    devDependencies:
+      '@medusajs/admin-sdk':
+        specifier: 2.22.0
+        version: 2.22.0
+      '@medusajs/cli':
+        specifier: 2.22.0
+        version: 2.22.0(@types/node@20.19.43)
+      '@medusajs/dashboard':
+        specifier: 2.22.0
+        version: 2.22.0(@types/react-dom@19.0.5)(@types/react@19.0.5)(ajv-formats@3.0.1)(ajv@8.20.0)(typescript@5.9.2)
+      '@medusajs/eslint-plugin':
+        specifier: 2.22.0
+        version: 2.22.0(eslint@9.39.5)(typescript@5.9.2)
+      '@medusajs/framework':
+        specifier: 2.22.0
+        version: 2.22.0(@medusajs/cli@2.22.0)(@types/node@20.19.43)(zod@4.2.0)
+      '@medusajs/icons':
+        specifier: 2.22.0
+        version: 2.22.0(react@18.3.1)
+      '@medusajs/js-sdk':
+        specifier: 2.22.0
+        version: 2.22.0
+      '@medusajs/medusa':
+        specifier: 2.22.0
+        version: 2.22.0(@medusajs/admin-sdk@2.22.0)(@medusajs/cli@2.22.0)(@medusajs/dashboard@2.22.0)(@medusajs/framework@2.22.0)(@medusajs/icons@2.22.0)(@medusajs/test-utils@2.22.0)(@medusajs/ui@4.2.7)(@swc/core@1.16.18)(@types/node@20.19.43)(@types/react-dom@19.0.5)(@types/react@19.0.5)(ajv-formats@3.0.1)(ajv@8.20.0)(awilix@8.0.1)(jiti@2.7.0)(posthog-node@5.56.2)(react-dom@18.3.1)(react-router-dom@7.18.2)(react@18.3.1)(typescript@5.9.2)
+      '@medusajs/test-utils':
+        specifier: 2.22.0
+        version: 2.22.0(@medusajs/framework@2.22.0)(@medusajs/medusa@2.22.0)
+      '@medusajs/ui':
+        specifier: 4.2.7
+        version: 4.2.7(@types/react-dom@19.0.5)(@types/react@19.0.5)(react-dom@18.3.1)(react@18.3.1)(typescript@5.9.2)
+      '@swc/core':
+        specifier: ^1.7.28
+        version: 1.16.18
+      '@swc/jest':
+        specifier: ^0.2.36
+        version: 0.2.39(@swc/core@1.16.18)
+      '@tanstack/react-query':
+        specifier: 5.64.2
+        version: 5.64.2(react@18.3.1)
+      '@types/jest':
+        specifier: ^29.5.13
+        version: 29.5.14
+      '@types/node':
+        specifier: ^20.12.11
+        version: 20.19.43
+      '@types/react':
+        specifier: 19.0.5
+        version: 19.0.5
+      '@types/react-dom':
+        specifier: 19.0.5
+        version: 19.0.5(@types/react@19.0.5)
+      eslint:
+        specifier: ^9.39.4
+        version: 9.39.5(jiti@2.7.0)
+      jest:
+        specifier: ^29.7.0
+        version: 29.7.0(@types/node@20.19.43)(ts-node@10.9.2)
+      jiti:
+        specifier: ^2.7.0
+        version: 2.7.0
+      react:
+        specifier: ^18.3.1
+        version: 18.3.1
+      react-dom:
+        specifier: ^18.3.1
+        version: 18.3.1(react@18.3.1)
+      react-router-dom:
+        specifier: 7.18.2
+        version: 7.18.2(react-dom@18.3.1)(react@18.3.1)
       ts-node:
         specifier: ^10.9.2
         version: 10.9.2(@swc/core@1.16.18)(@types/node@20.19.43)(typescript@5.9.2)
@@ -6552,10 +6895,10 @@ packages:
     resolution: {integrity: sha512-BjiYVzNjmSqcpD6Kv3paOqLPEIUk74Ydp7tahUqoWsb8e8J5NpN5Visje6M4D8dCQibvd/DGK5/KwuJ2iKQ+oA==}
     engines: {node: '>=22.22.0'}
     dependencies:
-      '@mikro-orm/cli': 6.6.14(pg@8.23.1)
+      '@mikro-orm/cli': 6.6.14(pg@8.20.0)
       '@mikro-orm/core': 6.6.14
-      '@mikro-orm/knex': 6.6.14(@mikro-orm/core@6.6.14)(pg@8.23.1)
-      '@mikro-orm/migrations': 6.6.14(@mikro-orm/core@6.6.14)(@types/node@20.19.43)(pg@8.23.1)
+      '@mikro-orm/knex': 6.6.14(@mikro-orm/core@6.6.14)(pg@8.20.0)
+      '@mikro-orm/migrations': 6.6.14(@mikro-orm/core@6.6.14)(@types/node@20.19.43)(pg@8.20.0)
       '@mikro-orm/postgresql': 6.6.14(@mikro-orm/core@6.6.14)
       '@opentelemetry/api': 1.9.1
       '@opentelemetry/instrumentation-pg': 0.73.0(@opentelemetry/api@1.9.1)
@@ -6563,7 +6906,7 @@ packages:
       '@opentelemetry/sdk-node': 0.220.0(@opentelemetry/api@1.9.1)
       '@opentelemetry/sdk-trace-node': 2.12.0(@opentelemetry/api@1.9.1)
       awilix: 8.0.1
-      pg: 8.23.1
+      pg: 8.20.0
       zod: 4.2.0
     transitivePeerDependencies:
       - '@types/node'
@@ -6582,10 +6925,10 @@ packages:
     resolution: {integrity: sha512-BjiYVzNjmSqcpD6Kv3paOqLPEIUk74Ydp7tahUqoWsb8e8J5NpN5Visje6M4D8dCQibvd/DGK5/KwuJ2iKQ+oA==}
     engines: {node: '>=22.22.0'}
     dependencies:
-      '@mikro-orm/cli': 6.6.14(pg@8.23.1)
+      '@mikro-orm/cli': 6.6.14(pg@8.20.0)
       '@mikro-orm/core': 6.6.14
-      '@mikro-orm/knex': 6.6.14(@mikro-orm/core@6.6.14)(pg@8.23.1)
-      '@mikro-orm/migrations': 6.6.14(@mikro-orm/core@6.6.14)(@types/node@22.20.5)(pg@8.23.1)
+      '@mikro-orm/knex': 6.6.14(@mikro-orm/core@6.6.14)(pg@8.20.0)
+      '@mikro-orm/migrations': 6.6.14(@mikro-orm/core@6.6.14)(@types/node@22.20.5)(pg@8.20.0)
       '@mikro-orm/postgresql': 6.6.14(@mikro-orm/core@6.6.14)
       '@opentelemetry/api': 1.9.1
       '@opentelemetry/instrumentation-pg': 0.73.0(@opentelemetry/api@1.9.1)
@@ -6593,7 +6936,7 @@ packages:
       '@opentelemetry/sdk-node': 0.220.0(@opentelemetry/api@1.9.1)
       '@opentelemetry/sdk-trace-node': 2.12.0(@opentelemetry/api@1.9.1)
       awilix: 8.0.1
-      pg: 8.23.1
+      pg: 8.20.0
       zod: 4.2.0
     transitivePeerDependencies:
       - '@types/node'
@@ -8027,14 +8370,14 @@ packages:
       - tedious
     dev: true
 
-  /@mikro-orm/cli@6.6.14(pg@8.23.1):
+  /@mikro-orm/cli@6.6.14(pg@8.20.0):
     resolution: {integrity: sha512-pYo6BBWJEaA9rOBJAyu6IK81v8wed8ScJ9Z3/suyHVAdul6h/Y37qU/FGQqnA8qM7801pMkCWr/36ybgAaYjeQ==}
     engines: {node: '>= 18.12.0'}
     hasBin: true
     dependencies:
       '@jercle/yargonaut': 1.1.5
       '@mikro-orm/core': 6.6.14
-      '@mikro-orm/knex': 6.6.14(@mikro-orm/core@6.6.14)(pg@8.23.1)
+      '@mikro-orm/knex': 6.6.14(@mikro-orm/core@6.6.14)(pg@8.20.0)
       fs-extra: 11.3.3
       tsconfig-paths: 4.2.0
       yargs: 17.7.2
@@ -8093,44 +8436,14 @@ packages:
       - supports-color
       - tedious
 
-  /@mikro-orm/knex@6.6.14(@mikro-orm/core@6.6.14)(pg@8.23.1):
-    resolution: {integrity: sha512-xQWq9+7TwE8LLul1RkhjB7/0/iCHMlkSmEToVpz+NNFoPj6M32DfY9mhNnM6qPZ/HF50WjpcVgCgi9ADrEBSFA==}
-    engines: {node: '>= 18.12.0'}
-    peerDependencies:
-      '@mikro-orm/core': ^6.0.0
-      better-sqlite3: '*'
-      libsql: '*'
-      mariadb: '*'
-    peerDependenciesMeta:
-      better-sqlite3:
-        optional: true
-      libsql:
-        optional: true
-      mariadb:
-        optional: true
-    dependencies:
-      '@mikro-orm/core': 6.6.14
-      fs-extra: 11.3.3
-      knex: 3.2.10(pg@8.23.1)
-      sqlstring: 2.3.3
-    transitivePeerDependencies:
-      - mysql
-      - mysql2
-      - pg
-      - pg-native
-      - pg-query-stream
-      - sqlite3
-      - supports-color
-      - tedious
-
-  /@mikro-orm/migrations@6.6.14(@mikro-orm/core@6.6.14)(@types/node@20.19.43)(pg@8.23.1):
+  /@mikro-orm/migrations@6.6.14(@mikro-orm/core@6.6.14)(@types/node@20.19.43)(pg@8.20.0):
     resolution: {integrity: sha512-rigk6pVUF8499yuR3kJOa9B0hzkacLYeWYmNuH5005ECQNcbT2d4qqTvWjE96/PqxxnMesKg4RmesSIC7sIXvg==}
     engines: {node: '>= 18.12.0'}
     peerDependencies:
       '@mikro-orm/core': ^6.0.0
     dependencies:
       '@mikro-orm/core': 6.6.14
-      '@mikro-orm/knex': 6.6.14(@mikro-orm/core@6.6.14)(pg@8.23.1)
+      '@mikro-orm/knex': 6.6.14(@mikro-orm/core@6.6.14)(pg@8.20.0)
       fs-extra: 11.3.3
       umzug: 3.8.2(@types/node@20.19.43)
     transitivePeerDependencies:
@@ -8147,14 +8460,14 @@ packages:
       - supports-color
       - tedious
 
-  /@mikro-orm/migrations@6.6.14(@mikro-orm/core@6.6.14)(@types/node@22.20.5)(pg@8.23.1):
+  /@mikro-orm/migrations@6.6.14(@mikro-orm/core@6.6.14)(@types/node@22.20.5)(pg@8.20.0):
     resolution: {integrity: sha512-rigk6pVUF8499yuR3kJOa9B0hzkacLYeWYmNuH5005ECQNcbT2d4qqTvWjE96/PqxxnMesKg4RmesSIC7sIXvg==}
     engines: {node: '>= 18.12.0'}
     peerDependencies:
       '@mikro-orm/core': ^6.0.0
     dependencies:
       '@mikro-orm/core': 6.6.14
-      '@mikro-orm/knex': 6.6.14(@mikro-orm/core@6.6.14)(pg@8.23.1)
+      '@mikro-orm/knex': 6.6.14(@mikro-orm/core@6.6.14)(pg@8.20.0)
       fs-extra: 11.3.3
       umzug: 3.8.2(@types/node@22.20.5)
     transitivePeerDependencies:
@@ -13635,6 +13948,31 @@ packages:
       - supports-color
     dev: true
 
+  /@reduxjs/toolkit@2.16.0(@types/react@19.0.5)(react-redux@9.3.1)(react@18.3.1):
+    resolution: {integrity: sha512-MZAZNNvsNJrMttw/+rfBhay3+/zxPZNmuK/lFmahE+SAJTemxW643i+USptYg69guUohrtUu/4/XXbocOxVFIA==}
+    peerDependencies:
+      '@types/react': 19.0.5
+      react: ^16.9.0 || ^17.0.0 || ^18 || ^19
+      react-redux: ^7.2.1 || ^8.1.3 || ^9.0.0
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      react:
+        optional: true
+      react-redux:
+        optional: true
+    dependencies:
+      '@standard-schema/spec': 1.1.0
+      '@standard-schema/utils': 0.3.0
+      '@types/react': 19.0.5
+      immer: 11.2.14
+      react: 18.3.1
+      react-redux: 9.3.1(@types/react@19.0.5)(react@18.3.1)(redux@5.0.1)
+      redux: 5.0.1
+      redux-thunk: 3.1.0(redux@5.0.1)
+      reselect: 5.3.0
+    dev: false
+
   /@rolldown/binding-android-arm-eabi@1.2.18:
     resolution: {integrity: sha512-ubTG+4KlidvioxjOFdsdEa2F6JVGZb8m2ByJUqQ7fYzUeT1cEn194POcsQ10PKH4p//q0YQn4SB3YpSuzcA1Yg==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -15075,6 +15413,48 @@ packages:
     dependencies:
       '@types/node': 20.19.43
 
+  /@types/d3-array@3.2.2:
+    resolution: {integrity: sha512-hOLWVbm7uRza0BYXpIIW5pxfrKe0W+D5lrFiAEYR+pb6w3N2SwSMaJbXdUfSEv+dT4MfHBLtn5js0LAWaO6otw==}
+    dev: false
+
+  /@types/d3-color@3.1.3:
+    resolution: {integrity: sha512-iO90scth9WAbmgv7ogoq57O9YpKmFBbmoEoCHDB2xMBY0+/KVrqAaCDyCE16dUspeOvIxFFRI+0sEtqDqy2b4A==}
+    dev: false
+
+  /@types/d3-ease@3.0.2:
+    resolution: {integrity: sha512-NcV1JjO5oDzoK26oMzbILE6HW7uVXOHLQvHshBUW4UMdZGfiY6v5BeQwh9a9tCzv+CeefZQHJt5SRgK154RtiA==}
+    dev: false
+
+  /@types/d3-interpolate@3.0.4:
+    resolution: {integrity: sha512-mgLPETlrpVV1YRJIglr4Ez47g7Yxjl1lj7YKsiMCb27VJH9W8NVM6Bb9d8kkpG/uAQS5AmbA48q2IAolKKo1MA==}
+    dependencies:
+      '@types/d3-color': 3.1.3
+    dev: false
+
+  /@types/d3-path@3.1.1:
+    resolution: {integrity: sha512-VMZBYyQvbGmWyWVea0EHs/BwLgxc+MKi1zLDCONksozI4YJMcTt8ZEuIR4Sb1MMTE8MMW49v0IwI5+b7RmfWlg==}
+    dev: false
+
+  /@types/d3-scale@4.0.9:
+    resolution: {integrity: sha512-dLmtwB8zkAeO/juAMfnV+sItKjlsw2lKdZVVy6LRr0cBmegxSABiLEpGVmSJJ8O08i4+sGR6qQtb6WtuwJdvVw==}
+    dependencies:
+      '@types/d3-time': 3.0.4
+    dev: false
+
+  /@types/d3-shape@3.2.0:
+    resolution: {integrity: sha512-kVd74ta9eof3eJOvbNd1vGKS/XERRyQbT26Og63hIsvDO84cjD5gEOhsXf26w3FSoNlPVz84DOFcKv/oou+fMw==}
+    dependencies:
+      '@types/d3-path': 3.1.1
+    dev: false
+
+  /@types/d3-time@3.0.4:
+    resolution: {integrity: sha512-yuzZug1nkAAaBlBBikKZTgzCeA+k1uy4ZFwWANOfKw5z5LRhV0gNA7gNkKm7HoK+HRN0wX3EkxGk0fpbWhmB7g==}
+    dev: false
+
+  /@types/d3-timer@3.0.2:
+    resolution: {integrity: sha512-Ps3T8E8dZDam6fUyNiMkekK3XUsaUEik+idO9/YjPtfj2qruF8tFBXS7XhtE4iIXBLxhmLjP3SXpLhVf21I9Lw==}
+    dev: false
+
   /@types/debug@4.1.13:
     resolution: {integrity: sha512-KSVgmQmzMwPlmtljOomayoR89W4FynCAi3E8PPs7vmDVPe84hT+vGPKkJfThkmXs0x0jAaa9U8uW8bbfyS2fWw==}
     dependencies:
@@ -15229,10 +15609,17 @@ packages:
       '@types/pdfkit': 0.17.7
     dev: true
 
+  /@types/pg-cursor@2.7.2:
+    resolution: {integrity: sha512-m3xT8bVFCvx98LuzbvXyuCdT/Hjdd/v8ml4jL4K1QF70Y8clOfCFdgoaEB1FWdcSwcpoFYZTJQaMD9/GQ27efQ==}
+    dependencies:
+      '@types/node': 20.19.43
+      '@types/pg': 8.20.4
+    dev: true
+
   /@types/pg-pool@2.0.7:
     resolution: {integrity: sha512-U4CwmGVQcbEuqpyju8/ptOKg6gEC+Tqsvj2xS9o1g71bUh8twxnC6ZL5rZKCsGN0iyH0CwgUyc9VR5owNQF9Ng==}
     dependencies:
-      '@types/pg': 8.23.1
+      '@types/pg': 8.20.4
 
   /@types/pg@8.15.6:
     resolution: {integrity: sha512-NoaMtzhxOrubeL/7UZuNTrejB4MPAJ0RpxZqXQf2qXuVlTPuG6Y8p4u9dKRaue4yjmC7ZhzVO2/Yyyn25znrPQ==}
@@ -15249,12 +15636,20 @@ packages:
       pg-types: 2.2.0
     dev: false
 
+  /@types/pg@8.20.4:
+    resolution: {integrity: sha512-Jz7UDOlIiFJuacC0TlBoLyNtmwlA/wpIyPDd3tvUqlRM+HzkWy2xUgpFpaXtbfTAFF6sIGq5lsCDBdJnhky1Xg==}
+    dependencies:
+      '@types/node': 20.19.43
+      pg-protocol: 1.16.1
+      pg-types: 2.2.0
+
   /@types/pg@8.23.1:
     resolution: {integrity: sha512-fKVHpikPdg4GKks3JuLEhvwSyvwzF23hnabPy6DD8ljVbC7+6J5dQzdv4arV6jqq57djnMgs1HKBxX4P8aBI3A==}
     dependencies:
       '@types/node': 20.19.43
       pg-protocol: 1.16.1
       pg-types: 2.2.0
+    dev: true
 
   /@types/pluralize@0.0.33:
     resolution: {integrity: sha512-JOqsl+ZoCpP4e8TDke9W79FDcSgPAR0l6pixx2JHkhnRjvShyYiAYw2LVsnA7K08Y6DeOnaU6ujmENO4os/cYg==}
@@ -15323,6 +15718,10 @@ packages:
 
   /@types/unist@3.0.3:
     resolution: {integrity: sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q==}
+    dev: false
+
+  /@types/use-sync-external-store@0.0.6:
+    resolution: {integrity: sha512-zFDAD+tlpf2r4asuHEj0XH6pY6i0g5NeAHPn+15wk3BV6JA69eERFXC1gyGThDkVa1zCyKr5jox1+2LbV/AMLg==}
     dev: false
 
   /@types/whatwg-mimetype@3.0.2:
@@ -17044,6 +17443,12 @@ packages:
     engines: {iojs: '>= 1.0.0', node: '>= 0.12.0'}
     dev: true
 
+  /cobe@0.6.3:
+    resolution: {integrity: sha512-WHr7X4o1ym94GZ96h7b1pNemZJacbOzd02dZtnVwuC4oWBaLg96PBmp2rIS1SAhUDhhC/QyS9WEqkpZIs/ZBTg==}
+    dependencies:
+      phenomenon: 1.6.0
+    dev: false
+
   /collapse-white-space@2.1.0:
     resolution: {integrity: sha512-loKTxY1zCOuG4j9f6EPnuyyYkf58RnhhWTvRoZEokgB+WbdXehfjFviyOVYkqzEWz1Q5kRiZdBYS5SwxbQYwzw==}
     dev: false
@@ -17360,6 +17765,77 @@ packages:
       clsx: 2.0.0
       typescript: 5.9.2
 
+  /d3-array@3.2.5:
+    resolution: {integrity: sha512-Th8qGXoBalmWsstpkuhmBuTsBQIFqYOJtjlBvNVvBfJ8E3uYusBUwUR8HU20U0qKKQkgCvKyR1YjiozWadk5QA==}
+    engines: {node: '>=12'}
+    dependencies:
+      internmap: 2.0.3
+    dev: false
+
+  /d3-color@3.1.1:
+    resolution: {integrity: sha512-lfab8x0Bj0UO7SNsY8dZSbNIA6ipbkE3X0NG9nqjCu6CfCHZseuDnOSJY7hidKrjpP++i1M2qT+FlAdPKYRilA==}
+    engines: {node: '>=12'}
+    dev: false
+
+  /d3-ease@3.0.2:
+    resolution: {integrity: sha512-B5znKqRmKROAN4oHWQ50W/qisVjA9GXh2WMsVKdFVp4DxWmcrOsweqgUOUVsv5th96kwaZlokU6SlV4J3gak1w==}
+    engines: {node: '>=12'}
+    dev: false
+
+  /d3-format@3.1.3:
+    resolution: {integrity: sha512-+F+/49swqmGuQJmSKnVMIDH/QkEFV5li9QRj0xm/KhyAUBv099O5PrvpQFxBp24PYph17Mnvt9mjKQV0ii0nMA==}
+    engines: {node: '>=12'}
+    dev: false
+
+  /d3-interpolate@3.0.2:
+    resolution: {integrity: sha512-IRzGU62DtxhvsnSTWMQIdnoZ6gA+BCWwBon1EJI6SjoN595799b6z/QRBzXfFhE8iupUPp3042yBNo0STPqnzQ==}
+    engines: {node: '>=12'}
+    dependencies:
+      d3-color: 3.1.1
+    dev: false
+
+  /d3-path@3.1.1:
+    resolution: {integrity: sha512-jsbgV8zIT38ReB9O7X7gcLndTQRONSqNNd+oGIaTBdUug4r5jFmp0N6RY9R5GWbdUDucn0qoTGyfjapT4tDhcg==}
+    engines: {node: '>=12'}
+    dev: false
+
+  /d3-scale@4.0.3:
+    resolution: {integrity: sha512-66cWobCNzcMvlfoaDHCxuIv9TBUWG1BLOWdv9kHHFuCr1JdqAWPvTmsaEYDD5NRMyWZ5+7u0GqiCDfMXMqh3hg==}
+    engines: {node: '>=12'}
+    dependencies:
+      d3-array: 3.2.5
+      d3-format: 3.1.3
+      d3-interpolate: 3.0.2
+      d3-time: 3.1.1
+      d3-time-format: 4.1.1
+    dev: false
+
+  /d3-shape@3.2.1:
+    resolution: {integrity: sha512-dm2o+lbKdzg9tY7GEag/dB9hcbodLfwkE/DkvqbELJXaMz0yKzWWhZqhbI7CKubukA7HnRyz0avdtvi7EPxPvw==}
+    engines: {node: '>=12'}
+    dependencies:
+      d3-path: 3.1.1
+    dev: false
+
+  /d3-time-format@4.1.1:
+    resolution: {integrity: sha512-22XaqjyCjpqgda20erhsOjGmC3vvYwTNYniKAd45W5UWLDF43moeOuV9qYpRqobIlsnK0UhnKZjUUJm3VgORUA==}
+    engines: {node: '>=12'}
+    dependencies:
+      d3-time: 3.1.1
+    dev: false
+
+  /d3-time@3.1.1:
+    resolution: {integrity: sha512-Ze7rjrhMzdeulh0/hjcfFj7XLAHOfowtEMfsoG6DU866HPynQNW7Wfen6hzXcqKTv8XzxvF6Hzr5XD6bMHr2ug==}
+    engines: {node: '>=12'}
+    dependencies:
+      d3-array: 3.2.5
+    dev: false
+
+  /d3-timer@3.0.2:
+    resolution: {integrity: sha512-1Il1aliroVSErrv5aulRBxAY+7+DnaoLIWGd1C6SsBTWDeobWiP/V69vwb8vT6abR1kKwaNe1196pmaQ1fK90A==}
+    engines: {node: '>=12'}
+    dev: false
+
   /damerau-levenshtein@1.0.8:
     resolution: {integrity: sha512-sdQSFB7+llfUcQHUQO3+B8ERRj0Oa4w9POWMI/puGtuf7gFywGmkaLCElnudfTiKZV+NvHqL0ifzdrI8Ro7ESA==}
     dev: true
@@ -17452,6 +17928,10 @@ packages:
   /decamelize@1.2.0:
     resolution: {integrity: sha512-z2S+W9X73hAUUki+N+9Za2lBlun89zigOyGrsax+KUQ6wKW4ZoWpEYBkGhQjwAjjDCkWxhY0VKEhk8wzY7F5cA==}
     engines: {node: '>=0.10.0'}
+
+  /decimal.js-light@2.5.1:
+    resolution: {integrity: sha512-qIMFpTMZmny+MMIitAB6D7iVPEorVw6YQRWkvarTkT4tBeSLLiHzcwj6q0MmYSFCiVpiqPJTJEYIrpcPzVEIvg==}
+    dev: false
 
   /decode-named-character-reference@1.3.0:
     resolution: {integrity: sha512-GtpQYB283KrPp6nRw50q3U9/VfOutZOe103qlN7BPP6Ad27xYnOIWv4lPzo8HCAL+mMZofJ9KEy30fq6MfaK6Q==}
@@ -17976,6 +18456,10 @@ packages:
       is-date-object: 1.1.0
       is-symbol: 1.1.1
     dev: true
+
+  /es-toolkit@1.54.0:
+    resolution: {integrity: sha512-FJGi3boRWj37yPXkjLxSJnz0NZoDrBZbmWFz1EBu4bi57oeiOubUrucPwm4TEF4z5G4RIfD28utqMrXa/evTNQ==}
+    dev: false
 
   /esast-util-from-estree@2.0.0:
     resolution: {integrity: sha512-4CyanoAudUSBAn5K13H4JhsMH6L9ZP7XbLVe/dKybkxMO7eDyLsT8UHl9TRNrU2Gr9nz+FovfSIjuXWJ81uVwQ==}
@@ -18528,6 +19012,10 @@ packages:
   /etag@1.8.1:
     resolution: {integrity: sha512-aIL5Fx7mawVa300al2BnEE4iNvo1qETxLrPI/o05L7z6go7fCw1J6EQmbK4FmJ2AS7kgVF/KEZWufBfdClMcPg==}
     engines: {node: '>= 0.6'}
+
+  /eventemitter3@5.0.4:
+    resolution: {integrity: sha512-mlsTRyGaPBjPedk6Bvw+aqbsXDtoAyAzm5MO7JgU+yVRyMQ5O8bD4Kcci7BS85f93veegeCPkL8R4GLClnjLFw==}
+    dev: false
 
   /events@3.3.0:
     resolution: {integrity: sha512-mQw+2fkQbALzQ7V0MY0IqdnXNOeTtP4r0lN9z7AAawCXgqea7bDii20AYrIBrFd/Hx0M2Ocz6S111CaFkUcb0Q==}
@@ -19430,6 +19918,7 @@ packages:
   /glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
     dependencies:
       minimatch: 10.2.6
       minipass: 7.1.3
@@ -19888,6 +20377,10 @@ packages:
     hasBin: true
     dev: false
 
+  /immer@11.2.14:
+    resolution: {integrity: sha512-Xujh/D+NWN1mM/eJb30ASOOTrI74DA6BV+SdkvfeIvHt8Pk70h0lP5l4LRIvBcEujxbw7LbVTFvcxgGg6pgvKA==}
+    dev: false
+
   /immutable@4.3.9:
     resolution: {integrity: sha512-ObHy4YN7ycwZOUCLI1/6svfyAFu7vL8RhAvVu/bh/RZW9EPlOyDaQ9jDQWCtdqzaXUjgXZCW1migtHE7YI7UGQ==}
     dev: false
@@ -20041,6 +20534,11 @@ packages:
       hasown: 2.0.4
       side-channel: 1.1.1
     dev: true
+
+  /internmap@2.0.3:
+    resolution: {integrity: sha512-5Hh7Y1wQbvY5ooGgPbDaL5iYLAPzMTUrjMulskHLH6wnv/A+1q5rgEaiuqEjB+oxGXIVZs1FF+R/KPN3ZSQYYg==}
+    engines: {node: '>=12'}
+    dev: false
 
   /interpret@2.2.0:
     resolution: {integrity: sha512-Ju0Bz/cEia55xDwUWEa8+olFpCiQoypjnQySseKtmjNrnps3P+xfpUmGr90T7yjlVJmOtybRvPXhKMbHr+fWnw==}
@@ -21140,55 +21638,6 @@ packages:
       interpret: 2.2.0
       lodash: 4.18.1
       pg: 8.20.0
-      pg-connection-string: 2.6.2
-      rechoir: 0.8.0
-      resolve-from: 5.0.0
-      tarn: 3.1.2
-      tildify: 2.0.0
-    transitivePeerDependencies:
-      - supports-color
-
-  /knex@3.2.10(pg@8.23.1):
-    resolution: {integrity: sha512-oypTHfrc9i72iyxaUQBKHOxhcr0xM65MPf6FpN02nimsftXwzXprIkLjfXdubvhbu4PMWLp023q8o8CYvHSuZw==}
-    engines: {node: '>=16'}
-    hasBin: true
-    peerDependencies:
-      better-sqlite3: '*'
-      mysql: '*'
-      mysql2: '*'
-      pg: '*'
-      pg-native: '*'
-      pg-query-stream: ^4.14.0
-      sqlite3: '*'
-      tedious: '*'
-    peerDependenciesMeta:
-      better-sqlite3:
-        optional: true
-      mysql:
-        optional: true
-      mysql2:
-        optional: true
-      pg:
-        optional: true
-      pg-native:
-        optional: true
-      pg-query-stream:
-        optional: true
-      sqlite3:
-        optional: true
-      tedious:
-        optional: true
-    dependencies:
-      colorette: 2.0.19
-      commander: 10.0.1
-      debug: 4.3.4
-      escalade: 3.2.0
-      esm: 3.2.25
-      get-package-type: 0.1.0
-      getopts: 2.3.0
-      interpret: 2.2.0
-      lodash: 4.18.1
-      pg: 8.23.1
       pg-connection-string: 2.6.2
       rechoir: 0.8.0
       resolve-from: 5.0.0
@@ -23334,6 +23783,14 @@ packages:
   /pg-connection-string@2.6.2:
     resolution: {integrity: sha512-ch6OwaeaPYcova4kKZ15sbJ2hKb/VP48ZD2gE7i1J+L4MspCtBMAx8nMgz7bksc7IojCIIWuEhHibSMFH8m8oA==}
 
+  /pg-cursor@2.19.0(pg@8.20.0):
+    resolution: {integrity: sha512-J5cF1MUz7LRJ9emOqF/06QjabMHMZy587rSPF0UuA8rCwKeeYl2co8Pp+6k5UU9YrAYHMzWkLxilfZB0hqsWWw==}
+    peerDependencies:
+      pg: ^8
+    dependencies:
+      pg: 8.20.0
+    dev: false
+
   /pg-int8@1.0.1:
     resolution: {integrity: sha512-WCtabS6t3c8SkpDBUlb1kjOs7l66xsGdKpIPZsg4wR+B3+u9UAum2odSsF9tnvxg80h4ZxLWMy4pRjOsFIqQpw==}
     engines: {node: '>=4.0.0'}
@@ -23351,6 +23808,7 @@ packages:
       pg: '>=8.0'
     dependencies:
       pg: 8.23.1
+    dev: false
 
   /pg-protocol@1.16.1:
     resolution: {integrity: sha512-p9VOFMiHB/ZbJATetbg+99PxssTVSQRnyuPSQ67mN1+1KBOjZaZ83ZQzltnxPhJwSsC3nwVjJ10DVJlerbFzLg==}
@@ -23398,11 +23856,16 @@ packages:
       pgpass: 1.0.5
     optionalDependencies:
       pg-cloudflare: 1.4.1
+    dev: false
 
   /pgpass@1.0.5:
     resolution: {integrity: sha512-FdW9r/jQZhSeohs1Z3sI1yxFQNFvMcnmfuj4WBMUTxOrAyLMaTcE1aAMBiTlbMNaXvBCQuVi0R7hd8udDSP7ug==}
     dependencies:
       split2: 4.2.0
+
+  /phenomenon@1.6.0:
+    resolution: {integrity: sha512-7h9/fjPD3qNlgggzm88cY58l9sudZ6Ey+UmZsizfhtawO6E3srZQXywaNm2lBwT72TbpHYRPy7ytIHeBUD/G0A==}
+    dev: false
 
   /picocolors@1.1.1:
     resolution: {integrity: sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==}
@@ -24148,7 +24611,6 @@ packages:
 
   /react-is@18.3.1:
     resolution: {integrity: sha512-/LLMVyas0ljjAtoYiPqYiL8VWXzUUdThrmU5+n20DZv+a+ClRoevUzw5JxU+Ieh5/c87ytoTBV9G1FiKfNJdmg==}
-    dev: true
 
   /react-jwt@1.3.0(react@18.3.1):
     resolution: {integrity: sha512-aC+X6q8pi63zoO7A060/4mfF5jM6Ay+4YyY4QgdD8dDOqp89sPcg0IhWEHyPACnVETMjBWzmxMPgIPosQNeYyw==}
@@ -24181,6 +24643,25 @@ packages:
       vfile: 6.0.3
     transitivePeerDependencies:
       - supports-color
+    dev: false
+
+  /react-redux@9.3.1(@types/react@19.0.5)(react@18.3.1)(redux@5.0.1):
+    resolution: {integrity: sha512-vxMLT0lalUjbZPkoTepWyKAZbjIIFssNx/CEL9lTfwQBU6XpkGSmCNdcCIrkOBUgB68uftZMnbXVb6DwGnhRKQ==}
+    peerDependencies:
+      '@types/react': 19.0.5
+      react: ^18.0 || ^19
+      redux: ^5.0.0
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      redux:
+        optional: true
+    dependencies:
+      '@types/react': 19.0.5
+      '@types/use-sync-external-store': 0.0.6
+      react: 18.3.1
+      redux: 5.0.1
+      use-sync-external-store: 1.7.0(react@18.3.1)
     dev: false
 
   /react-refresh@0.18.0:
@@ -24537,6 +25018,37 @@ packages:
     engines: {node: '>= 12.13.0'}
     dev: false
 
+  /recharts@3.11.0(@types/react@19.0.5)(react-dom@18.3.1)(react-is@18.3.1)(react@18.3.1)(redux@5.0.1):
+    resolution: {integrity: sha512-Hs7vXskAYl82TKKkeikPxMFOaOqVJBoqxay6a4Oj+sBURVorpSKk8J732vyNsmedxK08lpPhyj2GL4E6ZMHR6Q==}
+    engines: {node: '>=18'}
+    peerDependencies:
+      '@types/react': 19.0.5
+      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+      react-dom: ^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+      react-is: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+    dependencies:
+      '@reduxjs/toolkit': 2.16.0(@types/react@19.0.5)(react-redux@9.3.1)(react@18.3.1)
+      '@types/react': 19.0.5
+      clsx: 2.1.1
+      decimal.js-light: 2.5.1
+      es-toolkit: 1.54.0
+      eventemitter3: 5.0.4
+      immer: 11.2.14
+      react: 18.3.1
+      react-dom: 18.3.1(react@18.3.1)
+      react-is: 18.3.1
+      react-redux: 9.3.1(@types/react@19.0.5)(react@18.3.1)(redux@5.0.1)
+      reselect: 5.2.0
+      tiny-invariant: 1.3.3
+      use-sync-external-store: 1.7.0(react@18.3.1)
+      victory-vendor: 37.4.1
+    transitivePeerDependencies:
+      - redux
+    dev: false
+
   /rechoir@0.8.0:
     resolution: {integrity: sha512-/vxpCXddiX8NGfGO/mTafwjq4aFa/71pvamip0++IQk3zG8cbCj0fifNPrjjF1XMXUne91jL9OoxmdykoEtifQ==}
     engines: {node: '>= 10.13.0'}
@@ -24591,6 +25103,18 @@ packages:
     engines: {node: '>=4'}
     dependencies:
       redis-errors: 1.2.0
+
+  /redux-thunk@3.1.0(redux@5.0.1):
+    resolution: {integrity: sha512-NW2r5T6ksUKXCabzhL9z+h206HQw/NJkcLm1GPImRQ8IzfXwRGqjVhKJGauHirT0DAuyy6hjdnMZaRoAcy0Klw==}
+    peerDependencies:
+      redux: ^5.0.0
+    dependencies:
+      redux: 5.0.1
+    dev: false
+
+  /redux@5.0.1:
+    resolution: {integrity: sha512-M9/ELqF6fy8FwmkpnF0S3YKOqMyoWJ4+CS5Efg2ct3oY9daQvd/Pc71FpGZsVsbl3Cpb+IIcjBDUnnyBdQbq4w==}
+    dev: false
 
   /reflect-metadata@0.2.2:
     resolution: {integrity: sha512-urBwgfrvVP/eAyXx4hluJivBKzuEbSQs9rKWCrCkbSxNv8mxPcUZKeuoF3Uy4mJl3Lwprp6yy5/39VWigZ4K6Q==}
@@ -24737,6 +25261,10 @@ packages:
 
   /require-main-filename@2.0.0:
     resolution: {integrity: sha512-NKN5kMDylKuldxYLSUfrbo5Tuzh4hd+2E8NPPX02mZtn1VuREQToYe/ZdlJy+J3uCpfaiGF05e7B8W0iXbQHmg==}
+
+  /reselect@5.2.0:
+    resolution: {integrity: sha512-AgZ3UOZm3YndfrJ4OYjgrT7bmCm/1iqkjvEfH/oYjzh6PD2qw4QuT3jjnXIrpdt4MTpMXclMT3lXbmRY+XRakw==}
+    dev: false
 
   /reselect@5.3.0:
     resolution: {integrity: sha512-XGoLeRAVzUTcJ1qkxPQhDJyIZ5d6zzZD9nT7AEZOaaU9UbWclhycElmhO+VD5bFeLuzhPBaOV2oXC8uG35ZSpg==}
@@ -25802,6 +26330,10 @@ packages:
     resolution: {integrity: sha512-pkY1fj1cKHb2seWDy0B16HeWyczlJA9/WW3u3c4z/NiWDsO3DOU5D7nhTLE9CF0yXv/QZFY7sEJmj24dK+Rrqw==}
     dev: false
 
+  /tiny-invariant@1.3.3:
+    resolution: {integrity: sha512-+FbBPE1o9QAYvviau/qC5SE3caw21q3xkvWKBtja5vgqOWIHHJ3ioaq1VPfn/Szqctz2bU/oYeKd9/z5BL+PVg==}
+    dev: false
+
   /tinybench@6.2.3:
     resolution: {integrity: sha512-Al01C2JIBnO2CXCAPbpAl6sUiOZHeThGtHYNTa51JRw9PyWOCdr+9Ong05R4qg/Sk3+H645E8ov1h2c58ityNw==}
     engines: {node: '>=20.0.0'}
@@ -26565,6 +27097,25 @@ packages:
     dependencies:
       '@types/unist': 3.0.3
       vfile-message: 4.0.3
+    dev: false
+
+  /victory-vendor@37.4.1:
+    resolution: {integrity: sha512-geV4p2GVfVM9lgm9ZRS3pvsbAPS+BUGhM9W9nPzPHTKi+/+KjNrFXdgP6KkG+XspNZuvcXmchcrtklfuQ4gniw==}
+    dependencies:
+      '@types/d3-array': 3.2.2
+      '@types/d3-ease': 3.0.2
+      '@types/d3-interpolate': 3.0.4
+      '@types/d3-scale': 4.0.9
+      '@types/d3-shape': 3.2.0
+      '@types/d3-time': 3.0.4
+      '@types/d3-timer': 3.0.2
+      d3-array: 3.2.5
+      d3-ease: 3.0.2
+      d3-interpolate: 3.0.2
+      d3-scale: 4.0.3
+      d3-shape: 3.2.1
+      d3-time: 3.1.1
+      d3-timer: 3.0.2
     dev: false
 
   /vite@7.3.7(@types/node@20.19.43)(jiti@2.7.0):

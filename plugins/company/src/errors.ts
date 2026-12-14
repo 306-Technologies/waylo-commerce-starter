@@ -154,3 +154,27 @@ export function netTermsOpenInvoicesError() {
     "net_terms_open_invoices"
   )
 }
+
+export function alreadyInvitedError() {
+  return companyError(
+    MedusaError.Types.INVALID_DATA,
+    "This email already has a pending invite to the company. Resend it instead.",
+    "already_invited"
+  )
+}
+
+export function inviteInvalidError() {
+  return companyError(
+    MedusaError.Types.INVALID_DATA,
+    "This invite link is no longer valid. Ask for a new one.",
+    "invite_invalid"
+  )
+}
+
+export function inviteEmailMismatchError() {
+  return companyError(
+    MedusaError.Types.INVALID_DATA,
+    "This invite was sent to a different email. Sign in with that email to accept it.",
+    "invite_email_mismatch"
+  )
+}

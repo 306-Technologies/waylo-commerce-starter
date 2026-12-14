@@ -1,0 +1,61 @@
+parameters:
+  - name: id
+    in: path
+    required: true
+    schema:
+      type: string
+post:
+  tags:
+    - Product Lists
+  operationId: storeCopyProductList
+  summary: Copy a product list
+  description: |
+    Copies a list and its items into a new private list of the signed-in customer's, which they can then change. The
+    copied list is left as it is. Copying a colleague's shared list needs `shop` in an active company.
+  security:
+    - publishable_api_key: []
+      jwt_token: []
+    - publishable_api_key: []
+      cookie_auth: []
+  x-waylo-permission: shop
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/schemas/CopyProductList.yaml
+        example:
+          name: My cleaning supplies
+  responses:
+    "201":
+      description: The new product list
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [product_list]
+            properties:
+              product_list:
+                $ref: ../components/schemas/ProductList.yaml
+          example:
+            product_list:
+              id: plist_01JBC2Q4R8
+              name: My cleaning supplies
+              shared: false
+              is_owner: true
+              owner:
+                customer_id: cus_01JB2X7QC1
+                first_name: Alex
+                last_name: Moreno
+              company_id: comp_01JB2X7Q8R
+              item_count: 4
+              created_at: "2026-11-21T08:30:00.000Z"
+              updated_at: "2026-11-21T08:30:00.000Z"
+    "400":
+      $ref: ../components/responses/BadRequest.yaml
+    "401":
+      $ref: ../components/responses/Unauthorized.yaml
+    "403":
+      $ref: ../components/responses/CompanyForbidden.yaml
+    "404":
+      $ref: ../components/responses/NotFound.yaml

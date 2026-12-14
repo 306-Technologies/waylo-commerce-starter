@@ -1,0 +1,29 @@
+type: object
+required: [entity, items, limit, next_cursor, has_more]
+properties:
+  entity:
+    $ref: ./DataSyncExportEntity.yaml
+  items:
+    type: array
+    description: |
+      Records of the requested type, ordered by `updated_at` then `id`. Records that exist have `deleted: false`;
+      deleted records come back as tombstones with `deleted: true`.
+    items:
+      oneOf:
+        - $ref: ./DataSyncExportProduct.yaml
+        - $ref: ./DataSyncExportProductCategory.yaml
+        - $ref: ./DataSyncExportPriceList.yaml
+        - $ref: ./DataSyncExportCustomerGroup.yaml
+        - $ref: ./DataSyncExportCustomer.yaml
+        - $ref: ./DataSyncExportInventoryLevel.yaml
+        - $ref: ./DataSyncExportCompany.yaml
+        - $ref: ./DataSyncExportOrder.yaml
+        - $ref: ./DataSyncExportQuote.yaml
+        - $ref: ./DataSyncExportTombstone.yaml
+  limit:
+    type: integer
+  next_cursor:
+    type: [string, "null"]
+    description: Pass as `cursor`, with the same `updated_after`, for the next page. `null` on the last page.
+  has_more:
+    type: boolean

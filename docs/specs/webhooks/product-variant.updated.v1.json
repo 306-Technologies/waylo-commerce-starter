@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:waylo-commerce:webhook:product-variant.updated:v1",
+  "title": "product-variant.updated",
+  "description": "A product variant changed, including its prices: Medusa has no event of its own for a price, and price edits emit this one. The webhook body an automation's webhook action POSTs for product-variant.updated: the product variant as it was when the event was handled, with the catalog's fields. Delivered at least once; dedupe on id. New fields may be added in v1; consumers ignore fields they do not know.",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "version",
+    "timestamp",
+    "data"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Event ID. The same for every action and retry of one event"
+    },
+    "type": {
+      "const": "product-variant.updated",
+      "description": "Event name"
+    },
+    "version": {
+      "const": "v1",
+      "description": "Payload version"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the payload was built"
+    },
+    "data": {
+      "type": "object",
+      "description": "The product variant",
+      "required": [
+        "id",
+        "title",
+        "sku",
+        "product_id",
+        "manage_inventory",
+        "allow_backorder",
+        "prices",
+        "created_at",
+        "updated_at"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Variant ID"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title"
+        },
+        "sku": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "SKU"
+        },
+        "product_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Product ID"
+        },
+        "manage_inventory": {
+          "type": "boolean",
+          "description": "Whether stock is tracked"
+        },
+        "allow_backorder": {
+          "type": "boolean",
+          "description": "Whether it can be ordered out of stock"
+        },
+        "prices": {
+          "type": "array",
+          "description": "Every price of the variant, price list prices included",
+          "items": {
+            "type": "object",
+            "required": [
+              "amount",
+              "currency_code",
+              "min_quantity",
+              "max_quantity",
+              "price_list_id"
+            ],
+            "properties": {
+              "amount": {
+                "type": "number",
+                "description": "Amount in the currency's main unit"
+              },
+              "currency_code": {
+                "type": "string",
+                "description": "Currency code, lower case"
+              },
+              "min_quantity": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "Minimum quantity for this price"
+              },
+              "max_quantity": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "Maximum quantity for this price"
+              },
+              "price_list_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Price list ID, null for a base price"
+              }
+            }
+          }
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the variant was created"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the variant last changed"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "evt_70726f647563742d7661726961",
+      "type": "product-variant.updated",
+      "version": "v1",
+      "timestamp": "2026-11-12T09:00:01.000Z",
+      "data": {
+        "id": "variant_01JB2X7Q3D",
+        "title": "Large / Box of 100",
+        "sku": "GLV-L-100",
+        "product_id": "prod_01JB2X7Q2C",
+        "manage_inventory": true,
+        "allow_backorder": false,
+        "prices": [
+          {
+            "amount": 24.5,
+            "currency_code": "usd",
+            "min_quantity": null,
+            "max_quantity": null,
+            "price_list_id": null
+          },
+          {
+            "amount": 21,
+            "currency_code": "usd",
+            "min_quantity": 10,
+            "max_quantity": null,
+            "price_list_id": "plist_01JB2X7Q4E"
+          }
+        ],
+        "created_at": "2026-11-12T09:00:00.000Z",
+        "updated_at": "2026-11-12T09:05:00.000Z"
+      }
+    }
+  ]
+}

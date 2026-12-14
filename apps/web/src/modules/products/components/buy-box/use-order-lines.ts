@@ -107,6 +107,7 @@ export const useOrderLines = ({
   }
 
   return {
+    picked: picked.map((variant) => ({ variant_id: variant.id, quantity: quantityOf(variant) })),
     quantityOf,
     setQuantity,
     step,

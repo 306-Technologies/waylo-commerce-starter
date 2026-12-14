@@ -1,0 +1,21 @@
+allOf:
+  - $ref: ./AdminOrderSchedule.yaml
+  - type: object
+    required: [items, shipping_address, billing_address, shipping_option]
+    properties:
+      items:
+        type: array
+        items:
+          $ref: ./OrderScheduleItem.yaml
+      shipping_address:
+        oneOf:
+          - $ref: ./OrderScheduleAddress.yaml
+          - type: "null"
+      billing_address:
+        oneOf:
+          - $ref: ./OrderScheduleAddress.yaml
+          - type: "null"
+      shipping_option:
+        oneOf:
+          - $ref: ./OrderScheduleShippingOption.yaml
+          - type: "null"

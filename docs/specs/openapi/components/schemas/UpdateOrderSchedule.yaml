@@ -1,0 +1,17 @@
+type: object
+additionalProperties: false
+properties:
+  name:
+    type: string
+    minLength: 1
+    maxLength: 120
+  frequency:
+    $ref: ./OrderScheduleFrequency.yaml
+  next_run_at:
+    type: string
+    format: date-time
+    description: Moves the next run. Must be in the future. Later runs follow from it.
+  ends_at:
+    type: [string, "null"]
+    format: date-time
+    description: Null removes the end date.

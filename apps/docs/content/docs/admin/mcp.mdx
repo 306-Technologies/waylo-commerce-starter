@@ -33,6 +33,7 @@ For a local store, use `http://localhost:9000/mcp/admin`. Any MCP client that su
 - **Staff** need the **MCP connections** access under **Settings > Access control**: *View* to connect and read, *Edit* to make changes. Super Admins have both. A role can use the dashboard while its MCP sessions stay read-only.
 - Within that, every call is decided by your role exactly as in the dashboard. What you can't do there, the client can't do either.
 - **Buyers** reach only store routes, signed in as themselves: their company, approval requests, quotes, carts and orders. They can never reach the admin.
+- **Buyers place orders by invoice only.** Card and bank (ACH) payments need the details typed into the storefront's checkout, so an AI client never asks for them. It prepares the cart, and the buyer finishes a card or ACH checkout in the storefront.
 - Some routes are off limits through MCP for everyone: roles, API keys, invites, users, automations, workflow runs and the MCP connections themselves, and reading invites, API keys, notifications or automation deliveries.
 
 ## Confirmation

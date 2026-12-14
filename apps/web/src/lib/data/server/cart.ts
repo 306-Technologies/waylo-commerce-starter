@@ -8,7 +8,14 @@ import { attachQuantityRules } from "@/lib/data/server/quantity-rules"
 import { B2BCart } from "@/types/global"
 import { HttpTypes, StoreCart } from "@medusajs/types"
 import { redirect } from "@tanstack/react-router"
-import { getAuthHeaders, getCartId, removeCartId, setCartId } from "./cookies"
+import {
+  getAuthHeaders,
+  getCartId,
+  getPreviousCartId,
+  removeCartId,
+  removePreviousCartId,
+  setCartId,
+} from "./cookies"
 import { retrieveCustomer } from "./customer"
 import { getRegion } from "./regions"
 
@@ -443,7 +450,14 @@ export async function placeOrder(
     return response
   }
 
-  await removeCartId()
+  // A cart set aside to check out another one (a saved cart, a scheduled order's run) comes back.
+  const previous = await getPreviousCartId()
+  await removePreviousCartId()
+  if (previous && previous !== id) {
+    await setCartId(previous)
+  } else {
+    await removeCartId()
+  }
 
   throw redirect({
     href: `/${response.order.shipping_address?.country_code?.toLowerCase()}/order/confirmed/${

@@ -1,0 +1,94 @@
+get:
+  tags:
+    - Product Lists
+  operationId: storeListProductLists
+  summary: List product lists
+  description: |
+    The signed-in customer's product lists, then the lists colleagues in their company shared, most recently changed
+    first. Shared lists show only to active employees.
+  security:
+    - publishable_api_key: []
+      jwt_token: []
+    - publishable_api_key: []
+      cookie_auth: []
+  x-waylo-permission: none
+  responses:
+    "200":
+      description: Product lists
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [product_lists]
+            properties:
+              product_lists:
+                type: array
+                items:
+                  $ref: ../components/schemas/ProductList.yaml
+          example:
+            product_lists:
+              - id: plist_01JBC2N0A1
+                name: Cleaning supplies
+                shared: true
+                is_owner: true
+                owner:
+                  customer_id: cus_01JB2X7QB0
+                  first_name: Sam
+                  last_name: Park
+                company_id: comp_01JB2X7Q8R
+                item_count: 4
+                created_at: "2026-11-02T09:00:00.000Z"
+                updated_at: "2026-11-20T14:12:00.000Z"
+    "401":
+      $ref: ../components/responses/Unauthorized.yaml
+post:
+  tags:
+    - Product Lists
+  operationId: storeCreateProductList
+  summary: Create a product list
+  description: |
+    Creates an empty, private list for the signed-in customer, in the company they are an active employee of, if
+    any.
+  security:
+    - publishable_api_key: []
+      jwt_token: []
+    - publishable_api_key: []
+      cookie_auth: []
+  x-waylo-permission: none
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/schemas/CreateProductList.yaml
+        example:
+          name: Cleaning supplies
+  responses:
+    "201":
+      description: Product list
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [product_list]
+            properties:
+              product_list:
+                $ref: ../components/schemas/ProductList.yaml
+          example:
+            product_list:
+              id: plist_01JBC2N0A1
+              name: Cleaning supplies
+              shared: false
+              is_owner: true
+              owner:
+                customer_id: cus_01JB2X7QB0
+                first_name: Sam
+                last_name: Park
+              company_id: comp_01JB2X7Q8R
+              item_count: 0
+              created_at: "2026-11-02T09:00:00.000Z"
+              updated_at: "2026-11-02T09:00:00.000Z"
+    "400":
+      $ref: ../components/responses/BadRequest.yaml
+    "401":
+      $ref: ../components/responses/Unauthorized.yaml

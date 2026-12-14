@@ -43,6 +43,15 @@ docker buildx imagetools create --tag ghcr.io/<owner>/waylo-commerce-server:depl
 
 Do the same for `-worker`, `-storefront`, `-cms` and `-docs`.
 
+## Publishing the starter
+
+Waylo Cloud customers start a store by forking `306-Technologies/waylo-commerce-starter`, a public copy of this repo with an MIT licence and none of its history. It changes only when someone publishes a version, so it can stay a few releases behind.
+
+1. Tag the version: `git tag v1.4.0 <commit> && git push origin v1.4.0`.
+2. Actions tab → **Publish starter** → **Run workflow**, and enter the tag.
+
+The workflow scans that version for secrets, replaces the starter's files with it (keeping the starter's `LICENSE`) and pushes one commit naming the tag. It needs the `STARTER_REPO_TOKEN` secret: a fine-grained token with Contents read and write on the starter repo only.
+
 ## Changing a setting
 
 - **Server, worker, or CMS secrets** (database, Redis, `PAYLOAD_SECRET`): change them in Coolify and restart that app. No rebuild needed.

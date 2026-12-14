@@ -26,7 +26,7 @@ import {
   needsDraftProduct,
 } from "./call-api"
 import { OPERATIONS } from "./operations"
-import { confirmationSummary, refusedCall } from "./policy"
+import { confirmationSummary, type Refusal, refusedCall } from "./policy"
 import { findStorePublishableKey } from "./publishable-key"
 import { isRegistered } from "./registered-routes"
 import { searchOperations } from "./search"
@@ -151,13 +151,17 @@ function invalidPath(api: Api): Audited {
   )
 }
 
-function refused(code: "read_not_allowed" | "write_not_allowed"): Audited {
-  return refusal(
-    code,
-    code === "read_not_allowed"
-      ? "MCP never reads invites, API keys, workflow runs, automations, notifications, search indexes or MCP connections and audit."
-      : "MCP never changes roles, API keys, invites, users, workflow runs, automations or MCP connections, and buyers can't use payment session routes or change their email. Do this in the dashboard or the storefront."
-  )
+const REFUSED_MESSAGES: Record<Refusal, string> = {
+  read_not_allowed:
+    "MCP never reads invites, API keys, workflow runs, automations, notifications, search indexes or MCP connections and audit.",
+  write_not_allowed:
+    "MCP never changes roles, API keys, invites, users, workflow runs, automations or MCP connections, and buyers can't change their email. Do this in the dashboard or the storefront.",
+  payment_method_not_allowed:
+    "Through MCP a buyer can only pay by invoice (provider_id pp_invoice_waylo-pay; in development also pp_system_default). Card and bank (ACH) payments need the card or bank details entered in the storefront's checkout, so never ask for them here: tell the buyer to finish checkout in the storefront.",
+}
+
+function refused(code: Refusal): Audited {
+  return refusal(code, REFUSED_MESSAGES[code])
 }
 
 async function confirm(

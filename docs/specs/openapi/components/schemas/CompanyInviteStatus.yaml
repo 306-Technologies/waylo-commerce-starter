@@ -1,0 +1,5 @@
+type: string
+description: |
+  `pending` until accepted, revoked or past `expires_at`. Resending a pending or expired invite makes it `pending`
+  again with a new link and expiry.
+enum: [pending, accepted, revoked, expired]

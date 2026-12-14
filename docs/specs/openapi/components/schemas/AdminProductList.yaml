@@ -1,0 +1,20 @@
+type: object
+description: A customer's product list, as merchants see it. `item_count` is the number of products in it.
+required: [id, name, shared, company_id, item_count, created_at, updated_at]
+properties:
+  id:
+    type: string
+  name:
+    type: string
+  shared:
+    type: boolean
+  company_id:
+    type: [string, "null"]
+  item_count:
+    type: integer
+  created_at:
+    type: string
+    format: date-time
+  updated_at:
+    type: string
+    format: date-time

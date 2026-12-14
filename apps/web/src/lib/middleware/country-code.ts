@@ -18,11 +18,11 @@ const getCountryCodes = async () => {
   }
 
   const response = await fetch(
-    `${import.meta.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL}/store/regions`,
+    `${import.meta.env.NEXT_PUBLIC_WAYLO_BACKEND_URL}/store/regions`,
     {
       headers: {
         "x-publishable-api-key":
-          import.meta.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY ?? "",
+          import.meta.env.NEXT_PUBLIC_WAYLO_PUBLISHABLE_KEY ?? "",
       },
     }
   )
@@ -79,7 +79,7 @@ export const countryCodeMiddleware = createMiddleware().server(
     } catch (error) {
       if (process.env.NODE_ENV === "development") {
         console.error(
-          "Error getting the country code. Did you set up regions in your Medusa Admin and define a NEXT_PUBLIC_MEDUSA_BACKEND_URL environment variable?"
+          "Error getting the country code. Did you set up regions in your Medusa Admin and define a NEXT_PUBLIC_WAYLO_BACKEND_URL environment variable?"
         )
       }
     }

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:waylo-commerce:event:order-schedule.updated:v1",
+  "title": "order-schedule.updated",
+  "description": "A scheduled order's name, frequency, next run or end date changed, or it was paused or resumed, by the buyer or a merchant. Not emitted when a run moves the next date on. Consumers read current state from the API; the payload carries IDs only. New fields may be added in v1; consumers ignore fields they do not know.",
+  "type": "object",
+  "required": [
+    "id"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Order schedule ID"
+    }
+  },
+  "examples": [
+    {
+      "id": "osch_01JEX4K2M0"
+    }
+  ]
+}

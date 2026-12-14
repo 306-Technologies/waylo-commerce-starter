@@ -1,5 +1,6 @@
 import { useCatalogAccess } from "@/lib/context/catalog-access-context"
 import { BagIcon, QuoteIcon } from "@/modules/layout/components/icons"
+import AddToListButton from "@/modules/products/components/add-to-list"
 import OrderingUnavailable from "@/modules/products/components/ordering-unavailable"
 import { RotateCcwIcon } from "lucide-react"
 
@@ -9,7 +10,7 @@ const FOCUS = "outline-none focus-visible:shadow-focus"
 const EASE = "ease-emphasized motion-reduce:transition-none"
 const BUTTON = `inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50 ${EASE} ${FOCUS}`
 
-/** Units and running total, then add to quote and add to cart. */
+/** Units and running total, then add to list, add to quote and add to cart. */
 export default function OrderFooter({
   lines,
   money,
@@ -44,6 +45,10 @@ export default function OrderFooter({
             Clear all
           </button>
         )}
+        <AddToListButton
+          lines={lines.picked}
+          className={`${BUTTON} border border-border bg-card hover:bg-muted`}
+        />
         <button
           type="button"
           onClick={lines.addToQuote}

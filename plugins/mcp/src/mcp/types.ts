@@ -17,6 +17,7 @@ export type RefusalCode =
   | "writes_disabled"
   | "write_not_allowed"
   | "read_not_allowed"
+  | "payment_method_not_allowed"
   | "invalid_path"
   | "no_publishable_key"
   | "mcp_not_allowed"

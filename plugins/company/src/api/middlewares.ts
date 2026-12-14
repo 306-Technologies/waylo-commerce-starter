@@ -22,6 +22,11 @@ import {
   UpdateEmployeeSchema,
 } from "../schemas/employees"
 import { SetCompanyCreditSchema } from "../schemas/credit"
+import {
+  CompanyInviteTokenSchema,
+  CreateCompanyInviteSchema,
+  ListCompanyInvitesQuerySchema,
+} from "../schemas/invites"
 import { ListCompanyOrdersQuerySchema } from "../schemas/orders"
 import { AdminCreateCompanyDraftOrderSchema } from "../schemas/draft-orders"
 import {
@@ -356,6 +361,55 @@ export default defineMiddlewares({
           allowUnregistered: true,
         }),
         validateAndTransformBody(StoreCreateCompanySchema),
+      ],
+    },
+    {
+      matcher: "/admin/companies/:id/invites",
+      method: "GET",
+      middlewares: [validateAndTransformQuery(ListCompanyInvitesQuerySchema, {})],
+    },
+    {
+      matcher: "/admin/companies/:id/invites",
+      method: "POST",
+      middlewares: [validateAndTransformBody(CreateCompanyInviteSchema)],
+    },
+    {
+      matcher: "/store/companies/me/invites",
+      method: "GET",
+      middlewares: [
+        requireCompanyPermission({ permission: "manage_employees", requireActiveCompany: false }),
+        validateAndTransformQuery(ListCompanyInvitesQuerySchema, {}),
+      ],
+    },
+    {
+      matcher: "/store/companies/me/invites",
+      method: "POST",
+      middlewares: [
+        requireCompanyPermission({ permission: "manage_employees", requireActiveCompany: true }),
+        validateAndTransformBody(CreateCompanyInviteSchema),
+      ],
+    },
+    {
+      matcher: "/store/companies/me/invites/:id",
+      method: "DELETE",
+      middlewares: [requireCompanyPermission({ permission: "manage_employees", requireActiveCompany: false })],
+    },
+    {
+      matcher: "/store/companies/me/invites/:id/resend",
+      method: "POST",
+      middlewares: [requireCompanyPermission({ permission: "manage_employees", requireActiveCompany: true })],
+    },
+    {
+      matcher: "/store/company-invites/preview",
+      method: "POST",
+      middlewares: [validateAndTransformBody(CompanyInviteTokenSchema)],
+    },
+    {
+      matcher: "/store/company-invites/accept",
+      method: "POST",
+      middlewares: [
+        authenticate("customer", ["session", "bearer"]),
+        validateAndTransformBody(CompanyInviteTokenSchema),
       ],
     },
   ],

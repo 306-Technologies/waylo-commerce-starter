@@ -106,6 +106,21 @@ describe("decideRouteAccess", () => {
     expect(decide(editor, "GET", "/admin/api-keys").allowed).toBe(true)
   })
 
+  it("keeps the data-sync export from staff without data_sync:view", () => {
+    expect(decide(editor, "GET", "/admin/data-sync/export/customers")).toEqual({
+      allowed: false,
+      reason: "missing_permission",
+      permission: "data_sync:view",
+    })
+    expect(
+      decide(
+        { is_super_admin: false, granted: ["data_sync:view"] },
+        "GET",
+        "/admin/data-sync/export/customers"
+      ).allowed
+    ).toBe(true)
+  })
+
   it("can't be dodged with case or slashes", () => {
     expect(decide(viewer, "GET", "/admin/API-KEYS/").allowed).toBe(false)
     expect(decide(viewer, "POST", "/admin//Companies").allowed).toBe(false)

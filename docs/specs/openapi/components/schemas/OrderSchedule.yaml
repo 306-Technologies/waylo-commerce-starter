@@ -1,0 +1,70 @@
+type: object
+description: |
+  An order a buyer scheduled from their cart, once or on repeat. Each run builds a new cart with the same items,
+  addresses and shipping option at that day's prices. `is_owner` is true for the buyer who made it; colleagues with
+  `view_company_orders` see their company's schedules read-only. `item_count` is the total quantity across its lines.
+required:
+  - id
+  - name
+  - status
+  - frequency
+  - next_run_at
+  - ends_at
+  - last_run_at
+  - is_owner
+  - owner
+  - company_id
+  - region_id
+  - currency_code
+  - line_count
+  - item_count
+  - created_at
+  - updated_at
+properties:
+  id:
+    type: string
+  name:
+    type: string
+  status:
+    $ref: ./OrderScheduleStatus.yaml
+  frequency:
+    $ref: ./OrderScheduleFrequency.yaml
+  next_run_at:
+    type: [string, "null"]
+    format: date-time
+    description: When the next order is placed. Null once the schedule is canceled or completed.
+  ends_at:
+    type: [string, "null"]
+    format: date-time
+    description: No run is placed after this time.
+  last_run_at:
+    type: [string, "null"]
+    format: date-time
+  is_owner:
+    type: boolean
+  owner:
+    type: object
+    required: [customer_id, first_name, last_name]
+    properties:
+      customer_id:
+        type: string
+      first_name:
+        type: [string, "null"]
+      last_name:
+        type: [string, "null"]
+  company_id:
+    type: [string, "null"]
+  region_id:
+    type: string
+  currency_code:
+    type: string
+  line_count:
+    type: integer
+  item_count:
+    type: integer
+  created_at:
+    type: string
+    format: date-time
+  updated_at:
+    type: string
+    format: date-time

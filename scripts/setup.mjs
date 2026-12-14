@@ -3,12 +3,17 @@
 //
 //   pnpm waylo:setup
 //   pnpm waylo:setup --docker --email admin@example.com --password <password> --no-start
+//   pnpm waylo:setup --yes --database-url <url> --redis-url none --storage none --typesense-url none \
+//     --email admin@example.com --password <password> --seed-demo --no-start
+//
+// Every question has a flag. With --yes nothing is asked: a missing value that has no default stops setup.
 import { spawn, spawnSync } from "node:child_process"
 import { randomBytes } from "node:crypto"
 import { copyFileSync, existsSync, readFileSync, writeFileSync } from "node:fs"
 import { connect, createServer } from "node:net"
 import { join } from "node:path"
 import { createInterface } from "node:readline/promises"
+import { unreachableService } from "./setup/checks.mjs"
 import { databaseName, isUrl, renderEnv } from "./setup/env-file.mjs"
 
 const ROOT = join(import.meta.dirname, "..")
@@ -35,6 +40,8 @@ const option = (name) => {
   const index = args.indexOf(`--${name}`)
   return index >= 0 ? args[index + 1] : undefined
 }
+const unattended = flag("yes")
+const SERVICE_FLAGS = ["database-url", "redis-url", "storage", "typesense-url"]
 
 const rl = process.stdin.isTTY ? createInterface({ input: process.stdin, output: process.stdout }) : null
 // Piped answers (scripts, CI) are read up front, one per question, because readline drops lines that arrive
@@ -57,6 +64,14 @@ async function ask(question, fallback = "") {
   const hint = fallback ? ` (${fallback})` : ""
   const answer = (await prompt(`${question}${hint}: `)).trim()
   return answer || fallback
+}
+
+// The flag's value, else the answer to the question. With --yes, the default, or stop when there is none.
+async function answer(name, question, fallback = "") {
+  const given = option(name)
+  if (given !== undefined) return given
+  if (unattended) return fallback || fail(`Pass --${name} (needed with --yes).`)
+  return ask(question, fallback)
 }
 
 async function confirm(question, yes = true) {
@@ -234,9 +249,10 @@ function medusa(medusaArgs, options = {}) {
 }
 
 async function chooseServices(docker) {
-  if (docker && (flag("docker") || (!flag("manual") && (await confirm(
+  const manual = flag("manual") || SERVICE_FLAGS.some((name) => option(name) !== undefined)
+  if (docker && (flag("docker") || (!manual && (unattended || (await confirm(
     "Docker is running. Run Postgres, Redis, file storage (Garage) and search (Typesense) in Docker and fill in every setting for you?"
-  ))))) {
+  )))))) {
     return { database: LOCAL.database, redis: LOCAL.redis, typesense: LOCAL.typesense, storage: "docker", services: ["postgres", "redis", "typesense", "garage"] }
   }
 
@@ -247,12 +263,21 @@ async function chooseServices(docker) {
     return value
   }
 
-  const databaseInput = await askUrl("Postgres URL (postgres://user:password@host:5432/database)", ["postgres", "postgresql"], {
-    optional: docker,
-  })
+  const databaseInput =
+    option("database-url") ??
+    (unattended
+      ? docker ? "" : fail("Pass --database-url (needed with --yes when Docker isn't running).")
+      : await askUrl("Postgres URL (postgres://user:password@host:5432/database)", ["postgres", "postgresql"], {
+          optional: docker,
+        }))
+  if (databaseInput && !isUrl(databaseInput, ["postgres", "postgresql"])) fail("--database-url isn't a postgres:// URL.")
   const database = databaseInput || local("postgres", LOCAL.database)
 
-  const redisInput = await ask(`Redis URL (redis://host:6379)${docker ? ", Enter for Docker," : ""} or "none" to skip`)
+  const redisInput = await answer(
+    "redis-url",
+    `Redis URL (redis://host:6379)${docker ? ", Enter for Docker," : ""} or "none" to skip`,
+    docker ? "" : "none"
+  )
   const redis =
     redisInput === "none"
       ? ""
@@ -261,39 +286,48 @@ async function chooseServices(docker) {
         : docker ? local("redis", LOCAL.redis) : ""
 
   let storage = ""
-  const storageInput = await ask(
-    `File storage: S3-compatible endpoint, e.g. Garage (http://host:3900)${docker ? ', "docker" for a local Garage,' : ""} or Enter to keep uploads on this disk`
+  const storageInput = await answer(
+    "storage",
+    `File storage: S3-compatible endpoint, e.g. Garage (http://host:3900)${docker ? ', "docker" for a local Garage,' : ""} or Enter to keep uploads on this disk`,
+    "none"
   )
   if (storageInput === "docker" && docker) {
     storage = local("garage", "docker")
-  } else if (storageInput) {
+  } else if (storageInput && storageInput !== "none") {
     storage = {
       endpoint: storageInput,
-      bucket: await ask("Bucket"),
-      region: await ask("Region", "garage"),
-      accessKey: await ask("Access key ID"),
-      secretKey: await askSecret("Secret access key"),
-      fileUrl: await ask("Public URL files are served from (for example the bucket's web endpoint)"),
+      bucket: await answer("storage-bucket", "Bucket"),
+      region: await answer("storage-region", "Region", "garage"),
+      accessKey: await answer("storage-access-key", "Access key ID"),
+      secretKey: option("storage-secret-key") ?? (unattended ? fail("Pass --storage-secret-key (needed with --yes).") : await askSecret("Secret access key")),
+      fileUrl: await answer("storage-file-url", "Public URL files are served from (for example the bucket's web endpoint)"),
     }
   }
 
   let typesense = null
-  const typesenseInput = await ask(
-    `Typesense URL for search${docker ? ', "docker" for a local one,' : ""} or Enter to search with Postgres`
+  const typesenseInput = await answer(
+    "typesense-url",
+    `Typesense URL for search${docker ? ', "docker" for a local one,' : ""} or Enter to search with Postgres`,
+    "none"
   )
   if (typesenseInput === "docker" && docker) {
     typesense = local("typesense", LOCAL.typesense)
-  } else if (typesenseInput) {
-    typesense = { url: typesenseInput, key: await askSecret("Typesense API key") }
+  } else if (typesenseInput && typesenseInput !== "none") {
+    typesense = {
+      url: typesenseInput,
+      key: option("typesense-api-key") ?? (unattended ? fail("Pass --typesense-api-key (needed with --yes).") : await askSecret("Typesense API key")),
+    }
   }
 
   return { database, redis, typesense, storage, services }
 }
 
 async function adminLogin() {
-  const email = option("email") || (await ask("Admin email"))
+  const email = await answer("email", "Admin email")
   if (!/^[^@\s]+@[^@\s]+$/.test(email)) fail("That isn't an email address.")
   let password = option("password")
+  if (!password && unattended) fail("Pass --password (needed with --yes).")
+  if (password && password.length < 8) fail("--password needs at least 8 characters.")
   while (!password) {
     const first = await askSecret("Admin password (8+ characters)")
     if (first.length < 8) {
@@ -316,8 +350,20 @@ async function main() {
   if (!docker) say("Docker isn't running, so you'll enter each service's URL. Start Docker to have setup run them for you.\n")
 
   const choice = await chooseServices(docker)
-  const storeName = option("store-name") || (flag("docker") ? "Waylo Commerce" : await ask("Store name", "Waylo Commerce"))
+  const storeName = flag("docker") && !option("store-name") ? "Waylo Commerce" : await answer("store-name", "Store name", "Waylo Commerce")
   const admin = await adminLogin()
+  const seedDemo = flag("seed-demo") || (!unattended && !flag("no-seed-demo") && (await confirm("Add demo products?", false)))
+
+  // Checked before anything is installed or written, so a wrong URL stops setup with nothing half done.
+  const external = [
+    ["Postgres", choice.services.includes("postgres") ? "" : choice.database],
+    ["Redis", choice.services.includes("redis") ? "" : choice.redis],
+    ["Typesense", choice.typesense && !choice.services.includes("typesense") ? choice.typesense.url : ""],
+  ].filter(([, url]) => url)
+  for (const [name, url] of external) {
+    const problem = await unreachableService(name, url)
+    if (problem) fail(problem)
+  }
 
   step("Installing dependencies")
   run("pnpm", ["install"])
@@ -378,10 +424,18 @@ async function main() {
   }
 
   step(`Creating the database "${databaseName(choice.database)}" if it doesn't exist`)
-  medusa(["db:create", "--db", databaseName(choice.database), "--no-interactive"], { stdio: "inherit" })
+  // db:create also writes DB_NAME into .env.template (Medusa 2.22), which is the committed contract; put it back.
+  const apiTemplate = join(ROOT, "apps/api/.env.template")
+  const template = readFileSync(apiTemplate, "utf8")
+  const created = medusa(["db:create", "--db", databaseName(choice.database), "--no-interactive"], { stdio: "inherit" })
+  writeFileSync(apiTemplate, template)
+  if (created.status !== 0) fail(`Couldn't create the database "${databaseName(choice.database)}". See the error above.`)
 
   step("Running migrations and the first-run seed")
   run("pnpm", ["db:migrate"])
+
+  step("Creating the search indexes")
+  run("pnpm", ["--filter", "@waylo-commerce/api", "exec", "medusa", "db:migrate:search"])
 
   step(`Creating the admin user ${admin.email}`)
   const user = medusa(["user", "-e", admin.email, "-p", admin.password])
@@ -391,6 +445,11 @@ async function main() {
     say("  That user already exists; its password wasn't changed.")
   }
 
+  if (seedDemo) {
+    step("Adding demo products")
+    run("pnpm", ["seed"])
+  }
+
   step("Reading the storefront's publishable key")
   const exec = medusa(["exec", "./src/scripts/print-publishable-key.ts"])
   const publishableKey = (exec.stdout.match(/WAYLO_PUBLISHABLE_KEY=(\S+)/) ?? [])[1]
@@ -398,10 +457,10 @@ async function main() {
 
   step("Writing apps/web/.env.local")
   writeEnv(WEB_ENV, join(ROOT, "apps/web/.env.template"), {
-    NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY: publishableKey,
+    NEXT_PUBLIC_WAYLO_PUBLISHABLE_KEY: publishableKey,
     NEXT_PUBLIC_STORE_NAME: storeName,
     WEB_PORT: webPort,
-    NEXT_PUBLIC_MEDUSA_BACKEND_URL: apiUrl,
+    NEXT_PUBLIC_WAYLO_BACKEND_URL: apiUrl,
     NEXT_PUBLIC_BASE_URL: webUrl,
     TENANT_ID: "local",
   })
@@ -413,7 +472,7 @@ async function main() {
   Storefront  ${webUrl}/dk
   Start later pnpm dev:api   and   pnpm dev:web`)
 
-  if (flag("no-start") || !(await confirm("\nStart the API and storefront now?"))) {
+  if (flag("no-start") || (unattended && !flag("start")) || (!flag("start") && !(await confirm("\nStart the API and storefront now?")))) {
     rl?.close()
     return
   }

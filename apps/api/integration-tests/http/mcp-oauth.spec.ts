@@ -2,6 +2,7 @@ import { createHash, randomBytes } from "node:crypto"
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import { seedAccessRolesWorkflow } from "@waylo-commerce/access-control/workflows"
 import { createAdminHeaders } from "../helpers/admin-headers"
+import { createCart, createCheckoutFixture, createPaymentCollection } from "../helpers/checkout-fixture"
 import { createPublishableKey, signUpCustomer } from "../helpers/customer-auth"
 
 jest.setTimeout(120 * 1000)
@@ -507,6 +508,34 @@ medusaIntegrationTestRunner({
         })
         expect(ran.structuredContent.status).toBeGreaterThanOrEqual(400)
         expect(ran.structuredContent.code).toBeUndefined()
+      })
+
+      it("starts a payment session by invoice, and refuses card and other providers", async () => {
+        const fixture = await createCheckoutFixture(getContainer())
+        const buyer = await signUpCustomer(api, fixture.publishableKey, `buyer-${Date.now()}@example.test`)
+        const { tokens } = await signIn(buyer.headers, "store")
+        const cartId = await createCart(api, fixture, buyer.headers)
+        const collectionId = await createPaymentCollection(api, cartId, buyer.headers)
+        const path = `/store/payment-collections/${collectionId}/payment-sessions`
+
+        for (const providerId of ["pp_card_waylo-pay", "pp_ach_waylo-pay", "pp_stripe_stripe"]) {
+          const refused = await callTool("store", tokens.access_token, "call_store_api", {
+            method: "POST",
+            path,
+            body: { provider_id: providerId },
+          })
+          expect(refused.isError).toBe(true)
+          expect(refused.structuredContent.code).toBe("payment_method_not_allowed")
+          expect(String(refused.structuredContent.message)).toContain("storefront")
+        }
+
+        const invoice = await callTool("store", tokens.access_token, "call_store_api", {
+          method: "POST",
+          path,
+          body: { provider_id: "pp_invoice_waylo-pay" },
+        })
+        expect(invoice.structuredContent.code).toBeUndefined()
+        expect(invoice.structuredContent.status).toBe(200)
       })
 
       it("limits a buyer to 30 calls a minute", async () => {

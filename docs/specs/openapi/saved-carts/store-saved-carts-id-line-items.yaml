@@ -60,6 +60,7 @@ post:
               items:
                 - id: cali_01JBC2M1B3
                   variant_id: variant_01JBC2M1A0
+                  product_handle: shop-towel
                   sku: TOWEL-12
                   title: Shop towel
                   variant_title: Pack of 12

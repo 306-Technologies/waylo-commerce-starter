@@ -31,6 +31,8 @@
 | `plugins/waylo-pay` | `@waylo-commerce/waylo-pay` | Payment providers: card and ACH through Authorize.net (`pp_card_waylo-pay`, `pp_ach_waylo-pay`), and pay by invoice (`pp_invoice_waylo-pay`), authorized and captured in the admin when paid ([ADR 0010](adr/0010-payments-through-waylo-pay.md), [ADR 0026](adr/0026-card-and-ach-through-authorize-net.md)) |
 | `plugins/quick-order` | `@waylo-commerce/quick-order` | Validated bulk add, SKU lookup, CSV upload and reorder from a past order ([ADR 0007](adr/0007-bulk-and-quick-order.md)) |
 | `plugins/saved-carts` | `@waylo-commerce/saved-carts` | Named carts a buyer checks out later, shared with their company |
+| `plugins/product-lists` | `@waylo-commerce/product-lists` | Named product lists with default quantities a buyer orders again, shared with their company and added to the cart whole or in part |
+| `plugins/analytics` | `@waylo-commerce/analytics` | Sales reports, dashboard, live view and an optional read-only SQL editor, forked from Medusa Analytics Studio (ADR 0027) |
 | `packages/create-waylo-commerce` | `create-waylo-commerce` | `npm create waylo-commerce@latest <folder>`: clones the repo and runs `pnpm waylo:setup`. Published to npm on its own, unscoped so `npm create` finds it |
 | `packages/ai-slots` | `@waylo-commerce/ai-slots` | Waylo AI slot contracts (placements, context, render, events), the resolver and a mock client, consumed as source by the storefront |
 | `plugins/*` | `@waylo-commerce/<name>` | Feature plugins |

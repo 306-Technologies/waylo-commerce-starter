@@ -25,6 +25,18 @@ tags:
       assignment doesn't yet limit what else the user can see or do.
   - name: Approvals
     description: Buyer approval requests across companies. Read-only in Phase 1.
+  - name: Saved Carts
+    description: |
+      Carts a company's buyers saved to check out later, shared with their company or not. Read-only. Reading is in
+      the `companies` area.
+  - name: Product Lists
+    description: |
+      Product lists a customer keeps to order again, shared with their company or not. Read-only. Reading is in the
+      `customers` area.
+  - name: Scheduled Orders
+    description: |
+      Orders buyers scheduled from their cart, once or on repeat, with each run's order or the cart waiting for the
+      buyer to finish checkout. Merchants can pause, resume and cancel them. In the `scheduled_orders` area.
   - name: Quotes
     description: |
       Merchant handling of buyer quotes. Edit a quote's lines and prices with
@@ -97,7 +109,8 @@ tags:
       creates no duplicates and updates keep Waylo Commerce IDs. Every item gets its own result, and a failed item
       doesn't fail the others. Writing needs `data_sync:edit`, which is catalog-wide write access. That permission
       applies to staff users only: a secret API key isn't limited by roles and can call these routes, like every other
-      admin route. Machine callers use a secret API key.
+      admin route. Machine callers use a secret API key. The full-sync export reads products, prices, customers,
+      stock and companies back out, and needs `data_sync:view`.
   - name: Invoices
     description: |
       Order invoice PDFs. An order gets an invoice with the next sequential, gap-free number when it is placed, and
@@ -134,6 +147,12 @@ paths:
     $ref: ./company/admin-companies-id-addresses-address_id.yaml
   /admin/companies/{id}/employees:
     $ref: ./company/admin-companies-id-employees.yaml
+  /admin/companies/{id}/invites:
+    $ref: ./company/admin-companies-id-invites.yaml
+  /admin/companies/{id}/invites/{invite_id}:
+    $ref: ./company/admin-companies-id-invites-invite_id.yaml
+  /admin/companies/{id}/invites/{invite_id}/resend:
+    $ref: ./company/admin-companies-id-invites-invite_id-resend.yaml
   /admin/companies/{id}/employees/{employee_id}:
     $ref: ./company/admin-companies-id-employees-employee_id.yaml
   /admin/companies/{id}/employees/{employee_id}/spending:
@@ -156,6 +175,26 @@ paths:
     $ref: ./company/admin-companies-id-sales-reps-user_id.yaml
   /admin/companies/{id}/draft-orders:
     $ref: ./company/admin-companies-id-draft-orders.yaml
+  /admin/companies/{id}/saved-carts:
+    $ref: ./saved-carts/admin-companies-id-saved-carts.yaml
+  /admin/companies/{id}/saved-carts/{saved_cart_id}:
+    $ref: ./saved-carts/admin-companies-id-saved-carts-saved_cart_id.yaml
+  /admin/customers/{id}/product-lists:
+    $ref: ./product-lists/admin-customers-id-product-lists.yaml
+  /admin/order-schedules:
+    $ref: ./scheduled-orders/admin-order-schedules.yaml
+  /admin/order-schedules/{id}:
+    $ref: ./scheduled-orders/admin-order-schedules-id.yaml
+  /admin/order-schedules/{id}/runs:
+    $ref: ./scheduled-orders/admin-order-schedules-id-runs.yaml
+  /admin/order-schedules/{id}/pause:
+    $ref: ./scheduled-orders/admin-order-schedules-id-pause.yaml
+  /admin/order-schedules/{id}/resume:
+    $ref: ./scheduled-orders/admin-order-schedules-id-resume.yaml
+  /admin/order-schedules/{id}/cancel:
+    $ref: ./scheduled-orders/admin-order-schedules-id-cancel.yaml
+  /admin/views/order-schedules/columns:
+    $ref: ./scheduled-orders/admin-views-order-schedules-columns.yaml
   /admin/sales-reps/me/companies:
     $ref: ./company/admin-sales-reps-me-companies.yaml
   /admin/views/companies/columns:
@@ -226,6 +265,8 @@ paths:
     $ref: ./data-sync/admin-data-sync-customer-groups.yaml
   /admin/data-sync/inventory-levels:
     $ref: ./data-sync/admin-data-sync-inventory-levels.yaml
+  /admin/data-sync/export/{entity}:
+    $ref: ./data-sync/admin-data-sync-export-entity.yaml
   /admin/invoice-settings:
     $ref: ./invoices/admin-invoice-settings.yaml
   /admin/orders/{id}/invoice:

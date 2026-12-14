@@ -18,3 +18,10 @@ export function useCustomerSearch(q: string) {
     placeholderData: keepPreviousData,
   })
 }
+
+export function useCompanyInvites(companyId: string) {
+  return useQuery({
+    queryKey: companyEmployeeKeys.invites(companyId),
+    queryFn: () => companyEmployeesApi.listInvites(companyId),
+  })
+}

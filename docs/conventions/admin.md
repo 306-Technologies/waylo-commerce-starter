@@ -1,6 +1,6 @@
 # Admin extensions
 
-Applies to `plugins/*/src/admin/**`.
+Applies to `plugins/*/src/admin/**`. What screens look like and how they behave is in `medusa-admin.md`.
 
 ```text
 src/admin/

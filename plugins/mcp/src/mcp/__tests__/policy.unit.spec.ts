@@ -37,10 +37,38 @@ describe("refusedCall", () => {
     expect(refusedCall("admin", "GET", "/admin/users/me")).toBeUndefined()
   })
 
-  it("refuses buyers' payment sessions, email changes and MCP connections", () => {
-    expect(refusedCall("store", "POST", "/store/payment-collections/pay_1/payment-sessions")).toBe(
-      "write_not_allowed"
+  it("lets buyers start a payment session only with a provider that needs no browser step", () => {
+    const sessions = "/store/payment-collections/pay_1/payment-sessions"
+    expect(refusedCall("store", "POST", sessions, { provider_id: "pp_invoice_waylo-pay" })).toBeUndefined()
+    expect(refusedCall("store", "POST", `${sessions}/`, { provider_id: "pp_invoice_waylo-pay" })).toBeUndefined()
+    expect(refusedCall("store", "POST", sessions, { provider_id: "pp_system_default" })).toBeUndefined()
+    expect(refusedCall("store", "POST", sessions, { provider_id: "pp_card_waylo-pay" })).toBe(
+      "payment_method_not_allowed"
     )
+    expect(refusedCall("store", "POST", sessions, { provider_id: "pp_ach_waylo-pay" })).toBe(
+      "payment_method_not_allowed"
+    )
+    expect(refusedCall("store", "POST", sessions, { provider_id: "pp_stripe_stripe" })).toBe(
+      "payment_method_not_allowed"
+    )
+    expect(refusedCall("store", "POST", sessions, { provider_id: "PP_INVOICE_WAYLO-PAY" })).toBe(
+      "payment_method_not_allowed"
+    )
+    expect(refusedCall("store", "POST", sessions)).toBe("payment_method_not_allowed")
+    expect(refusedCall("store", "POST", sessions, { provider_id: ["pp_invoice_waylo-pay"] })).toBe(
+      "payment_method_not_allowed"
+    )
+    expect(
+      refusedCall("store", "POST", "/store/Payment-Collections/pay_1/Payment-Sessions", {
+        provider_id: "pp_card_waylo-pay",
+      })
+    ).toBe("payment_method_not_allowed")
+    expect(
+      refusedCall("store", "POST", `${sessions}/ps_1/anything`, { provider_id: "pp_invoice_waylo-pay" })
+    ).toBe("payment_method_not_allowed")
+  })
+
+  it("refuses buyers' email changes and MCP connections", () => {
     expect(refusedCall("store", "POST", "/store/customers/me", { email: "x@example.com" })).toBe(
       "write_not_allowed"
     )
@@ -94,5 +122,8 @@ describe("confirmationSummary", () => {
     expect(confirmationSummary("admin", "GET", "/admin/payments/pay_1/refund")).toBeUndefined()
     expect(confirmationSummary("admin", "POST", "/admin/products/prod_1")).toBeUndefined()
     expect(confirmationSummary("store", "POST", "/store/quotes/q_1/messages")).toBeUndefined()
+    expect(
+      confirmationSummary("store", "POST", "/store/payment-collections/pay_1/payment-sessions")
+    ).toBeUndefined()
   })
 })

@@ -3,7 +3,8 @@
 Owns the `automation` module (`automation`, `automation_action`, `automation_delivery`, `automation_delivery_attempt`). Contract: the `Automations` operations in `docs/specs/openapi/`, webhook body `AutomationWebhookPayload`. Design: ADR 0018. Access area `settings_automations` (reads need view, writes are Super Admin only).
 
 ## Rules
-- `src/automation/events.ts` is the catalog: which events run automations, the entity Query loads, and the fields payloads and conditions use. The subscriber listens to exactly these names. Every listed event must carry the record's `id`.
+- `src/automation/events.ts` is the catalog: which events run automations, the entity Query loads, and the fields payloads and conditions use. The subscriber listens to exactly these names. Every listed event must carry the record's `id`, and Query must load its entity by that `id`.
+- Each catalog event has a webhook body schema in `docs/specs/webhooks/<event>.v1.json`. `webhook-schemas.unit.spec.ts` fails when an event, its fields or its payload drift from the schema, so change both together (additively; breaking changes need a new version).
 - Recording and sending are separate workflows. `trigger-automations` writes `pending` deliveries; `deliver-automation-delivery` makes one attempt under the lock `automation-delivery:<id>` and records it. Never send from a route or subscriber directly.
 - Webhook signatures follow Standard Webhooks; `webhook-id` is the delivery id and stays the same on retries. The unit test pins the spec's test vector; don't change the signing input.
 - Secrets never leave through a read: projections omit `secret`, and webhook and Slack URLs show only as `url_hint` / `webhook_url_hint` (receivers often treat the URL as the credential). Only create, update (new actions) and rotate return a secret. An update that omits a URL keeps the stored one.

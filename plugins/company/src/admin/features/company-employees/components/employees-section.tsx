@@ -1,11 +1,13 @@
 import { ActionMenu, NoRecords } from "@medusajs/dashboard/components";
 import { PageHeader, PersonCell, personName } from "@waylo-commerce/admin-ui";
 import {
+  ArrowPath,
   CurrencyDollar,
   EllipsisHorizontal,
   Plus,
   ShoppingCart,
   Trash,
+  XCircle,
 } from "@medusajs/icons";
 import {
   Badge,
@@ -22,11 +24,16 @@ import {
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useIsCompanySalesRep } from "../../company-sales-reps/queries";
-import { useRemoveEmployee, useUpdateEmployeeRole } from "../mutations";
-import { useCompanyEmployees } from "../queries";
+import {
+  useRemoveEmployee,
+  useResendInvite,
+  useRevokeInvite,
+  useUpdateEmployeeRole,
+} from "../mutations";
+import { useCompanyEmployees, useCompanyInvites } from "../queries";
 import { ROLES, roleLabel } from "../roles";
 import { periodLabel } from "../schemas/spending-limit-form.schema";
-import type { CompanyRole, Employee } from "../types";
+import type { CompanyInvite, CompanyRole, Employee } from "../types";
 
 function spendingLimits(employee: Employee) {
   if (!employee.spending_limits.length) {
@@ -43,7 +50,6 @@ function spendingLimits(employee: Employee) {
     .join(", ");
 }
 
-
 export const EmployeesSection = ({ companyId }: { companyId: string }) => {
   const [showRemoved, setShowRemoved] = useState(false);
   const { data, isLoading, isError } = useCompanyEmployees(
@@ -55,6 +61,40 @@ export const EmployeesSection = ({ companyId }: { companyId: string }) => {
   const prompt = usePrompt();
   const navigate = useNavigate();
   const isSalesRep = useIsCompanySalesRep(companyId);
+  const invites = useCompanyInvites(companyId);
+  const resend = useResendInvite(companyId);
+  const revoke = useRevokeInvite(companyId);
+
+  const resendInvite = async (invite: CompanyInvite) => {
+    try {
+      await resend.mutateAsync(invite.id);
+      toast.success(`Invite sent again to ${invite.email}`);
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : "Couldn't resend the invite",
+      );
+    }
+  };
+
+  const revokeInvite = async (invite: CompanyInvite) => {
+    const confirmed = await prompt({
+      title: `Revoke the invite to ${invite.email}?`,
+      description: "The link in their email stops working.",
+      confirmText: "Revoke",
+      cancelText: "Cancel",
+    });
+    if (!confirmed) {
+      return;
+    }
+    try {
+      await revoke.mutateAsync(invite.id);
+      toast.success("Invite revoked");
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : "Couldn't revoke the invite",
+      );
+    }
+  };
 
   const changeRole = async (employee: Employee, role: CompanyRole) => {
     try {
@@ -91,6 +131,7 @@ export const EmployeesSection = ({ companyId }: { companyId: string }) => {
   };
 
   const employees = data?.employees ?? [];
+  const pendingInvites = invites.data?.company_invites ?? [];
 
   return (
     <Container className="divide-y p-0 overflow-hidden">
@@ -130,13 +171,16 @@ export const EmployeesSection = ({ companyId }: { companyId: string }) => {
           Couldn't load employees.
         </Text>
       )}
-      {!isLoading && !isError && !employees.length && (
-        <NoRecords
-          title="No employees"
-          message="There are no employees to display."
-        />
-      )}
-      {employees.length > 0 && (
+      {!isLoading &&
+        !isError &&
+        !employees.length &&
+        !pendingInvites.length && (
+          <NoRecords
+            title="No employees"
+            message="There are no employees to display."
+          />
+        )}
+      {(employees.length > 0 || pendingInvites.length > 0) && (
         <Table>
           <Table.Header>
             <Table.Row>
@@ -231,6 +275,59 @@ export const EmployeesSection = ({ companyId }: { companyId: string }) => {
                 </Table.Row>
               );
             })}
+            {pendingInvites.map((invite) => (
+              <Table.Row key={invite.id}>
+                <Table.Cell>
+                  <Text size="small" className="text-ui-fg-subtle">
+                    Invited
+                  </Text>
+                </Table.Cell>
+                <Table.Cell>{invite.email}</Table.Cell>
+                <Table.Cell>
+                  <div className="flex items-center gap-x-2">
+                    <Badge size="2xsmall">{roleLabel(invite.role)}</Badge>
+                    <Badge
+                      size="2xsmall"
+                      color={invite.status === "expired" ? "red" : "orange"}
+                    >
+                      {invite.status === "expired"
+                        ? "Invite expired"
+                        : "Invited"}
+                    </Badge>
+                  </div>
+                </Table.Cell>
+                <Table.Cell>-</Table.Cell>
+                <Table.Cell className="text-right">
+                  <DropdownMenu>
+                    <DropdownMenu.Trigger asChild>
+                      <IconButton
+                        size="small"
+                        variant="transparent"
+                        aria-label={`Actions for the invite to ${invite.email}`}
+                      >
+                        <EllipsisHorizontal />
+                      </IconButton>
+                    </DropdownMenu.Trigger>
+                    <DropdownMenu.Content align="end">
+                      <DropdownMenu.Item
+                        className="gap-x-2"
+                        onClick={() => resendInvite(invite)}
+                      >
+                        <ArrowPath className="text-ui-fg-subtle" />
+                        Resend invite
+                      </DropdownMenu.Item>
+                      <DropdownMenu.Item
+                        className="gap-x-2"
+                        onClick={() => revokeInvite(invite)}
+                      >
+                        <XCircle className="text-ui-fg-subtle" />
+                        Revoke invite
+                      </DropdownMenu.Item>
+                    </DropdownMenu.Content>
+                  </DropdownMenu>
+                </Table.Cell>
+              </Table.Row>
+            ))}
           </Table.Body>
         </Table>
       )}

@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
 import { targetsApi, taxRulesApi } from "./api"
+import { pickDefaultCurrency } from "./default-currency"
 import { taxRuleKeys } from "./query-keys"
 import type { TaxRuleMeasure } from "./types"
 
@@ -32,7 +33,7 @@ export function useRuleTargets() {
     productTypes: productTypes.data ?? [],
     categories: categories.data ?? [],
     tags: tags.data ?? [],
-    currencies: currencies.data ?? [],
+    currencies: (currencies.data ?? []).map((currency) => currency.code),
     failed: {
       productTypes: productTypes.isError,
       categories: categories.isError,
@@ -40,5 +41,16 @@ export function useRuleTargets() {
       currencies: currencies.isError,
     },
     currenciesReady: !currencies.isPending,
+  }
+}
+
+export function useDefaultCurrency(taxRegionId: string) {
+  const region = useTaxRegionForRules(taxRegionId)
+  const regions = useQuery({ queryKey: taxRuleKeys.targets("region-currencies"), queryFn: targetsApi.regionCurrencies })
+  const currencies = useQuery({ queryKey: taxRuleKeys.targets("currencies"), queryFn: targetsApi.currencies })
+  const ready = !region.isPending && !regions.isPending && !currencies.isPending
+  return {
+    ready,
+    currency: ready ? pickDefaultCurrency(region.data?.country_code ?? null, regions.data ?? [], currencies.data ?? []) : "",
   }
 }

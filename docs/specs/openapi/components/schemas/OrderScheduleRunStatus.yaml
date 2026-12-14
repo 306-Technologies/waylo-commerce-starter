@@ -1,0 +1,7 @@
+type: string
+description: |
+  `placed`: the order was placed and paid by invoice. `needs_checkout`: the cart was built but checkout was refused
+  (no active net terms, an overdue invoice, the credit or spending limit, an approval, shipping or payment), so the
+  buyer finishes checkout of `cart_id`; `reason_code` says why. `failed`: the cart couldn't be built (an item is no
+  longer sold or in stock). `processing`: the run is being placed.
+enum: [processing, placed, needs_checkout, failed]

@@ -1,0 +1,23 @@
+type: object
+required: [id, deleted, created_at, updated_at, name, metadata, source_references]
+description: Members are on each customer's `group_ids`.
+properties:
+  id:
+    type: string
+  deleted:
+    type: boolean
+    enum: [false]
+  created_at:
+    type: string
+    format: date-time
+  updated_at:
+    type: string
+    format: date-time
+  name:
+    type: string
+  metadata:
+    $ref: ./Metadata.yaml
+  source_references:
+    type: array
+    items:
+      $ref: ./DataSyncSourceReference.yaml

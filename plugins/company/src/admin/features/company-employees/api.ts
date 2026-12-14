@@ -1,12 +1,15 @@
 import { sdk } from "../../lib/sdk"
 import type {
+  CompanyInvite,
   CompanyRole,
   Employee,
+  ListCompanyInvitesResponse,
   ListEmployeesResponse,
   SetSpendingLimit,
 } from "./types"
 
 const base = (companyId: string) => `/admin/companies/${companyId}/employees`
+const invites = (companyId: string) => `/admin/companies/${companyId}/invites`
 
 export const companyEmployeesApi = {
   list: (companyId: string, includeRemoved: boolean) =>
@@ -40,6 +43,14 @@ export const companyEmployeesApi = {
     sdk.client.fetch<{ id: string; deleted: true }>(`${base(companyId)}/${id}`, {
       method: "DELETE",
     }),
+  listInvites: (companyId: string) =>
+    sdk.client.fetch<ListCompanyInvitesResponse>(invites(companyId), { query: { limit: 100 } }),
+  invite: (companyId: string, body: { email: string; role?: CompanyRole }) =>
+    sdk.client.fetch<{ company_invite: CompanyInvite }>(invites(companyId), { method: "POST", body }),
+  resendInvite: (companyId: string, id: string) =>
+    sdk.client.fetch<{ company_invite: CompanyInvite }>(`${invites(companyId)}/${id}/resend`, { method: "POST" }),
+  revokeInvite: (companyId: string, id: string) =>
+    sdk.client.fetch<{ company_invite: CompanyInvite }>(`${invites(companyId)}/${id}`, { method: "DELETE" }),
   // Native admin customer search, for picking who to add.
   searchCustomers: (q: string) =>
     sdk.admin.customer.list({

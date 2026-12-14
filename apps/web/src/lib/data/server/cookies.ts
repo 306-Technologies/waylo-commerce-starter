@@ -53,3 +53,22 @@ export const setCartId = async (cartId: string) => {
 export const removeCartId = async () => {
   deleteCookie("_medusa_cart_id", { path: "/" })
 }
+
+// The cart a buyer had before opening a saved cart, so closing the saved cart brings it back.
+export const getPreviousCartId = async () => {
+  return getCookie("_waylo_prev_cart_id")
+}
+
+export const setPreviousCartId = async (cartId: string) => {
+  setCookie("_waylo_prev_cart_id", cartId, {
+    maxAge: 60 * 60 * 24 * 7,
+    httpOnly: true,
+    sameSite: "strict",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+  })
+}
+
+export const removePreviousCartId = async () => {
+  deleteCookie("_waylo_prev_cart_id", { path: "/" })
+}

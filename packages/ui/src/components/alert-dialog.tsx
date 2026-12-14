@@ -2,8 +2,7 @@ import * as AlertDialogPrimitive from "@radix-ui/react-alert-dialog"
 import * as React from "react"
 import { createRoot } from "react-dom/client"
 import { cn } from "../lib/utils.js"
-import { buttonVariants } from "./button.js"
-import { overlayStyles } from "./dialog.js"
+import { dialogButtonVariants, overlayStyles } from "./dialog.js"
 
 // A confirmation that needs an answer: no close button, Escape cancels.
 const AlertDialog = AlertDialogPrimitive.Root
@@ -18,7 +17,7 @@ const AlertDialogContent = React.forwardRef<
     <AlertDialogPrimitive.Content
       ref={ref}
       className={cn(
-        "fixed left-1/2 top-1/2 z-50 flex w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 -translate-y-1/2 flex-col rounded-lg border border-border bg-card text-card-foreground shadow-flyout outline-none",
+        "fixed left-1/2 top-1/2 z-50 flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 flex-col rounded-3xl bg-card text-card-foreground shadow-modal outline-none",
         "duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
         className,
       )}
@@ -33,7 +32,7 @@ const AlertDialogHeader = ({
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
-    className={cn("flex flex-col gap-y-1 px-6 pt-6", className)}
+    className={cn("flex flex-col gap-y-1.5 px-6 pt-6", className)}
     {...props}
   />
 )
@@ -54,7 +53,7 @@ const AlertDialogTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <AlertDialogPrimitive.Title
     ref={ref}
-    className={cn("text-base font-medium leading-6 text-foreground", className)}
+    className={cn("text-lg font-semibold leading-6 text-foreground", className)}
     {...props}
   />
 ))
@@ -81,7 +80,7 @@ const AlertDialogAction = React.forwardRef<
 >(({ className, variant = "primary", ...props }, ref) => (
   <AlertDialogPrimitive.Action
     ref={ref}
-    className={cn(buttonVariants({ variant, size: "small" }), className)}
+    className={cn(dialogButtonVariants({ variant }), className)}
     {...props}
   />
 ))
@@ -93,10 +92,7 @@ const AlertDialogCancel = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <AlertDialogPrimitive.Cancel
     ref={ref}
-    className={cn(
-      buttonVariants({ variant: "secondary", size: "small" }),
-      className,
-    )}
+    className={cn(dialogButtonVariants({ variant: "secondary" }), className)}
     {...props}
   />
 ))

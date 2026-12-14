@@ -41,7 +41,6 @@ const Modal = ({
             "max-w-xl": size === "medium",
             "max-w-3xl": size === "large",
             "top-4 translate-y-0 bg-transparent shadow-none": search,
-            "border border-border shadow-xl": !search,
           }
         )}
       >

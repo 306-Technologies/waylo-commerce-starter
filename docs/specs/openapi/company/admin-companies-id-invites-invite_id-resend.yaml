@@ -1,0 +1,52 @@
+parameters:
+  - name: id
+    in: path
+    required: true
+    schema:
+      type: string
+  - name: invite_id
+    in: path
+    required: true
+    schema:
+      type: string
+post:
+  tags: [Companies]
+  operationId: adminResendCompanyInvite
+  summary: Resend an invite
+  description: |
+    Emails a new link with a new expiry. The previous link stops working.
+
+    Errors: `permission_denied`, `company_not_active`, `invite_invalid` (accepted or revoked).
+  security:
+    - jwt_token: []
+    - cookie_auth: []
+  responses:
+    "200":
+      description: Invite
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [company_invite]
+            properties:
+              company_invite:
+                $ref: ../components/schemas/CompanyInvite.yaml
+          example:
+            company_invite:
+              id: cinv_01JB2X7R2K
+              company_id: comp_01JB2X7Q8R
+              email: sam@northwind.example
+              role: buyer
+              status: pending
+              expires_at: "2026-10-28T15:04:05.000Z"
+              accepted_at: null
+              created_at: "2026-10-21T15:04:05.000Z"
+              updated_at: "2026-10-21T15:04:05.000Z"
+    "400":
+      $ref: ../components/responses/CompanyBadRequest.yaml
+    "401":
+      $ref: ../components/responses/Unauthorized.yaml
+    "403":
+      $ref: ../components/responses/AccessForbidden.yaml
+    "404":
+      $ref: ../components/responses/NotFound.yaml

@@ -1,0 +1,5 @@
+type: string
+description: |
+  How often a schedule places its order. `once` places it on `next_run_at` and then completes. Monthly and quarterly
+  runs keep the day of the month of the first run, or the month's last day when the month is shorter.
+enum: [once, weekly, every_2_weeks, monthly, quarterly]

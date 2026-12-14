@@ -1,0 +1,68 @@
+parameters:
+  - name: id
+    in: path
+    required: true
+    schema:
+      type: string
+post:
+  tags:
+    - Product Lists
+  operationId: storeAddProductListToCart
+  summary: Add a product list to a cart
+  description: |
+    Adds the list's items, or the ones in `item_ids`, to one of the signed-in customer's carts at their list
+    quantities, through Medusa's native add to cart, so prices, stock, order rules and the approval lock apply. Items
+    whose variant is no longer sold in the cart's sales channel come back as `unavailable` and the rest are added;
+    any other failure (stock, an order rule) adds nothing. An item id that isn't in the list is 400. The owner can
+    always add. A colleague needs `shop` in an active company.
+  security:
+    - publishable_api_key: []
+      jwt_token: []
+    - publishable_api_key: []
+      cookie_auth: []
+  x-waylo-permission: shop
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/schemas/AddProductListToCart.yaml
+        example:
+          cart_id: cart_01JBC2P7Q2
+  responses:
+    "200":
+      description: Items added
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [cart_id, added, results]
+            properties:
+              cart_id:
+                type: string
+              added:
+                type: integer
+              results:
+                type: array
+                items:
+                  $ref: ../components/schemas/ProductListCartResult.yaml
+          example:
+            cart_id: cart_01JBC2P7Q2
+            added: 1
+            results:
+              - item_id: plitem_01JBC2M1B3
+                variant_id: variant_01JBC2M1A0
+                quantity: 24
+                status: added
+              - item_id: plitem_01JBC2M1B4
+                variant_id: variant_01JBC2M1A1
+                quantity: 6
+                status: unavailable
+    "400":
+      $ref: ../components/responses/BadRequest.yaml
+    "401":
+      $ref: ../components/responses/Unauthorized.yaml
+    "403":
+      $ref: ../components/responses/CompanyForbidden.yaml
+    "404":
+      $ref: ../components/responses/NotFound.yaml

@@ -36,13 +36,21 @@ const REFUSED_READS = [
   path("/admin/mcp/(connections|audit)"),
 ]
 
-// Buyers: payment sessions and their own email, besides the lists above. The
-// auth and password routes live under /auth, which no tool can reach.
-const REFUSED_BUYER = [
-  path(`/store/payment-collections/${ID}/payment-sessions`),
-]
+// Buyers may start a payment session only with a provider that needs no
+// browser step. Card and ACH need an Accept.js token made in the shopper's
+// browser; an AI client could only get one by asking for card or bank numbers
+// in the chat. An allow list, so a provider added later stays refused until
+// someone decides it is safe. Ids as the preset registers them.
+const PAYMENT_SESSIONS = path(`/store/payment-collections/${ID}/payment-sessions`)
+const CREATE_PAYMENT_SESSION = exact(`/store/payment-collections/${ID}/payment-sessions`)
+const NO_BROWSER_PROVIDERS = new Set([
+  "pp_invoice_waylo-pay",
+  // Medusa's test provider. The company plugin refuses it at checkout outside
+  // development and test.
+  "pp_system_default",
+])
 
-export type Refusal = "read_not_allowed" | "write_not_allowed"
+export type Refusal = "read_not_allowed" | "write_not_allowed" | "payment_method_not_allowed"
 
 // The path as Express matches it: regardless of case and of a trailing slash.
 const normalize = (path: string) => {
@@ -66,9 +74,16 @@ export function refusedCall(
   if (REFUSED_WRITES.some((pattern) => pattern.test(normalized))) {
     return "write_not_allowed"
   }
-  if (api === "store" && REFUSED_BUYER.some((pattern) => pattern.test(normalized))) {
-    return "write_not_allowed"
+  if (api === "store" && PAYMENT_SESSIONS.test(normalized)) {
+    const provider = body?.provider_id
+    return CREATE_PAYMENT_SESSION.test(normalized) &&
+      typeof provider === "string" &&
+      NO_BROWSER_PROVIDERS.has(provider)
+      ? undefined
+      : "payment_method_not_allowed"
   }
+  // Buyers can't change their own email. The auth and password routes live
+  // under /auth, which no tool can reach.
   if (api === "store" && exact("/store/customers/me").test(normalized) && body && "email" in body) {
     return "write_not_allowed"
   }

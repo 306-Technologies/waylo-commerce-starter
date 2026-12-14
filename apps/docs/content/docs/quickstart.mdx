@@ -1,0 +1,48 @@
+---
+title: Quickstart
+description: Create a Waylo Commerce project and run it locally.
+---
+
+You need Node 22.22 or newer, git, and either Docker or your own Postgres.
+
+```sh
+npm create waylo-commerce@latest my-store
+```
+
+It downloads Waylo Commerce into `my-store` and runs setup. Setup asks for each service, or runs Postgres, Redis, file storage and search in Docker, then writes `apps/api/.env` and `apps/web/.env.local`, migrates, creates the admin user and the storefront key, and can add demo products. It prints the admin and storefront links when it's done.
+
+## Without questions
+
+Every question has a flag. With `--yes`, setup asks nothing and stops on a missing value, so it runs in CI:
+
+```sh
+npm create waylo-commerce@latest my-store -- --yes \
+  --database-url postgres://postgres:postgres@localhost:5432/my_store \
+  --redis-url none --storage none --typesense-url none \
+  --email admin@example.com --password <password> --seed-demo --no-start
+```
+
+| Flag | Answers |
+| --- | --- |
+| `--docker` | Run every service in Docker |
+| `--database-url` | Postgres URL |
+| `--redis-url` | Redis URL, or `none` |
+| `--storage` | S3-compatible endpoint, `docker`, or `none` (uploads on disk); with an endpoint: `--storage-bucket`, `--storage-region`, `--storage-access-key`, `--storage-secret-key`, `--storage-file-url` |
+| `--typesense-url` | Typesense URL, `docker`, or `none` (Postgres search); with a URL: `--typesense-api-key` |
+| `--store-name` | Store name |
+| `--email`, `--password` | The admin user |
+| `--seed-demo`, `--no-seed-demo` | Add demo products, or not |
+| `--start`, `--no-start` | Start the API and storefront when done |
+
+Setup checks that Postgres, Redis and Typesense answer before it writes anything, so a wrong URL stops it with nothing half done. Running it again is safe.
+
+## Day to day
+
+```sh
+pnpm dev:api        # API on :9000, admin at /app
+pnpm dev:web        # storefront on :8000
+pnpm db:migrate     # after pulling changes that add tables
+pnpm seed           # demo products
+pnpm waylo:doctor   # checks Node, the env files, Postgres, Redis and Typesense
+pnpm build
+```

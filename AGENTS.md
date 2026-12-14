@@ -22,7 +22,7 @@ Open-source, B2B-native commerce platform on upstream Medusa v2. pnpm + Turborep
 | Any change | Nearest `AGENTS.md` (each app and some plugins have one) |
 | Where things live | `docs/repo-map.md`, `docs/architecture.md` |
 | Plugin layout, workflows, routes, schemas, events, logging, admin, types, tests | `docs/conventions/` (index in its `README.md`) |
-| Creating or changing admin UI | `docs/conventions/admin.md` |
+| Creating or changing admin UI | `docs/conventions/admin.md`, then `docs/conventions/medusa-admin.md` for the UI patterns |
 | Any new route, page, or feature | `docs/conventions/access.md` (staff areas and buyer permissions) |
 | Why something is the way it is | `docs/adr/` |
 | API, event or CMS content contract | `docs/specs/` (contract first, see below) |

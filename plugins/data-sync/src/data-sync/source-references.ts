@@ -38,3 +38,24 @@ export async function findReferences(
   )
   return new Map(rows.map((row) => [row.source_id, row]))
 }
+
+export type SourceKey = { source_system: string; source_id: string }
+
+export async function referencesByEntity(
+  container: MedusaContainer,
+  entityType: SourceEntityType,
+  entityIds: string[],
+): Promise<Map<string, SourceKey[]>> {
+  if (!entityIds.length) {
+    return new Map()
+  }
+  const rows: (SourceKey & { entity_id: string })[] = await dataSyncService(container).listSourceReferences(
+    { entity_type: entityType, entity_id: entityIds },
+    { select: ["entity_id", "source_system", "source_id"], order: { source_system: "ASC", source_id: "ASC" } },
+  )
+  const byEntity = new Map<string, SourceKey[]>()
+  for (const { entity_id, source_system, source_id } of rows) {
+    byEntity.set(entity_id, [...(byEntity.get(entity_id) ?? []), { source_system, source_id }])
+  }
+  return byEntity
+}

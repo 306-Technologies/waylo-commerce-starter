@@ -1,0 +1,54 @@
+post:
+  tags: [Companies]
+  operationId: storeAcceptCompanyInvite
+  summary: Accept an invite
+  description: |
+    Makes the signed-in customer an active employee of the invite's company with the invited role, adds them to the
+    company's customer group, and uses up the link. The customer's email must match the invite (case-insensitive).
+
+    Errors: `invite_invalid` (unknown, accepted, revoked or expired), `invite_email_mismatch`, `already_in_company`.
+    Emits `company-invite.accepted` and `employee.created`.
+  security:
+    - publishable_api_key: []
+      jwt_token: []
+    - publishable_api_key: []
+      cookie_auth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/schemas/CompanyInviteToken.yaml
+        example:
+          token: the-token-from-the-invite-link
+  responses:
+    "200":
+      description: The new membership
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [employee]
+            properties:
+              employee:
+                $ref: ../components/schemas/Employee.yaml
+          example:
+            employee:
+              id: emp_01JB2X7QA9
+              company_id: comp_01JB2X7Q8R
+              customer_id: cus_01JB2X7QF9
+              role: buyer
+              status: active
+              customer:
+                id: cus_01JB2X7QF9
+                email: sam@northwind.example
+                first_name: Sam
+                last_name: Park
+                phone: null
+              spending_limits: []
+              created_at: "2026-10-22T09:00:00.000Z"
+              updated_at: "2026-10-22T09:00:00.000Z"
+    "400":
+      $ref: ../components/responses/CompanyBadRequest.yaml
+    "401":
+      $ref: ../components/responses/Unauthorized.yaml

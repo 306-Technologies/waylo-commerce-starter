@@ -1,0 +1,43 @@
+post:
+  tags: [Companies]
+  operationId: storePreviewCompanyInvite
+  summary: Read an invite from its link
+  description: |
+    The company, email and role an invite link is for, so the accept page can ask the invitee to sign in or create an
+    account with that email. Needs no sign-in. The token is sent in the body so it stays out of server logs.
+
+    Errors: an unknown token is 404.
+  security:
+    - publishable_api_key: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/schemas/CompanyInviteToken.yaml
+        example:
+          token: the-token-from-the-invite-link
+  responses:
+    "200":
+      description: Invite
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [company_invite]
+            properties:
+              company_invite:
+                $ref: ../components/schemas/CompanyInvitePreview.yaml
+          example:
+            company_invite:
+              company:
+                id: comp_01JB2X7Q8R
+                name: Northwind Supply
+              email: sam@northwind.example
+              role: buyer
+              status: pending
+              expires_at: "2026-10-28T15:04:05.000Z"
+    "400":
+      $ref: ../components/responses/BadRequest.yaml
+    "404":
+      $ref: ../components/responses/NotFound.yaml

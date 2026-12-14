@@ -1,21 +1,37 @@
 import { standardSchemaResolver } from "@hookform/resolvers/standard-schema"
 import { RouteDrawer, useRouteModal } from "@medusajs/dashboard/components"
 import { Button, toast } from "@medusajs/ui"
+import { Callout } from "@waylo-commerce/admin-ui"
 import { FormProvider, useForm } from "react-hook-form"
 import { useSaveTaxRule } from "../mutations"
-import { useRuleTargets } from "../queries"
+import { useTaxRegionForRules } from "../queries"
 import { TaxRuleFormSchema, toFormValues, toTaxRuleBody, type TaxRuleFormValues } from "../schemas/tax-rule-form.schema"
-import type { TaxRule } from "../types"
-import { TaxRuleCalculationSection, TaxRuleDetailsSection, TaxRuleProductsSection } from "./tax-rule-sections"
+import { providerNotice, type TaxRule } from "../types"
+import {
+  TaxRuleAmountsSection,
+  TaxRuleDetailsSection,
+  TaxRuleMethodSection,
+  TaxRuleProductsSection,
+} from "./tax-rule-sections"
 
 // Editing a rule: the create form's sections stacked in a drawer, since the merchant already knows the rule.
-export const TaxRuleDrawer = ({ taxRegionId, rule }: { taxRegionId: string; rule: TaxRule }) => {
+// A saved rule keeps its currency; the default only fills it when the method is changed to one that needs one.
+export const TaxRuleDrawer = ({
+  taxRegionId,
+  rule,
+  defaultCurrency,
+}: {
+  taxRegionId: string
+  rule: TaxRule
+  defaultCurrency: string
+}) => {
   const { handleSuccess } = useRouteModal()
-  const targets = useRuleTargets()
   const save = useSaveTaxRule(taxRegionId, rule.id)
+  const region = useTaxRegionForRules(taxRegionId)
+  const notice = region.data ? providerNotice(region.data) : null
   const form = useForm<TaxRuleFormValues>({
     resolver: standardSchemaResolver(TaxRuleFormSchema),
-    defaultValues: toFormValues(rule, targets.currencies[0] ?? ""),
+    defaultValues: toFormValues(rule, defaultCurrency),
   })
 
   const onSubmit = form.handleSubmit(async (values) => {
@@ -35,8 +51,10 @@ export const TaxRuleDrawer = ({ taxRegionId, rule }: { taxRegionId: string; rule
           <RouteDrawer.Title>Edit tax rule</RouteDrawer.Title>
         </RouteDrawer.Header>
         <RouteDrawer.Body className="flex flex-col gap-y-8 overflow-y-auto">
+          {notice && <Callout title="This rule doesn't apply yet">{notice}</Callout>}
           <TaxRuleDetailsSection compact />
-          <TaxRuleCalculationSection compact />
+          <TaxRuleMethodSection />
+          <TaxRuleAmountsSection />
           <TaxRuleProductsSection />
         </RouteDrawer.Body>
         <RouteDrawer.Footer>

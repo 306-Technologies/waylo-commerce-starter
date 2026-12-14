@@ -1,0 +1,63 @@
+name: Publish starter
+
+# Copies one version of this repo into the public starter that Waylo Cloud customers fork.
+# Run by hand from the Actions tab; the starter stays at whatever version was last published.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Tag, branch or commit to publish
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-starter
+  cancel-in-progress: false
+
+env:
+  STARTER_REPO: 306-Technologies/waylo-commerce-starter
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+          path: source
+          persist-credentials: false
+
+      # Same scan and allowlists as Guardrails; on a one-commit checkout it covers every file.
+      - name: Scan the version for secrets
+        run: |
+          docker run --rm -v "$PWD/source:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 \
+            git /repo --no-banner --redact --verbose
+
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.STARTER_REPO }}
+          token: ${{ secrets.STARTER_REPO_TOKEN }}
+          path: starter
+
+      # LICENSE lives only in the starter; history never leaves this repo.
+      - name: Replace the starter's files
+        run: rsync -a --delete --exclude .git --exclude LICENSE source/ starter/
+
+      - name: Commit and push
+        working-directory: starter
+        env:
+          REF: ${{ inputs.ref }}
+        run: |
+          sha="$(git -C ../source rev-parse --short HEAD)"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The starter already matches $REF ($sha)."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Waylo Commerce starter from waylo-commerce $sha ($REF)"
+          git push origin HEAD
+          echo "Published $REF ($sha) to $STARTER_REPO."

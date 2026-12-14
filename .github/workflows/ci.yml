@@ -14,8 +14,8 @@ concurrency:
 
 env:
   # The storefront checks these at build and lint time. Placeholders only.
-  NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY: pk_ci_placeholder
-  NEXT_PUBLIC_MEDUSA_BACKEND_URL: http://localhost:9000
+  NEXT_PUBLIC_WAYLO_PUBLISHABLE_KEY: pk_ci_placeholder
+  NEXT_PUBLIC_WAYLO_BACKEND_URL: http://localhost:9000
   NEXT_PUBLIC_DEFAULT_REGION: us
   NEXT_PUBLIC_BASE_URL: http://localhost:8000
 

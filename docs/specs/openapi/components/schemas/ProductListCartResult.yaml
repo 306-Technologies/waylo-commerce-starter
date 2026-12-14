@@ -1,0 +1,15 @@
+type: object
+description: |
+  What happened to one list item: `added` to the cart, or `unavailable` when its variant was deleted, its product
+  isn't published, or it isn't sold in the cart's sales channel.
+required: [item_id, variant_id, quantity, status]
+properties:
+  item_id:
+    type: string
+  variant_id:
+    type: string
+  quantity:
+    type: integer
+  status:
+    type: string
+    enum: [added, unavailable]

@@ -180,6 +180,133 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/store/companies/me/invites": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List my company's invites
+         * @description Pending and expired invites, newest first. Accepted and revoked ones are left out unless `status` asks for them.
+         *
+         *     Errors: `permission_denied`.
+         */
+        get: operations["storeListMyCompanyInvites"];
+        put?: never;
+        /**
+         * Invite someone by email
+         * @description Emails a single-use link to the storefront's accept page (`/invite?token=…`), valid for
+         *     `company.invite_ttl_hours` (default 168). Whoever accepts while signed in with that email becomes an active
+         *     employee with the role and joins the company's customer group; an existing customer is linked, not duplicated.
+         *     The email needs a notification provider with the `email` channel; without one the invite is still created.
+         *
+         *     Errors: `permission_denied`, `company_not_active`, `owner_required`, `already_in_company`, `already_invited`.
+         *     Emits `company-invite.created`.
+         */
+        post: operations["storeCreateMyCompanyInvite"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/store/companies/me/invites/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Revoke an invite
+         * @description The link stops working. The invite stays listed as `revoked`.
+         *
+         *     Errors: `permission_denied`, `invite_invalid` (already accepted).
+         */
+        delete: operations["storeRevokeMyCompanyInvite"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/store/companies/me/invites/{id}/resend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Resend an invite
+         * @description Emails a new link with a new expiry. The previous link stops working.
+         *
+         *     Errors: `permission_denied`, `company_not_active`, `invite_invalid` (accepted or revoked).
+         */
+        post: operations["storeResendMyCompanyInvite"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/store/company-invites/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Read an invite from its link
+         * @description The company, email and role an invite link is for, so the accept page can ask the invitee to sign in or create an
+         *     account with that email. Needs no sign-in. The token is sent in the body so it stays out of server logs.
+         *
+         *     Errors: an unknown token is 404.
+         */
+        post: operations["storePreviewCompanyInvite"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/store/company-invites/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Accept an invite
+         * @description Makes the signed-in customer an active employee of the invite's company with the invited role, adds them to the
+         *     company's customer group, and uses up the link. The customer's email must match the invite (case-insensitive).
+         *
+         *     Errors: `invite_invalid` (unknown, accepted, revoked or expired), `invite_email_mismatch`, `already_in_company`.
+         *     Emits `company-invite.accepted` and `employee.created`.
+         */
+        post: operations["storeAcceptCompanyInvite"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/store/companies/me/employees/{id}": {
         parameters: {
             query?: never;
@@ -1077,6 +1204,300 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/store/product-lists": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List product lists
+         * @description The signed-in customer's product lists, then the lists colleagues in their company shared, most recently changed
+         *     first. Shared lists show only to active employees.
+         */
+        get: operations["storeListProductLists"];
+        put?: never;
+        /**
+         * Create a product list
+         * @description Creates an empty, private list for the signed-in customer, in the company they are an active employee of, if
+         *     any.
+         */
+        post: operations["storeCreateProductList"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/store/product-lists/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        /**
+         * Get a product list
+         * @description A product list with its items, oldest first. Visible to its owner, and to active employees of the owner's company
+         *     while it is shared. Anything else is 404.
+         */
+        get: operations["storeGetProductList"];
+        put?: never;
+        /**
+         * Rename or share a product list
+         * @description Owner only. Sharing makes the list visible to the owner's colleagues; it needs an active employee of an active
+         *     company with `shop` (403 `permission_denied` or `company_not_active` otherwise, 404 `company_not_found` with no
+         *     company). Unsharing is always allowed.
+         */
+        post: operations["storeUpdateProductList"];
+        /**
+         * Delete a product list
+         * @description Owner only. Deletes the list and its items.
+         */
+        delete: operations["storeDeleteProductList"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/store/product-lists/{id}/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Add items to a product list
+         * @description Adds up to 200 variants to a list. A variant already in the list keeps its line and takes the new quantity (and
+         *     the note, when one is sent). A list holds up to 500 items. An unknown variant is 400 and nothing is added. The
+         *     owner can always add. A colleague can add to a shared list with `shop` in an active company.
+         */
+        post: operations["storeAddProductListItems"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/store/product-lists/{id}/items/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Change a product list item
+         * @description Owner only. Changes an item's quantity or note. Send `note` as null to clear it.
+         */
+        post: operations["storeUpdateProductListItem"];
+        /**
+         * Remove a product list item
+         * @description Owner only. Removes an item from the list and returns the list.
+         */
+        delete: operations["storeDeleteProductListItem"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/store/product-lists/{id}/add-to-cart": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Add a product list to a cart
+         * @description Adds the list's items, or the ones in `item_ids`, to one of the signed-in customer's carts at their list
+         *     quantities, through Medusa's native add to cart, so prices, stock, order rules and the approval lock apply. Items
+         *     whose variant is no longer sold in the cart's sales channel come back as `unavailable` and the rest are added;
+         *     any other failure (stock, an order rule) adds nothing. An item id that isn't in the list is 400. The owner can
+         *     always add. A colleague needs `shop` in an active company.
+         */
+        post: operations["storeAddProductListToCart"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/store/product-lists/{id}/copy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Copy a product list
+         * @description Copies a list and its items into a new private list of the signed-in customer's, which they can then change. The
+         *     copied list is left as it is. Copying a colleague's shared list needs `shop` in an active company.
+         */
+        post: operations["storeCopyProductList"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/store/order-schedules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List scheduled orders
+         * @description The signed-in customer's scheduled orders, then, with `view_company_orders`, their company's other schedules
+         *     (read-only), next run first. Canceled and completed schedules are listed too.
+         */
+        get: operations["storeListOrderSchedules"];
+        put?: never;
+        /**
+         * Schedule an order from a cart
+         * @description Copies one of the signed-in customer's open carts (items, shipping and billing address, shipping option) into a
+         *     schedule that places the order on `next_run_at`, once or on repeat. The cart itself is left as it is. Each run
+         *     builds a new cart at that day's prices and pays it by invoice; when the company has no active net terms, or
+         *     checkout is refused, the run keeps the cart and the buyer finishes checkout. A cart with no items is 400; another
+         *     customer's cart is 404. Company members need `shop` in an active company (403 `permission_denied` or
+         *     `company_not_active`); customers without a company schedule for themselves.
+         */
+        post: operations["storeCreateOrderSchedule"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/store/order-schedules/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        /**
+         * Get a scheduled order
+         * @description A scheduled order with its items, addresses and shipping option. Visible to its owner, and to colleagues with
+         *     `view_company_orders` in the company it was made in. Anything else is 404.
+         */
+        get: operations["storeGetOrderSchedule"];
+        put?: never;
+        /**
+         * Update a scheduled order
+         * @description Owner only. Renames the schedule, changes how often it runs, moves the next run or changes the end date. A
+         *     canceled or completed schedule can't be changed (400). Company members need `shop` in an active company.
+         */
+        post: operations["storeUpdateOrderSchedule"];
+        /**
+         * Cancel a scheduled order
+         * @description Owner only. Stops the schedule for good; it stays in the list as `canceled`, with its run history. Orders it
+         *     already placed and carts waiting for checkout are left as they are. A canceled or completed schedule is 400.
+         *     Stopping a schedule needs no buyer permission, so an owner who lost `shop` can still stop their orders.
+         */
+        delete: operations["storeCancelOrderSchedule"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/store/order-schedules/{id}/pause": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Pause a scheduled order
+         * @description Owner only. An active schedule stops running until it is resumed; dates that pass while it is paused are skipped.
+         *     Only an active schedule can be paused (400). Stopping a schedule needs no buyer permission, so an owner who lost
+         *     `shop` can still stop their orders.
+         */
+        post: operations["storePauseOrderSchedule"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/store/order-schedules/{id}/resume": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Resume a scheduled order
+         * @description Owner only. A paused schedule runs again from its next date still to come; a schedule with no date left before
+         *     `ends_at` completes instead. Only a paused schedule can be resumed (400). Company members need `shop` in an active
+         *     company.
+         */
+        post: operations["storeResumeOrderSchedule"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/store/order-schedules/{id}/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        /**
+         * List a scheduled order's runs
+         * @description Every date the schedule ran, newest first, with the order it placed or the cart waiting for checkout. Visible to
+         *     whoever can see the schedule; `cart_id` is null for anyone but its owner.
+         */
+        get: operations["storeListOrderScheduleRuns"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/store/mcp/connections": {
         parameters: {
             query?: never;
@@ -1194,10 +1615,13 @@ export interface components {
          *     - `net_terms_required` (400): pay by invoice needs a company with `active` net terms.
          *     - `net_terms_overdue` (400): the company has an overdue net-terms order, so it can't pay by invoice until it's paid.
          *     - `net_terms_open_invoices` (400): the company still owes money on invoices, so its net terms can't be removed or moved to another currency.
+         *     - `already_invited` (400): the email already has a pending invite to this company. Resend it instead.
+         *     - `invite_invalid` (400): the invite link is unknown, already used, revoked or expired.
+         *     - `invite_email_mismatch` (400): the signed-in customer's email isn't the one the invite was sent to.
          *     - `credit_limit_exceeded` (400): the order would take the company's open balance over its credit limit, the company has no limit, or the cart is in another currency.
          * @enum {string}
          */
-        CompanyErrorCode: "company_not_active" | "permission_denied" | "owner_required" | "last_owner" | "self_modification" | "already_in_company" | "customer_required" | "customer_not_allowed" | "invalid_status_transition" | "spending_limit_exceeded" | "spending_limit_currency_mismatch" | "not_sales_rep" | "not_an_employee" | "customer_email_required" | "net_terms_required" | "net_terms_overdue" | "credit_limit_exceeded" | "net_terms_open_invoices";
+        CompanyErrorCode: "company_not_active" | "permission_denied" | "owner_required" | "last_owner" | "self_modification" | "already_in_company" | "customer_required" | "customer_not_allowed" | "invalid_status_transition" | "spending_limit_exceeded" | "spending_limit_currency_mismatch" | "not_sales_rep" | "not_an_employee" | "customer_email_required" | "net_terms_required" | "net_terms_overdue" | "credit_limit_exceeded" | "net_terms_open_invoices" | "already_invited" | "invite_invalid" | "invite_email_mismatch";
         /** @description Error body for company rules. `code` is one of `CompanyErrorCode`. */
         CompanyError: components["schemas"]["Error"] & {
             code: components["schemas"]["CompanyErrorCode"];
@@ -1327,6 +1751,52 @@ export interface components {
             created_at: string;
             /** Format: date-time */
             updated_at: string;
+        };
+        /**
+         * @description `pending` until accepted, revoked or past `expires_at`. Resending a pending or expired invite makes it `pending`
+         *     again with a new link and expiry.
+         * @enum {string}
+         */
+        CompanyInviteStatus: "pending" | "accepted" | "revoked" | "expired";
+        /** @description An invitation to join a company. The link's token is never returned; it's only sent by email. */
+        CompanyInvite: {
+            id: string;
+            company_id: string;
+            /** Format: email */
+            email: string;
+            role: components["schemas"]["CompanyRole"];
+            status: components["schemas"]["CompanyInviteStatus"];
+            /** Format: date-time */
+            expires_at: string;
+            /** Format: date-time */
+            accepted_at: string | null;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        CreateCompanyInvite: {
+            /** Format: email */
+            email: string;
+            /** @description Defaults to the company's default role. Only an owner can invite an owner. */
+            role?: components["schemas"]["CompanyRole"];
+        };
+        CompanyInviteToken: {
+            /** @description The token from the invite link. */
+            token: string;
+        };
+        /** @description What the accept page shows before the invitee signs in. */
+        CompanyInvitePreview: {
+            company: {
+                id: string;
+                name: string;
+            };
+            /** Format: email */
+            email: string;
+            role: components["schemas"]["CompanyRole"];
+            status: components["schemas"]["CompanyInviteStatus"];
+            /** Format: date-time */
+            expires_at: string;
         };
         UpdateEmployee: {
             role: components["schemas"]["CompanyRole"];
@@ -1881,6 +2351,8 @@ export interface components {
         SavedCartItem: {
             id: string;
             variant_id: string | null;
+            /** @description The product's handle, for linking to its page. Null when the product is gone. */
+            product_handle: string | null;
             sku: string | null;
             title: string;
             variant_title: string | null;
@@ -1894,6 +2366,233 @@ export interface components {
         UpdateSavedCart: {
             name?: string;
             shared?: boolean;
+        };
+        /**
+         * @description A named list of products a buyer keeps to order again. `is_owner` is true for the buyer who made it; colleagues see
+         *     it only while `shared` is true. `item_count` is the number of products (lines) in it.
+         */
+        ProductList: {
+            id: string;
+            name: string;
+            shared: boolean;
+            is_owner: boolean;
+            owner: {
+                customer_id: string;
+                first_name: string | null;
+                last_name: string | null;
+            };
+            company_id: string | null;
+            item_count: number;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        CreateProductList: {
+            name: string;
+        };
+        /**
+         * @description A product variant in a list with the quantity to order. `available` is false once the variant is deleted or its
+         *     product isn't published; the product fields are then null when the variant is gone.
+         */
+        ProductListItem: {
+            id: string;
+            variant_id: string;
+            product_id: string;
+            /** @description The product's handle, for linking to its page. Null when the variant is gone. */
+            product_handle: string | null;
+            /** @description The product's title. */
+            title: string | null;
+            variant_title: string | null;
+            sku: string | null;
+            thumbnail: string | null;
+            quantity: number;
+            note: string | null;
+            available: boolean;
+        };
+        ProductListDetail: components["schemas"]["ProductList"] & {
+            items: components["schemas"]["ProductListItem"][];
+        };
+        UpdateProductList: {
+            name?: string;
+            shared?: boolean;
+        };
+        AddProductListItems: {
+            items: {
+                variant_id: string;
+                /** @default 1 */
+                quantity: number;
+                note?: string | null;
+            }[];
+        };
+        UpdateProductListItem: {
+            quantity?: number;
+            note?: string | null;
+        };
+        AddProductListToCart: {
+            cart_id: string;
+            /** @description The list items to add. Leave it out to add the whole list. */
+            item_ids?: string[];
+        };
+        /**
+         * @description What happened to one list item: `added` to the cart, or `unavailable` when its variant was deleted, its product
+         *     isn't published, or it isn't sold in the cart's sales channel.
+         */
+        ProductListCartResult: {
+            item_id: string;
+            variant_id: string;
+            quantity: number;
+            /** @enum {string} */
+            status: "added" | "unavailable";
+        };
+        CopyProductList: {
+            /** @description The new list's name. Defaults to the copied list's name. */
+            name?: string;
+        };
+        /**
+         * @description `active` schedules run on `next_run_at`. `paused` ones skip their dates until resumed. `canceled` and `completed`
+         *     (no run left before `ends_at`, or a `once` schedule that ran) are final.
+         * @enum {string}
+         */
+        OrderScheduleStatus: "active" | "paused" | "canceled" | "completed";
+        /**
+         * @description How often a schedule places its order. `once` places it on `next_run_at` and then completes. Monthly and quarterly
+         *     runs keep the day of the month of the first run, or the month's last day when the month is shorter.
+         * @enum {string}
+         */
+        OrderScheduleFrequency: "once" | "weekly" | "every_2_weeks" | "monthly" | "quarterly";
+        /**
+         * @description An order a buyer scheduled from their cart, once or on repeat. Each run builds a new cart with the same items,
+         *     addresses and shipping option at that day's prices. `is_owner` is true for the buyer who made it; colleagues with
+         *     `view_company_orders` see their company's schedules read-only. `item_count` is the total quantity across its lines.
+         */
+        OrderSchedule: {
+            id: string;
+            name: string;
+            status: components["schemas"]["OrderScheduleStatus"];
+            frequency: components["schemas"]["OrderScheduleFrequency"];
+            /**
+             * Format: date-time
+             * @description When the next order is placed. Null once the schedule is canceled or completed.
+             */
+            next_run_at: string | null;
+            /**
+             * Format: date-time
+             * @description No run is placed after this time.
+             */
+            ends_at: string | null;
+            /** Format: date-time */
+            last_run_at: string | null;
+            is_owner: boolean;
+            owner: {
+                customer_id: string;
+                first_name: string | null;
+                last_name: string | null;
+            };
+            company_id: string | null;
+            region_id: string;
+            currency_code: string;
+            line_count: number;
+            item_count: number;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        CreateOrderSchedule: {
+            /** @description One of the buyer's open carts. Its items, addresses and shipping option are copied. */
+            cart_id: string;
+            name: string;
+            frequency: components["schemas"]["OrderScheduleFrequency"];
+            /**
+             * Format: date-time
+             * @description The first run. Must be in the future.
+             */
+            next_run_at: string;
+            /**
+             * Format: date-time
+             * @description Optional. Must be after `next_run_at`.
+             */
+            ends_at?: string | null;
+        };
+        /**
+         * @description A line the schedule orders. The product fields are read from the variant now and are null once it was deleted;
+         *     prices come from the cart each run builds.
+         */
+        OrderScheduleItem: {
+            variant_id: string;
+            quantity: number;
+            product_id: string | null;
+            product_handle: string | null;
+            sku: string | null;
+            title: string | null;
+            variant_title: string | null;
+            thumbnail: string | null;
+        };
+        /** @description An address copied from the cart the schedule was made from. */
+        OrderScheduleAddress: {
+            first_name: string | null;
+            last_name: string | null;
+            company: string | null;
+            address_1: string;
+            address_2: string | null;
+            city: string | null;
+            province: string | null;
+            postal_code: string | null;
+            country_code: string;
+            phone: string | null;
+        };
+        /** @description The shipping option each run adds to its cart. `name` is null once the option was deleted. */
+        OrderScheduleShippingOption: {
+            id: string;
+            name: string | null;
+        };
+        OrderScheduleDetail: components["schemas"]["OrderSchedule"] & {
+            items: components["schemas"]["OrderScheduleItem"][];
+            shipping_address: components["schemas"]["OrderScheduleAddress"] | null;
+            billing_address: components["schemas"]["OrderScheduleAddress"] | null;
+            shipping_option: components["schemas"]["OrderScheduleShippingOption"] | null;
+        };
+        UpdateOrderSchedule: {
+            name?: string;
+            frequency?: components["schemas"]["OrderScheduleFrequency"];
+            /**
+             * Format: date-time
+             * @description Moves the next run. Must be in the future. Later runs follow from it.
+             */
+            next_run_at?: string;
+            /**
+             * Format: date-time
+             * @description Null removes the end date.
+             */
+            ends_at?: string | null;
+        };
+        /**
+         * @description `placed`: the order was placed and paid by invoice. `needs_checkout`: the cart was built but checkout was refused
+         *     (no active net terms, an overdue invoice, the credit or spending limit, an approval, shipping or payment), so the
+         *     buyer finishes checkout of `cart_id`; `reason_code` says why. `failed`: the cart couldn't be built (an item is no
+         *     longer sold or in stock). `processing`: the run is being placed.
+         * @enum {string}
+         */
+        OrderScheduleRunStatus: "processing" | "placed" | "needs_checkout" | "failed";
+        /**
+         * @description One date a schedule ran. A schedule runs once per `scheduled_for`. `cart_id` is the cart the run built, shown only
+         *     to the schedule's owner and to merchants: for `needs_checkout` it is the cart the buyer checks out. `reason_code` is
+         *     the error code that stopped the run, such as `net_terms_required`, `net_terms_overdue`, `credit_limit_exceeded`,
+         *     `spending_limit_exceeded`, `approval_required`, `shipping_unavailable` or `payment_unavailable`.
+         */
+        OrderScheduleRun: {
+            id: string;
+            /** Format: date-time */
+            scheduled_for: string;
+            status: components["schemas"]["OrderScheduleRunStatus"];
+            cart_id: string | null;
+            order_id: string | null;
+            reason_code: string | null;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            updated_at: string;
         };
         /** @description An AI client a person connected to the MCP server by signing in. Revoking it stops its tokens at once. */
         McpConnection: {
@@ -2518,6 +3217,298 @@ export interface operations {
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["CompanyForbidden"];
             404: components["responses"]["NotFound"];
+        };
+    };
+    storeListMyCompanyInvites: {
+        parameters: {
+            query?: {
+                /** @description Defaults to `pending` and `expired`. */
+                status?: components["schemas"]["CompanyInviteStatus"][];
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Invites */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "company_invites": [
+                     *         {
+                     *           "id": "cinv_01JB2X7R2K",
+                     *           "company_id": "comp_01JB2X7Q8R",
+                     *           "email": "sam@northwind.example",
+                     *           "role": "buyer",
+                     *           "status": "pending",
+                     *           "expires_at": "2026-10-28T15:04:05.000Z",
+                     *           "accepted_at": null,
+                     *           "created_at": "2026-10-21T15:04:05.000Z",
+                     *           "updated_at": "2026-10-21T15:04:05.000Z"
+                     *         }
+                     *       ],
+                     *       "count": 1,
+                     *       "limit": 50,
+                     *       "offset": 0
+                     *     }
+                     */
+                    "application/json": {
+                        company_invites: components["schemas"]["CompanyInvite"][];
+                        count: number;
+                        limit: number;
+                        offset: number;
+                    };
+                };
+            };
+            400: components["responses"]["CompanyBadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["CompanyForbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    storeCreateMyCompanyInvite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "email": "sam@northwind.example",
+                 *       "role": "buyer"
+                 *     }
+                 */
+                "application/json": components["schemas"]["CreateCompanyInvite"];
+            };
+        };
+        responses: {
+            /** @description Invite */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "company_invite": {
+                     *         "id": "cinv_01JB2X7R2K",
+                     *         "company_id": "comp_01JB2X7Q8R",
+                     *         "email": "sam@northwind.example",
+                     *         "role": "buyer",
+                     *         "status": "pending",
+                     *         "expires_at": "2026-10-28T15:04:05.000Z",
+                     *         "accepted_at": null,
+                     *         "created_at": "2026-10-21T15:04:05.000Z",
+                     *         "updated_at": "2026-10-21T15:04:05.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        company_invite: components["schemas"]["CompanyInvite"];
+                    };
+                };
+            };
+            400: components["responses"]["CompanyBadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["CompanyForbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    storeRevokeMyCompanyInvite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Invite */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "company_invite": {
+                     *         "id": "cinv_01JB2X7R2K",
+                     *         "company_id": "comp_01JB2X7Q8R",
+                     *         "email": "sam@northwind.example",
+                     *         "role": "buyer",
+                     *         "status": "pending",
+                     *         "expires_at": "2026-10-28T15:04:05.000Z",
+                     *         "accepted_at": null,
+                     *         "created_at": "2026-10-21T15:04:05.000Z",
+                     *         "updated_at": "2026-10-21T15:04:05.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        company_invite: components["schemas"]["CompanyInvite"];
+                    };
+                };
+            };
+            400: components["responses"]["CompanyBadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["CompanyForbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    storeResendMyCompanyInvite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Invite */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "company_invite": {
+                     *         "id": "cinv_01JB2X7R2K",
+                     *         "company_id": "comp_01JB2X7Q8R",
+                     *         "email": "sam@northwind.example",
+                     *         "role": "buyer",
+                     *         "status": "pending",
+                     *         "expires_at": "2026-10-28T15:04:05.000Z",
+                     *         "accepted_at": null,
+                     *         "created_at": "2026-10-21T15:04:05.000Z",
+                     *         "updated_at": "2026-10-21T15:04:05.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        company_invite: components["schemas"]["CompanyInvite"];
+                    };
+                };
+            };
+            400: components["responses"]["CompanyBadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["CompanyForbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    storePreviewCompanyInvite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "token": "the-token-from-the-invite-link"
+                 *     }
+                 */
+                "application/json": components["schemas"]["CompanyInviteToken"];
+            };
+        };
+        responses: {
+            /** @description Invite */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "company_invite": {
+                     *         "company": {
+                     *           "id": "comp_01JB2X7Q8R",
+                     *           "name": "Northwind Supply"
+                     *         },
+                     *         "email": "sam@northwind.example",
+                     *         "role": "buyer",
+                     *         "status": "pending",
+                     *         "expires_at": "2026-10-28T15:04:05.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        company_invite: components["schemas"]["CompanyInvitePreview"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    storeAcceptCompanyInvite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "token": "the-token-from-the-invite-link"
+                 *     }
+                 */
+                "application/json": components["schemas"]["CompanyInviteToken"];
+            };
+        };
+        responses: {
+            /** @description The new membership */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "employee": {
+                     *         "id": "emp_01JB2X7QA9",
+                     *         "company_id": "comp_01JB2X7Q8R",
+                     *         "customer_id": "cus_01JB2X7QF9",
+                     *         "role": "buyer",
+                     *         "status": "active",
+                     *         "customer": {
+                     *           "id": "cus_01JB2X7QF9",
+                     *           "email": "sam@northwind.example",
+                     *           "first_name": "Sam",
+                     *           "last_name": "Park",
+                     *           "phone": null
+                     *         },
+                     *         "spending_limits": [],
+                     *         "created_at": "2026-10-22T09:00:00.000Z",
+                     *         "updated_at": "2026-10-22T09:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        employee: components["schemas"]["Employee"];
+                    };
+                };
+            };
+            400: components["responses"]["CompanyBadRequest"];
+            401: components["responses"]["Unauthorized"];
         };
     };
     storeUpdateMyCompanyEmployee: {
@@ -4329,6 +5320,7 @@ export interface operations {
                      *           {
                      *             "id": "cali_01JBC2M1B3",
                      *             "variant_id": "variant_01JBC2M1A0",
+                     *             "product_handle": "shop-towel",
                      *             "sku": "TOWEL-12",
                      *             "title": "Shop towel",
                      *             "variant_title": "Pack of 12",
@@ -4499,6 +5491,7 @@ export interface operations {
                      *           {
                      *             "id": "cali_01JBC2M1B3",
                      *             "variant_id": "variant_01JBC2M1A0",
+                     *             "product_handle": "shop-towel",
                      *             "sku": "TOWEL-12",
                      *             "title": "Shop towel",
                      *             "variant_title": "Pack of 12",
@@ -4564,6 +5557,1055 @@ export interface operations {
             400: components["responses"]["BadRequest"];
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["CompanyForbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    storeListProductLists: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Product lists */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "product_lists": [
+                     *         {
+                     *           "id": "plist_01JBC2N0A1",
+                     *           "name": "Cleaning supplies",
+                     *           "shared": true,
+                     *           "is_owner": true,
+                     *           "owner": {
+                     *             "customer_id": "cus_01JB2X7QB0",
+                     *             "first_name": "Sam",
+                     *             "last_name": "Park"
+                     *           },
+                     *           "company_id": "comp_01JB2X7Q8R",
+                     *           "item_count": 4,
+                     *           "created_at": "2026-11-02T09:00:00.000Z",
+                     *           "updated_at": "2026-11-20T14:12:00.000Z"
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": {
+                        product_lists: components["schemas"]["ProductList"][];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+        };
+    };
+    storeCreateProductList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "name": "Cleaning supplies"
+                 *     }
+                 */
+                "application/json": components["schemas"]["CreateProductList"];
+            };
+        };
+        responses: {
+            /** @description Product list */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "product_list": {
+                     *         "id": "plist_01JBC2N0A1",
+                     *         "name": "Cleaning supplies",
+                     *         "shared": false,
+                     *         "is_owner": true,
+                     *         "owner": {
+                     *           "customer_id": "cus_01JB2X7QB0",
+                     *           "first_name": "Sam",
+                     *           "last_name": "Park"
+                     *         },
+                     *         "company_id": "comp_01JB2X7Q8R",
+                     *         "item_count": 0,
+                     *         "created_at": "2026-11-02T09:00:00.000Z",
+                     *         "updated_at": "2026-11-02T09:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        product_list: components["schemas"]["ProductList"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+        };
+    };
+    storeGetProductList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Product list */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "product_list": {
+                     *         "id": "plist_01JBC2N0A1",
+                     *         "name": "Cleaning supplies",
+                     *         "shared": true,
+                     *         "is_owner": true,
+                     *         "owner": {
+                     *           "customer_id": "cus_01JB2X7QB0",
+                     *           "first_name": "Sam",
+                     *           "last_name": "Park"
+                     *         },
+                     *         "company_id": "comp_01JB2X7Q8R",
+                     *         "item_count": 1,
+                     *         "created_at": "2026-11-02T09:00:00.000Z",
+                     *         "updated_at": "2026-11-20T14:12:00.000Z",
+                     *         "items": [
+                     *           {
+                     *             "id": "plitem_01JBC2M1B3",
+                     *             "variant_id": "variant_01JBC2M1A0",
+                     *             "product_id": "prod_01JBC2M0Z9",
+                     *             "product_handle": "shop-towel",
+                     *             "title": "Shop towel",
+                     *             "variant_title": "Pack of 12",
+                     *             "sku": "TOWEL-12",
+                     *             "thumbnail": null,
+                     *             "quantity": 24,
+                     *             "note": "For the workshop",
+                     *             "available": true
+                     *           }
+                     *         ]
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        product_list: components["schemas"]["ProductListDetail"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    storeUpdateProductList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "shared": true
+                 *     }
+                 */
+                "application/json": components["schemas"]["UpdateProductList"];
+            };
+        };
+        responses: {
+            /** @description Product list */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "product_list": {
+                     *         "id": "plist_01JBC2N0A1",
+                     *         "name": "Cleaning supplies",
+                     *         "shared": true,
+                     *         "is_owner": true,
+                     *         "owner": {
+                     *           "customer_id": "cus_01JB2X7QB0",
+                     *           "first_name": "Sam",
+                     *           "last_name": "Park"
+                     *         },
+                     *         "company_id": "comp_01JB2X7Q8R",
+                     *         "item_count": 4,
+                     *         "created_at": "2026-11-02T09:00:00.000Z",
+                     *         "updated_at": "2026-11-20T14:12:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        product_list: components["schemas"]["ProductList"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["CompanyForbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    storeDeleteProductList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "id": "plist_01JBC2N0A1",
+                     *       "object": "product_list",
+                     *       "deleted": true
+                     *     }
+                     */
+                    "application/json": {
+                        id: string;
+                        /** @enum {string} */
+                        object: "product_list";
+                        /** @enum {boolean} */
+                        deleted: true;
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    storeAddProductListItems: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "items": [
+                 *         {
+                 *           "variant_id": "variant_01JBC2M1A0",
+                 *           "quantity": 24,
+                 *           "note": "For the workshop"
+                 *         }
+                 *       ]
+                 *     }
+                 */
+                "application/json": components["schemas"]["AddProductListItems"];
+            };
+        };
+        responses: {
+            /** @description Product list */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "product_list": {
+                     *         "id": "plist_01JBC2N0A1",
+                     *         "name": "Cleaning supplies",
+                     *         "shared": false,
+                     *         "is_owner": true,
+                     *         "owner": {
+                     *           "customer_id": "cus_01JB2X7QB0",
+                     *           "first_name": "Sam",
+                     *           "last_name": "Park"
+                     *         },
+                     *         "company_id": "comp_01JB2X7Q8R",
+                     *         "item_count": 1,
+                     *         "created_at": "2026-11-02T09:00:00.000Z",
+                     *         "updated_at": "2026-11-20T14:12:00.000Z",
+                     *         "items": [
+                     *           {
+                     *             "id": "plitem_01JBC2M1B3",
+                     *             "variant_id": "variant_01JBC2M1A0",
+                     *             "product_id": "prod_01JBC2M0Z9",
+                     *             "product_handle": "shop-towel",
+                     *             "title": "Shop towel",
+                     *             "variant_title": "Pack of 12",
+                     *             "sku": "TOWEL-12",
+                     *             "thumbnail": null,
+                     *             "quantity": 24,
+                     *             "note": "For the workshop",
+                     *             "available": true
+                     *           }
+                     *         ]
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        product_list: components["schemas"]["ProductListDetail"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["CompanyForbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    storeUpdateProductListItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "quantity": 36
+                 *     }
+                 */
+                "application/json": components["schemas"]["UpdateProductListItem"];
+            };
+        };
+        responses: {
+            /** @description Product list */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "product_list": {
+                     *         "id": "plist_01JBC2N0A1",
+                     *         "name": "Cleaning supplies",
+                     *         "shared": false,
+                     *         "is_owner": true,
+                     *         "owner": {
+                     *           "customer_id": "cus_01JB2X7QB0",
+                     *           "first_name": "Sam",
+                     *           "last_name": "Park"
+                     *         },
+                     *         "company_id": "comp_01JB2X7Q8R",
+                     *         "item_count": 1,
+                     *         "created_at": "2026-11-02T09:00:00.000Z",
+                     *         "updated_at": "2026-11-20T14:12:00.000Z",
+                     *         "items": [
+                     *           {
+                     *             "id": "plitem_01JBC2M1B3",
+                     *             "variant_id": "variant_01JBC2M1A0",
+                     *             "product_id": "prod_01JBC2M0Z9",
+                     *             "product_handle": "shop-towel",
+                     *             "title": "Shop towel",
+                     *             "variant_title": "Pack of 12",
+                     *             "sku": "TOWEL-12",
+                     *             "thumbnail": null,
+                     *             "quantity": 36,
+                     *             "note": "For the workshop",
+                     *             "available": true
+                     *           }
+                     *         ]
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        product_list: components["schemas"]["ProductListDetail"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    storeDeleteProductListItem: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                item_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "id": "plitem_01JBC2M1B3",
+                     *       "object": "product_list_item",
+                     *       "deleted": true,
+                     *       "parent": {
+                     *         "id": "plist_01JBC2N0A1",
+                     *         "name": "Cleaning supplies",
+                     *         "shared": false,
+                     *         "is_owner": true,
+                     *         "owner": {
+                     *           "customer_id": "cus_01JB2X7QB0",
+                     *           "first_name": "Sam",
+                     *           "last_name": "Park"
+                     *         },
+                     *         "company_id": "comp_01JB2X7Q8R",
+                     *         "item_count": 0,
+                     *         "created_at": "2026-11-02T09:00:00.000Z",
+                     *         "updated_at": "2026-11-20T14:12:00.000Z",
+                     *         "items": []
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        id: string;
+                        /** @enum {string} */
+                        object: "product_list_item";
+                        /** @enum {boolean} */
+                        deleted: true;
+                        parent: components["schemas"]["ProductListDetail"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    storeAddProductListToCart: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "cart_id": "cart_01JBC2P7Q2"
+                 *     }
+                 */
+                "application/json": components["schemas"]["AddProductListToCart"];
+            };
+        };
+        responses: {
+            /** @description Items added */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "cart_id": "cart_01JBC2P7Q2",
+                     *       "added": 1,
+                     *       "results": [
+                     *         {
+                     *           "item_id": "plitem_01JBC2M1B3",
+                     *           "variant_id": "variant_01JBC2M1A0",
+                     *           "quantity": 24,
+                     *           "status": "added"
+                     *         },
+                     *         {
+                     *           "item_id": "plitem_01JBC2M1B4",
+                     *           "variant_id": "variant_01JBC2M1A1",
+                     *           "quantity": 6,
+                     *           "status": "unavailable"
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": {
+                        cart_id: string;
+                        added: number;
+                        results: components["schemas"]["ProductListCartResult"][];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["CompanyForbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    storeCopyProductList: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "name": "My cleaning supplies"
+                 *     }
+                 */
+                "application/json": components["schemas"]["CopyProductList"];
+            };
+        };
+        responses: {
+            /** @description The new product list */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "product_list": {
+                     *         "id": "plist_01JBC2Q4R8",
+                     *         "name": "My cleaning supplies",
+                     *         "shared": false,
+                     *         "is_owner": true,
+                     *         "owner": {
+                     *           "customer_id": "cus_01JB2X7QC1",
+                     *           "first_name": "Alex",
+                     *           "last_name": "Moreno"
+                     *         },
+                     *         "company_id": "comp_01JB2X7Q8R",
+                     *         "item_count": 4,
+                     *         "created_at": "2026-11-21T08:30:00.000Z",
+                     *         "updated_at": "2026-11-21T08:30:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        product_list: components["schemas"]["ProductList"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["CompanyForbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    storeListOrderSchedules: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Scheduled orders */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "order_schedules": [
+                     *         {
+                     *           "id": "osch_01JEX4K2M0",
+                     *           "name": "Monthly cleaning restock",
+                     *           "status": "active",
+                     *           "frequency": "monthly",
+                     *           "next_run_at": "2027-01-05T08:00:00.000Z",
+                     *           "ends_at": null,
+                     *           "last_run_at": "2026-12-05T08:00:00.000Z",
+                     *           "is_owner": true,
+                     *           "owner": {
+                     *             "customer_id": "cus_01JB2X7QB0",
+                     *             "first_name": "Sam",
+                     *             "last_name": "Park"
+                     *           },
+                     *           "company_id": "comp_01JB2X7Q8R",
+                     *           "region_id": "reg_01JB2X1A0B",
+                     *           "currency_code": "eur",
+                     *           "line_count": 2,
+                     *           "item_count": 30,
+                     *           "created_at": "2026-11-02T09:00:00.000Z",
+                     *           "updated_at": "2026-12-05T08:00:03.000Z"
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": {
+                        order_schedules: components["schemas"]["OrderSchedule"][];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+        };
+    };
+    storeCreateOrderSchedule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "cart_id": "cart_01JBC2M1A0",
+                 *       "name": "Monthly cleaning restock",
+                 *       "frequency": "monthly",
+                 *       "next_run_at": "2026-12-05T08:00:00.000Z",
+                 *       "ends_at": null
+                 *     }
+                 */
+                "application/json": components["schemas"]["CreateOrderSchedule"];
+            };
+        };
+        responses: {
+            /** @description Scheduled order */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "order_schedule": {
+                     *         "id": "osch_01JEX4K2M0",
+                     *         "name": "Monthly cleaning restock",
+                     *         "status": "active",
+                     *         "frequency": "monthly",
+                     *         "next_run_at": "2026-12-05T08:00:00.000Z",
+                     *         "ends_at": null,
+                     *         "last_run_at": null,
+                     *         "is_owner": true,
+                     *         "owner": {
+                     *           "customer_id": "cus_01JB2X7QB0",
+                     *           "first_name": "Sam",
+                     *           "last_name": "Park"
+                     *         },
+                     *         "company_id": "comp_01JB2X7Q8R",
+                     *         "region_id": "reg_01JB2X1A0B",
+                     *         "currency_code": "eur",
+                     *         "line_count": 2,
+                     *         "item_count": 30,
+                     *         "created_at": "2026-11-02T09:00:00.000Z",
+                     *         "updated_at": "2026-11-02T09:00:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        order_schedule: components["schemas"]["OrderSchedule"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["CompanyForbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    storeGetOrderSchedule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Scheduled order */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "order_schedule": {
+                     *         "id": "osch_01JEX4K2M0",
+                     *         "name": "Monthly cleaning restock",
+                     *         "status": "active",
+                     *         "frequency": "monthly",
+                     *         "next_run_at": "2027-01-05T08:00:00.000Z",
+                     *         "ends_at": null,
+                     *         "last_run_at": "2026-12-05T08:00:00.000Z",
+                     *         "is_owner": true,
+                     *         "owner": {
+                     *           "customer_id": "cus_01JB2X7QB0",
+                     *           "first_name": "Sam",
+                     *           "last_name": "Park"
+                     *         },
+                     *         "company_id": "comp_01JB2X7Q8R",
+                     *         "region_id": "reg_01JB2X1A0B",
+                     *         "currency_code": "eur",
+                     *         "line_count": 1,
+                     *         "item_count": 24,
+                     *         "created_at": "2026-11-02T09:00:00.000Z",
+                     *         "updated_at": "2026-12-05T08:00:03.000Z",
+                     *         "items": [
+                     *           {
+                     *             "variant_id": "variant_01JBC2M1A0",
+                     *             "quantity": 24,
+                     *             "product_id": "prod_01JBC2M0Z9",
+                     *             "product_handle": "shop-towel",
+                     *             "sku": "TOWEL-12",
+                     *             "title": "Shop towel",
+                     *             "variant_title": "Pack of 12",
+                     *             "thumbnail": null
+                     *           }
+                     *         ],
+                     *         "shipping_address": {
+                     *           "first_name": "Sam",
+                     *           "last_name": "Park",
+                     *           "company": "Northwind Supply",
+                     *           "address_1": "12 Harbour Road",
+                     *           "address_2": null,
+                     *           "city": "Copenhagen",
+                     *           "province": null,
+                     *           "postal_code": "2100",
+                     *           "country_code": "dk",
+                     *           "phone": null
+                     *         },
+                     *         "billing_address": null,
+                     *         "shipping_option": {
+                     *           "id": "so_01JB2X1C4D",
+                     *           "name": "Standard delivery"
+                     *         }
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        order_schedule: components["schemas"]["OrderScheduleDetail"];
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    storeUpdateOrderSchedule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "frequency": "every_2_weeks",
+                 *       "next_run_at": "2026-12-19T08:00:00.000Z"
+                 *     }
+                 */
+                "application/json": components["schemas"]["UpdateOrderSchedule"];
+            };
+        };
+        responses: {
+            /** @description Scheduled order */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "order_schedule": {
+                     *         "id": "osch_01JEX4K2M0",
+                     *         "name": "Monthly cleaning restock",
+                     *         "status": "active",
+                     *         "frequency": "every_2_weeks",
+                     *         "next_run_at": "2026-12-19T08:00:00.000Z",
+                     *         "ends_at": null,
+                     *         "last_run_at": "2026-12-05T08:00:00.000Z",
+                     *         "is_owner": true,
+                     *         "owner": {
+                     *           "customer_id": "cus_01JB2X7QB0",
+                     *           "first_name": "Sam",
+                     *           "last_name": "Park"
+                     *         },
+                     *         "company_id": "comp_01JB2X7Q8R",
+                     *         "region_id": "reg_01JB2X1A0B",
+                     *         "currency_code": "eur",
+                     *         "line_count": 2,
+                     *         "item_count": 30,
+                     *         "created_at": "2026-11-02T09:00:00.000Z",
+                     *         "updated_at": "2026-12-10T11:20:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        order_schedule: components["schemas"]["OrderSchedule"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["CompanyForbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    storeCancelOrderSchedule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The canceled schedule */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "order_schedule": {
+                     *         "id": "osch_01JEX4K2M0",
+                     *         "name": "Monthly cleaning restock",
+                     *         "status": "canceled",
+                     *         "frequency": "monthly",
+                     *         "next_run_at": null,
+                     *         "ends_at": null,
+                     *         "last_run_at": "2026-12-05T08:00:00.000Z",
+                     *         "is_owner": true,
+                     *         "owner": {
+                     *           "customer_id": "cus_01JB2X7QB0",
+                     *           "first_name": "Sam",
+                     *           "last_name": "Park"
+                     *         },
+                     *         "company_id": "comp_01JB2X7Q8R",
+                     *         "region_id": "reg_01JB2X1A0B",
+                     *         "currency_code": "eur",
+                     *         "line_count": 2,
+                     *         "item_count": 30,
+                     *         "created_at": "2026-11-02T09:00:00.000Z",
+                     *         "updated_at": "2026-12-10T11:20:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        order_schedule: components["schemas"]["OrderSchedule"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    storePauseOrderSchedule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The paused schedule */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "order_schedule": {
+                     *         "id": "osch_01JEX4K2M0",
+                     *         "name": "Monthly cleaning restock",
+                     *         "status": "paused",
+                     *         "frequency": "monthly",
+                     *         "next_run_at": "2027-01-05T08:00:00.000Z",
+                     *         "ends_at": null,
+                     *         "last_run_at": "2026-12-05T08:00:00.000Z",
+                     *         "is_owner": true,
+                     *         "owner": {
+                     *           "customer_id": "cus_01JB2X7QB0",
+                     *           "first_name": "Sam",
+                     *           "last_name": "Park"
+                     *         },
+                     *         "company_id": "comp_01JB2X7Q8R",
+                     *         "region_id": "reg_01JB2X1A0B",
+                     *         "currency_code": "eur",
+                     *         "line_count": 2,
+                     *         "item_count": 30,
+                     *         "created_at": "2026-11-02T09:00:00.000Z",
+                     *         "updated_at": "2026-12-10T11:20:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        order_schedule: components["schemas"]["OrderSchedule"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    storeResumeOrderSchedule: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The resumed schedule */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "order_schedule": {
+                     *         "id": "osch_01JEX4K2M0",
+                     *         "name": "Monthly cleaning restock",
+                     *         "status": "active",
+                     *         "frequency": "monthly",
+                     *         "next_run_at": "2027-01-05T08:00:00.000Z",
+                     *         "ends_at": null,
+                     *         "last_run_at": "2026-12-05T08:00:00.000Z",
+                     *         "is_owner": true,
+                     *         "owner": {
+                     *           "customer_id": "cus_01JB2X7QB0",
+                     *           "first_name": "Sam",
+                     *           "last_name": "Park"
+                     *         },
+                     *         "company_id": "comp_01JB2X7Q8R",
+                     *         "region_id": "reg_01JB2X1A0B",
+                     *         "currency_code": "eur",
+                     *         "line_count": 2,
+                     *         "item_count": 30,
+                     *         "created_at": "2026-11-02T09:00:00.000Z",
+                     *         "updated_at": "2026-12-11T09:02:00.000Z"
+                     *       }
+                     *     }
+                     */
+                    "application/json": {
+                        order_schedule: components["schemas"]["OrderSchedule"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            401: components["responses"]["Unauthorized"];
+            403: components["responses"]["CompanyForbidden"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    storeListOrderScheduleRuns: {
+        parameters: {
+            query?: {
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Runs */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "runs": [
+                     *         {
+                     *           "id": "oschrun_01JEX9D1F2",
+                     *           "scheduled_for": "2026-12-05T08:00:00.000Z",
+                     *           "status": "needs_checkout",
+                     *           "cart_id": "cart_01JEX9D0Z1",
+                     *           "order_id": null,
+                     *           "reason_code": "net_terms_overdue",
+                     *           "created_at": "2026-12-05T08:00:02.000Z",
+                     *           "updated_at": "2026-12-05T08:00:03.000Z"
+                     *         },
+                     *         {
+                     *           "id": "oschrun_01JD2P4Q7R",
+                     *           "scheduled_for": "2026-11-05T08:00:00.000Z",
+                     *           "status": "placed",
+                     *           "cart_id": "cart_01JD2P4N0M",
+                     *           "order_id": "order_01JD2P4R1S",
+                     *           "reason_code": null,
+                     *           "created_at": "2026-11-05T08:00:02.000Z",
+                     *           "updated_at": "2026-11-05T08:00:04.000Z"
+                     *         }
+                     *       ],
+                     *       "count": 2,
+                     *       "limit": 20,
+                     *       "offset": 0
+                     *     }
+                     */
+                    "application/json": {
+                        runs: components["schemas"]["OrderScheduleRun"][];
+                        count: number;
+                        limit: number;
+                        offset: number;
+                    };
+                };
+            };
+            401: components["responses"]["Unauthorized"];
             404: components["responses"]["NotFound"];
         };
     };

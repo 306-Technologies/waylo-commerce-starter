@@ -1,0 +1,60 @@
+parameters:
+  - name: id
+    in: path
+    required: true
+    schema:
+      type: string
+post:
+  tags:
+    - Scheduled Orders
+  operationId: adminCancelOrderSchedule
+  summary: Cancel a scheduled order
+  description: |
+    Stops an active or paused schedule for good. It keeps its run history; orders it placed and carts waiting for
+    checkout are left as they are. A canceled or completed schedule is 400.
+  security:
+    - jwt_token: []
+    - cookie_auth: []
+    - secret_api_key: []
+  responses:
+    "200":
+      description: The canceled schedule
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [order_schedule]
+            properties:
+              order_schedule:
+                $ref: ../components/schemas/AdminOrderSchedule.yaml
+          example:
+            order_schedule:
+              id: osch_01JEX4K2M0
+              name: Monthly cleaning restock
+              status: canceled
+              frequency: monthly
+              next_run_at: null
+              ends_at: null
+              last_run_at: "2026-12-05T08:00:00.000Z"
+              owner:
+                customer_id: cus_01JB2X7QB0
+                first_name: Sam
+                last_name: Park
+                email: sam@northwind.example
+              company:
+                id: comp_01JB2X7Q8R
+                name: Northwind Supply
+              region_id: reg_01JB2X1A0B
+              currency_code: eur
+              line_count: 2
+              item_count: 30
+              created_at: "2026-11-02T09:00:00.000Z"
+              updated_at: "2026-12-11T09:02:00.000Z"
+    "400":
+      $ref: ../components/responses/BadRequest.yaml
+    "401":
+      $ref: ../components/responses/Unauthorized.yaml
+    "403":
+      $ref: ../components/responses/AccessForbidden.yaml
+    "404":
+      $ref: ../components/responses/NotFound.yaml

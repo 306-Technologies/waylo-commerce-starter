@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:waylo-commerce:event:company-invite.created:v1",
+  "title": "company-invite.created",
+  "description": "Someone was invited to join a company by email. Not emitted on resend. The payload carries IDs only and never the invite link. New fields may be added in v1; consumers ignore fields they do not know.",
+  "type": "object",
+  "required": ["id", "company_id"],
+  "properties": {
+    "id": { "type": "string", "description": "Invite ID" },
+    "company_id": { "type": "string", "description": "Company ID" }
+  },
+  "examples": [{ "id": "cinv_01JB2X7R2K", "company_id": "comp_01JB2X7Q8R" }]
+}

@@ -31,7 +31,7 @@ Setup asks for your admin email and password, then:
 
 It installs dependencies, writes `apps/api/.env` and `apps/web/.env.local` (backing up any existing ones), builds the plugins, migrates, creates the admin user and the storefront's publishable key, and offers to start the API (:9000, admin at /app) and storefront (:8000). If either port is taken it uses the next free one (9001, 9002… and 8002, 8003…; 8001 is left for the CMS), writes it to `PORT` and `WEB_PORT`, and prints the real links. Running it again is safe: signing secrets and Garage keys are kept.
 
-Scripted: `npm create waylo-commerce@latest my-store -- --docker --email admin@example.com --password <password> --no-start` (or the same flags on `pnpm waylo:setup`).
+Scripted: `npm create waylo-commerce@latest my-store -- --docker --email admin@example.com --password <password> --no-start` (or the same flags on `pnpm waylo:setup`). Every question has a flag, and `--yes` asks nothing (see the docs quickstart for the list). `pnpm waylo:doctor` checks Node, the env files and the services.
 
 ### By hand
 
@@ -45,7 +45,7 @@ pnpm --filter @waylo-commerce/api exec medusa user -e admin@example.com -p <pass
 pnpm dev:api                                # API on :9000, admin at :9000/app
 ```
 
-Then put the publishable key in `apps/web/.env.local` as `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY` (`pnpm --filter @waylo-commerce/api exec medusa exec ./src/scripts/print-publishable-key.ts` prints it), and run:
+Then put the publishable key in `apps/web/.env.local` as `NEXT_PUBLIC_WAYLO_PUBLISHABLE_KEY` (`pnpm --filter @waylo-commerce/api exec medusa exec ./src/scripts/print-publishable-key.ts` prints it), and run:
 
 ```sh
 pnpm dev:web                                # storefront on :8000

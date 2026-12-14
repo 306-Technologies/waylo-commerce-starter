@@ -1,0 +1,5 @@
+type: string
+description: |
+  `active` schedules run on `next_run_at`. `paused` ones skip their dates until resumed. `canceled` and `completed`
+  (no run left before `ends_at`, or a `once` schedule that ran) are final.
+enum: [active, paused, canceled, completed]

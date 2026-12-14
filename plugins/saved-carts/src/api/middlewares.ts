@@ -1,13 +1,25 @@
-import { authenticate, defineMiddlewares, validateAndTransformBody } from "@medusajs/framework/http"
+import {
+  authenticate,
+  defineMiddlewares,
+  validateAndTransformBody,
+  validateAndTransformQuery,
+} from "@medusajs/framework/http"
 import {
   AddSavedCartItemsSchema,
   CopySavedCartSchema,
   CreateSavedCartSchema,
+  ListCompanySavedCartsQuerySchema,
   UpdateSavedCartSchema,
 } from "../schemas/saved-carts"
 
 export default defineMiddlewares({
   routes: [
+    // Admin routes are authenticated by Medusa.
+    {
+      matcher: "/admin/companies/:id/saved-carts",
+      method: ["GET"],
+      middlewares: [validateAndTransformQuery(ListCompanySavedCartsQuerySchema, { isList: true })],
+    },
     {
       matcher: "/store/saved-carts*",
       middlewares: [authenticate("customer", ["session", "bearer"])],

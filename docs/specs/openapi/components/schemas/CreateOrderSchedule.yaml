@@ -1,0 +1,22 @@
+type: object
+required: [cart_id, name, frequency, next_run_at]
+additionalProperties: false
+properties:
+  cart_id:
+    type: string
+    minLength: 1
+    description: One of the buyer's open carts. Its items, addresses and shipping option are copied.
+  name:
+    type: string
+    minLength: 1
+    maxLength: 120
+  frequency:
+    $ref: ./OrderScheduleFrequency.yaml
+  next_run_at:
+    type: string
+    format: date-time
+    description: The first run. Must be in the future.
+  ends_at:
+    type: [string, "null"]
+    format: date-time
+    description: Optional. Must be after `next_run_at`.

@@ -20,6 +20,7 @@ import { Route as CountryCodeMainIndexRouteImport } from './routes/$countryCode/
 import { Route as CountryCodeMainSlugRouteImport } from './routes/$countryCode/_main/$slug'
 import { Route as CountryCodeMainAccountRouteImport } from './routes/$countryCode/_main/account'
 import { Route as CountryCodeMainCartRouteImport } from './routes/$countryCode/_main/cart'
+import { Route as CountryCodeMainInviteRouteImport } from './routes/$countryCode/_main/invite'
 import { Route as CountryCodeMainStoreRouteImport } from './routes/$countryCode/_main/store'
 import { Route as CountryCodeMainAccountIndexRouteImport } from './routes/$countryCode/_main/account/index'
 import { Route as CountryCodeMainAccountDashboardRouteImport } from './routes/$countryCode/_main/account/_dashboard'
@@ -32,10 +33,14 @@ import { Route as CountryCodeMainAccountDashboardCompanyRouteImport } from './ro
 import { Route as CountryCodeMainAccountDashboardProfileRouteImport } from './routes/$countryCode/_main/account/_dashboard/profile'
 import { Route as CountryCodeMainAccountDashboardQuickOrderRouteImport } from './routes/$countryCode/_main/account/_dashboard/quick-order'
 import { Route as CountryCodeMainOrderConfirmedIdRouteImport } from './routes/$countryCode/_main/order/confirmed/$id'
+import { Route as CountryCodeMainAccountDashboardListsIndexRouteImport } from './routes/$countryCode/_main/account/_dashboard/lists/index'
+import { Route as CountryCodeMainAccountDashboardListsIdRouteImport } from './routes/$countryCode/_main/account/_dashboard/lists/$id'
 import { Route as CountryCodeMainAccountDashboardOrdersIndexRouteImport } from './routes/$countryCode/_main/account/_dashboard/orders/index'
 import { Route as CountryCodeMainAccountDashboardQuotesIndexRouteImport } from './routes/$countryCode/_main/account/_dashboard/quotes/index'
 import { Route as CountryCodeMainAccountDashboardSavedCartsIndexRouteImport } from './routes/$countryCode/_main/account/_dashboard/saved-carts/index'
 import { Route as CountryCodeMainAccountDashboardSavedCartsIdRouteImport } from './routes/$countryCode/_main/account/_dashboard/saved-carts/$id'
+import { Route as CountryCodeMainAccountDashboardScheduledOrdersIndexRouteImport } from './routes/$countryCode/_main/account/_dashboard/scheduled-orders/index'
+import { Route as CountryCodeMainAccountDashboardScheduledOrdersIdRouteImport } from './routes/$countryCode/_main/account/_dashboard/scheduled-orders/$id'
 import { Route as CountryCodeMainAccountDashboardOrdersDetailsIdRouteImport } from './routes/$countryCode/_main/account/_dashboard/orders/details/$id'
 import { Route as CountryCodeMainAccountDashboardQuotesDetailsIdRouteImport } from './routes/$countryCode/_main/account/_dashboard/quotes/details/$id'
 
@@ -93,6 +98,11 @@ const CountryCodeMainAccountRoute = CountryCodeMainAccountRouteImport.update({
 const CountryCodeMainCartRoute = CountryCodeMainCartRouteImport.update({
   id: '/cart',
   path: '/cart',
+  getParentRoute: () => CountryCodeMainRoute,
+} as any)
+const CountryCodeMainInviteRoute = CountryCodeMainInviteRouteImport.update({
+  id: '/invite',
+  path: '/invite',
   getParentRoute: () => CountryCodeMainRoute,
 } as any)
 const CountryCodeMainStoreRoute = CountryCodeMainStoreRouteImport.update({
@@ -165,6 +175,18 @@ const CountryCodeMainOrderConfirmedIdRoute =
     path: '/order/confirmed/$id',
     getParentRoute: () => CountryCodeMainRoute,
   } as any)
+const CountryCodeMainAccountDashboardListsIndexRoute =
+  CountryCodeMainAccountDashboardListsIndexRouteImport.update({
+    id: '/lists/',
+    path: '/lists/',
+    getParentRoute: () => CountryCodeMainAccountDashboardRoute,
+  } as any)
+const CountryCodeMainAccountDashboardListsIdRoute =
+  CountryCodeMainAccountDashboardListsIdRouteImport.update({
+    id: '/lists/$id',
+    path: '/lists/$id',
+    getParentRoute: () => CountryCodeMainAccountDashboardRoute,
+  } as any)
 const CountryCodeMainAccountDashboardOrdersIndexRoute =
   CountryCodeMainAccountDashboardOrdersIndexRouteImport.update({
     id: '/orders/',
@@ -187,6 +209,18 @@ const CountryCodeMainAccountDashboardSavedCartsIdRoute =
   CountryCodeMainAccountDashboardSavedCartsIdRouteImport.update({
     id: '/saved-carts/$id',
     path: '/saved-carts/$id',
+    getParentRoute: () => CountryCodeMainAccountDashboardRoute,
+  } as any)
+const CountryCodeMainAccountDashboardScheduledOrdersIndexRoute =
+  CountryCodeMainAccountDashboardScheduledOrdersIndexRouteImport.update({
+    id: '/scheduled-orders/',
+    path: '/scheduled-orders/',
+    getParentRoute: () => CountryCodeMainAccountDashboardRoute,
+  } as any)
+const CountryCodeMainAccountDashboardScheduledOrdersIdRoute =
+  CountryCodeMainAccountDashboardScheduledOrdersIdRouteImport.update({
+    id: '/scheduled-orders/$id',
+    path: '/scheduled-orders/$id',
     getParentRoute: () => CountryCodeMainAccountDashboardRoute,
   } as any)
 const CountryCodeMainAccountDashboardOrdersDetailsIdRoute =
@@ -212,6 +246,7 @@ export interface FileRoutesByFullPath {
   '/$countryCode/$slug': typeof CountryCodeMainSlugRoute
   '/$countryCode/account': typeof CountryCodeMainAccountRouteWithChildren
   '/$countryCode/cart': typeof CountryCodeMainCartRoute
+  '/$countryCode/invite': typeof CountryCodeMainInviteRoute
   '/$countryCode/store': typeof CountryCodeMainStoreRoute
   '/$countryCode/': typeof CountryCodeMainIndexRoute
   '/$countryCode/categories/$': typeof CountryCodeMainCategoriesSplatRoute
@@ -224,10 +259,14 @@ export interface FileRoutesByFullPath {
   '/$countryCode/account/profile': typeof CountryCodeMainAccountDashboardProfileRoute
   '/$countryCode/account/quick-order': typeof CountryCodeMainAccountDashboardQuickOrderRoute
   '/$countryCode/order/confirmed/$id': typeof CountryCodeMainOrderConfirmedIdRoute
+  '/$countryCode/account/lists/$id': typeof CountryCodeMainAccountDashboardListsIdRoute
   '/$countryCode/account/saved-carts/$id': typeof CountryCodeMainAccountDashboardSavedCartsIdRoute
+  '/$countryCode/account/scheduled-orders/$id': typeof CountryCodeMainAccountDashboardScheduledOrdersIdRoute
+  '/$countryCode/account/lists/': typeof CountryCodeMainAccountDashboardListsIndexRoute
   '/$countryCode/account/orders/': typeof CountryCodeMainAccountDashboardOrdersIndexRoute
   '/$countryCode/account/quotes/': typeof CountryCodeMainAccountDashboardQuotesIndexRoute
   '/$countryCode/account/saved-carts/': typeof CountryCodeMainAccountDashboardSavedCartsIndexRoute
+  '/$countryCode/account/scheduled-orders/': typeof CountryCodeMainAccountDashboardScheduledOrdersIndexRoute
   '/$countryCode/account/orders/details/$id': typeof CountryCodeMainAccountDashboardOrdersDetailsIdRoute
   '/$countryCode/account/quotes/details/$id': typeof CountryCodeMainAccountDashboardQuotesDetailsIdRoute
 }
@@ -240,6 +279,7 @@ export interface FileRoutesByTo {
   '/$countryCode/checkout': typeof CountryCodeCheckoutCheckoutRoute
   '/$countryCode/$slug': typeof CountryCodeMainSlugRoute
   '/$countryCode/cart': typeof CountryCodeMainCartRoute
+  '/$countryCode/invite': typeof CountryCodeMainInviteRoute
   '/$countryCode/store': typeof CountryCodeMainStoreRoute
   '/$countryCode/account': typeof CountryCodeMainAccountIndexRoute
   '/$countryCode/categories/$': typeof CountryCodeMainCategoriesSplatRoute
@@ -251,10 +291,14 @@ export interface FileRoutesByTo {
   '/$countryCode/account/profile': typeof CountryCodeMainAccountDashboardProfileRoute
   '/$countryCode/account/quick-order': typeof CountryCodeMainAccountDashboardQuickOrderRoute
   '/$countryCode/order/confirmed/$id': typeof CountryCodeMainOrderConfirmedIdRoute
+  '/$countryCode/account/lists/$id': typeof CountryCodeMainAccountDashboardListsIdRoute
   '/$countryCode/account/saved-carts/$id': typeof CountryCodeMainAccountDashboardSavedCartsIdRoute
+  '/$countryCode/account/scheduled-orders/$id': typeof CountryCodeMainAccountDashboardScheduledOrdersIdRoute
+  '/$countryCode/account/lists': typeof CountryCodeMainAccountDashboardListsIndexRoute
   '/$countryCode/account/orders': typeof CountryCodeMainAccountDashboardOrdersIndexRoute
   '/$countryCode/account/quotes': typeof CountryCodeMainAccountDashboardQuotesIndexRoute
   '/$countryCode/account/saved-carts': typeof CountryCodeMainAccountDashboardSavedCartsIndexRoute
+  '/$countryCode/account/scheduled-orders': typeof CountryCodeMainAccountDashboardScheduledOrdersIndexRoute
   '/$countryCode/account/orders/details/$id': typeof CountryCodeMainAccountDashboardOrdersDetailsIdRoute
   '/$countryCode/account/quotes/details/$id': typeof CountryCodeMainAccountDashboardQuotesDetailsIdRoute
 }
@@ -270,6 +314,7 @@ export interface FileRoutesById {
   '/$countryCode/_main/$slug': typeof CountryCodeMainSlugRoute
   '/$countryCode/_main/account': typeof CountryCodeMainAccountRouteWithChildren
   '/$countryCode/_main/cart': typeof CountryCodeMainCartRoute
+  '/$countryCode/_main/invite': typeof CountryCodeMainInviteRoute
   '/$countryCode/_main/store': typeof CountryCodeMainStoreRoute
   '/$countryCode/_main/': typeof CountryCodeMainIndexRoute
   '/$countryCode/_main/account/_dashboard': typeof CountryCodeMainAccountDashboardRouteWithChildren
@@ -283,10 +328,14 @@ export interface FileRoutesById {
   '/$countryCode/_main/account/_dashboard/profile': typeof CountryCodeMainAccountDashboardProfileRoute
   '/$countryCode/_main/account/_dashboard/quick-order': typeof CountryCodeMainAccountDashboardQuickOrderRoute
   '/$countryCode/_main/order/confirmed/$id': typeof CountryCodeMainOrderConfirmedIdRoute
+  '/$countryCode/_main/account/_dashboard/lists/$id': typeof CountryCodeMainAccountDashboardListsIdRoute
   '/$countryCode/_main/account/_dashboard/saved-carts/$id': typeof CountryCodeMainAccountDashboardSavedCartsIdRoute
+  '/$countryCode/_main/account/_dashboard/scheduled-orders/$id': typeof CountryCodeMainAccountDashboardScheduledOrdersIdRoute
+  '/$countryCode/_main/account/_dashboard/lists/': typeof CountryCodeMainAccountDashboardListsIndexRoute
   '/$countryCode/_main/account/_dashboard/orders/': typeof CountryCodeMainAccountDashboardOrdersIndexRoute
   '/$countryCode/_main/account/_dashboard/quotes/': typeof CountryCodeMainAccountDashboardQuotesIndexRoute
   '/$countryCode/_main/account/_dashboard/saved-carts/': typeof CountryCodeMainAccountDashboardSavedCartsIndexRoute
+  '/$countryCode/_main/account/_dashboard/scheduled-orders/': typeof CountryCodeMainAccountDashboardScheduledOrdersIndexRoute
   '/$countryCode/_main/account/_dashboard/orders/details/$id': typeof CountryCodeMainAccountDashboardOrdersDetailsIdRoute
   '/$countryCode/_main/account/_dashboard/quotes/details/$id': typeof CountryCodeMainAccountDashboardQuotesDetailsIdRoute
 }
@@ -302,6 +351,7 @@ export interface FileRouteTypes {
     | '/$countryCode/$slug'
     | '/$countryCode/account'
     | '/$countryCode/cart'
+    | '/$countryCode/invite'
     | '/$countryCode/store'
     | '/$countryCode/'
     | '/$countryCode/categories/$'
@@ -314,10 +364,14 @@ export interface FileRouteTypes {
     | '/$countryCode/account/profile'
     | '/$countryCode/account/quick-order'
     | '/$countryCode/order/confirmed/$id'
+    | '/$countryCode/account/lists/$id'
     | '/$countryCode/account/saved-carts/$id'
+    | '/$countryCode/account/scheduled-orders/$id'
+    | '/$countryCode/account/lists/'
     | '/$countryCode/account/orders/'
     | '/$countryCode/account/quotes/'
     | '/$countryCode/account/saved-carts/'
+    | '/$countryCode/account/scheduled-orders/'
     | '/$countryCode/account/orders/details/$id'
     | '/$countryCode/account/quotes/details/$id'
   fileRoutesByTo: FileRoutesByTo
@@ -330,6 +384,7 @@ export interface FileRouteTypes {
     | '/$countryCode/checkout'
     | '/$countryCode/$slug'
     | '/$countryCode/cart'
+    | '/$countryCode/invite'
     | '/$countryCode/store'
     | '/$countryCode/account'
     | '/$countryCode/categories/$'
@@ -341,10 +396,14 @@ export interface FileRouteTypes {
     | '/$countryCode/account/profile'
     | '/$countryCode/account/quick-order'
     | '/$countryCode/order/confirmed/$id'
+    | '/$countryCode/account/lists/$id'
     | '/$countryCode/account/saved-carts/$id'
+    | '/$countryCode/account/scheduled-orders/$id'
+    | '/$countryCode/account/lists'
     | '/$countryCode/account/orders'
     | '/$countryCode/account/quotes'
     | '/$countryCode/account/saved-carts'
+    | '/$countryCode/account/scheduled-orders'
     | '/$countryCode/account/orders/details/$id'
     | '/$countryCode/account/quotes/details/$id'
   id:
@@ -359,6 +418,7 @@ export interface FileRouteTypes {
     | '/$countryCode/_main/$slug'
     | '/$countryCode/_main/account'
     | '/$countryCode/_main/cart'
+    | '/$countryCode/_main/invite'
     | '/$countryCode/_main/store'
     | '/$countryCode/_main/'
     | '/$countryCode/_main/account/_dashboard'
@@ -372,10 +432,14 @@ export interface FileRouteTypes {
     | '/$countryCode/_main/account/_dashboard/profile'
     | '/$countryCode/_main/account/_dashboard/quick-order'
     | '/$countryCode/_main/order/confirmed/$id'
+    | '/$countryCode/_main/account/_dashboard/lists/$id'
     | '/$countryCode/_main/account/_dashboard/saved-carts/$id'
+    | '/$countryCode/_main/account/_dashboard/scheduled-orders/$id'
+    | '/$countryCode/_main/account/_dashboard/lists/'
     | '/$countryCode/_main/account/_dashboard/orders/'
     | '/$countryCode/_main/account/_dashboard/quotes/'
     | '/$countryCode/_main/account/_dashboard/saved-carts/'
+    | '/$countryCode/_main/account/_dashboard/scheduled-orders/'
     | '/$countryCode/_main/account/_dashboard/orders/details/$id'
     | '/$countryCode/_main/account/_dashboard/quotes/details/$id'
   fileRoutesById: FileRoutesById
@@ -468,6 +532,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CountryCodeMainCartRouteImport
       parentRoute: typeof CountryCodeMainRoute
     }
+    '/$countryCode/_main/invite': {
+      id: '/$countryCode/_main/invite'
+      path: '/invite'
+      fullPath: '/$countryCode/invite'
+      preLoaderRoute: typeof CountryCodeMainInviteRouteImport
+      parentRoute: typeof CountryCodeMainRoute
+    }
     '/$countryCode/_main/store': {
       id: '/$countryCode/_main/store'
       path: '/store'
@@ -552,6 +623,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CountryCodeMainOrderConfirmedIdRouteImport
       parentRoute: typeof CountryCodeMainRoute
     }
+    '/$countryCode/_main/account/_dashboard/lists/': {
+      id: '/$countryCode/_main/account/_dashboard/lists/'
+      path: '/lists'
+      fullPath: '/$countryCode/account/lists/'
+      preLoaderRoute: typeof CountryCodeMainAccountDashboardListsIndexRouteImport
+      parentRoute: typeof CountryCodeMainAccountDashboardRoute
+    }
+    '/$countryCode/_main/account/_dashboard/lists/$id': {
+      id: '/$countryCode/_main/account/_dashboard/lists/$id'
+      path: '/lists/$id'
+      fullPath: '/$countryCode/account/lists/$id'
+      preLoaderRoute: typeof CountryCodeMainAccountDashboardListsIdRouteImport
+      parentRoute: typeof CountryCodeMainAccountDashboardRoute
+    }
     '/$countryCode/_main/account/_dashboard/orders/': {
       id: '/$countryCode/_main/account/_dashboard/orders/'
       path: '/orders'
@@ -578,6 +663,20 @@ declare module '@tanstack/react-router' {
       path: '/saved-carts/$id'
       fullPath: '/$countryCode/account/saved-carts/$id'
       preLoaderRoute: typeof CountryCodeMainAccountDashboardSavedCartsIdRouteImport
+      parentRoute: typeof CountryCodeMainAccountDashboardRoute
+    }
+    '/$countryCode/_main/account/_dashboard/scheduled-orders/': {
+      id: '/$countryCode/_main/account/_dashboard/scheduled-orders/'
+      path: '/scheduled-orders'
+      fullPath: '/$countryCode/account/scheduled-orders/'
+      preLoaderRoute: typeof CountryCodeMainAccountDashboardScheduledOrdersIndexRouteImport
+      parentRoute: typeof CountryCodeMainAccountDashboardRoute
+    }
+    '/$countryCode/_main/account/_dashboard/scheduled-orders/$id': {
+      id: '/$countryCode/_main/account/_dashboard/scheduled-orders/$id'
+      path: '/scheduled-orders/$id'
+      fullPath: '/$countryCode/account/scheduled-orders/$id'
+      preLoaderRoute: typeof CountryCodeMainAccountDashboardScheduledOrdersIdRouteImport
       parentRoute: typeof CountryCodeMainAccountDashboardRoute
     }
     '/$countryCode/_main/account/_dashboard/orders/details/$id': {
@@ -615,10 +714,14 @@ interface CountryCodeMainAccountDashboardRouteChildren {
   CountryCodeMainAccountDashboardCompanyRoute: typeof CountryCodeMainAccountDashboardCompanyRoute
   CountryCodeMainAccountDashboardProfileRoute: typeof CountryCodeMainAccountDashboardProfileRoute
   CountryCodeMainAccountDashboardQuickOrderRoute: typeof CountryCodeMainAccountDashboardQuickOrderRoute
+  CountryCodeMainAccountDashboardListsIdRoute: typeof CountryCodeMainAccountDashboardListsIdRoute
   CountryCodeMainAccountDashboardSavedCartsIdRoute: typeof CountryCodeMainAccountDashboardSavedCartsIdRoute
+  CountryCodeMainAccountDashboardScheduledOrdersIdRoute: typeof CountryCodeMainAccountDashboardScheduledOrdersIdRoute
+  CountryCodeMainAccountDashboardListsIndexRoute: typeof CountryCodeMainAccountDashboardListsIndexRoute
   CountryCodeMainAccountDashboardOrdersIndexRoute: typeof CountryCodeMainAccountDashboardOrdersIndexRoute
   CountryCodeMainAccountDashboardQuotesIndexRoute: typeof CountryCodeMainAccountDashboardQuotesIndexRoute
   CountryCodeMainAccountDashboardSavedCartsIndexRoute: typeof CountryCodeMainAccountDashboardSavedCartsIndexRoute
+  CountryCodeMainAccountDashboardScheduledOrdersIndexRoute: typeof CountryCodeMainAccountDashboardScheduledOrdersIndexRoute
   CountryCodeMainAccountDashboardOrdersDetailsIdRoute: typeof CountryCodeMainAccountDashboardOrdersDetailsIdRoute
   CountryCodeMainAccountDashboardQuotesDetailsIdRoute: typeof CountryCodeMainAccountDashboardQuotesDetailsIdRoute
 }
@@ -637,14 +740,22 @@ const CountryCodeMainAccountDashboardRouteChildren: CountryCodeMainAccountDashbo
       CountryCodeMainAccountDashboardProfileRoute,
     CountryCodeMainAccountDashboardQuickOrderRoute:
       CountryCodeMainAccountDashboardQuickOrderRoute,
+    CountryCodeMainAccountDashboardListsIdRoute:
+      CountryCodeMainAccountDashboardListsIdRoute,
     CountryCodeMainAccountDashboardSavedCartsIdRoute:
       CountryCodeMainAccountDashboardSavedCartsIdRoute,
+    CountryCodeMainAccountDashboardScheduledOrdersIdRoute:
+      CountryCodeMainAccountDashboardScheduledOrdersIdRoute,
+    CountryCodeMainAccountDashboardListsIndexRoute:
+      CountryCodeMainAccountDashboardListsIndexRoute,
     CountryCodeMainAccountDashboardOrdersIndexRoute:
       CountryCodeMainAccountDashboardOrdersIndexRoute,
     CountryCodeMainAccountDashboardQuotesIndexRoute:
       CountryCodeMainAccountDashboardQuotesIndexRoute,
     CountryCodeMainAccountDashboardSavedCartsIndexRoute:
       CountryCodeMainAccountDashboardSavedCartsIndexRoute,
+    CountryCodeMainAccountDashboardScheduledOrdersIndexRoute:
+      CountryCodeMainAccountDashboardScheduledOrdersIndexRoute,
     CountryCodeMainAccountDashboardOrdersDetailsIdRoute:
       CountryCodeMainAccountDashboardOrdersDetailsIdRoute,
     CountryCodeMainAccountDashboardQuotesDetailsIdRoute:
@@ -677,6 +788,7 @@ interface CountryCodeMainRouteChildren {
   CountryCodeMainSlugRoute: typeof CountryCodeMainSlugRoute
   CountryCodeMainAccountRoute: typeof CountryCodeMainAccountRouteWithChildren
   CountryCodeMainCartRoute: typeof CountryCodeMainCartRoute
+  CountryCodeMainInviteRoute: typeof CountryCodeMainInviteRoute
   CountryCodeMainStoreRoute: typeof CountryCodeMainStoreRoute
   CountryCodeMainIndexRoute: typeof CountryCodeMainIndexRoute
   CountryCodeMainCategoriesSplatRoute: typeof CountryCodeMainCategoriesSplatRoute
@@ -688,6 +800,7 @@ const CountryCodeMainRouteChildren: CountryCodeMainRouteChildren = {
   CountryCodeMainSlugRoute: CountryCodeMainSlugRoute,
   CountryCodeMainAccountRoute: CountryCodeMainAccountRouteWithChildren,
   CountryCodeMainCartRoute: CountryCodeMainCartRoute,
+  CountryCodeMainInviteRoute: CountryCodeMainInviteRoute,
   CountryCodeMainStoreRoute: CountryCodeMainStoreRoute,
   CountryCodeMainIndexRoute: CountryCodeMainIndexRoute,
   CountryCodeMainCategoriesSplatRoute: CountryCodeMainCategoriesSplatRoute,

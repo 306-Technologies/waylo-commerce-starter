@@ -22,3 +22,15 @@ export type TaxRegionSummary = {
 
 export const taxRegionLabel = (region: TaxRegionSummary): string =>
   [region.country_code, region.province_code].filter(Boolean).join(" / ").toUpperCase()
+
+export const PROVIDER_ID = "tp_rules_waylo"
+
+// Null when the rules apply: the region is calculated with the Waylo Commerce tax rules provider.
+export function providerNotice(region: TaxRegionSummary): string | null {
+  if (region.effective_provider_id === PROVIDER_ID) {
+    return null
+  }
+  return region.is_province
+    ? `These rules apply once the country's tax region uses the Waylo Commerce tax rules provider (${PROVIDER_ID}).`
+    : `These rules apply once this tax region uses the Waylo Commerce tax rules provider (${PROVIDER_ID}).`
+}

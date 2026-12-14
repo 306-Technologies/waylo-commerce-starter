@@ -1,0 +1,30 @@
+type: object
+required: [id, deleted, created_at, updated_at, name, handle, description, parent_category_id, is_active, is_internal, rank, metadata]
+properties:
+  id:
+    type: string
+  deleted:
+    type: boolean
+    enum: [false]
+  created_at:
+    type: string
+    format: date-time
+  updated_at:
+    type: string
+    format: date-time
+  name:
+    type: string
+  handle:
+    type: string
+  description:
+    type: string
+  parent_category_id:
+    type: [string, "null"]
+  is_active:
+    type: boolean
+  is_internal:
+    type: boolean
+  rank:
+    type: integer
+  metadata:
+    $ref: ./Metadata.yaml

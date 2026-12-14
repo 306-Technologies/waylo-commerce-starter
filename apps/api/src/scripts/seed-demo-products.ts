@@ -341,15 +341,20 @@ export default async function seedDemoProducts({ container }: ExecArgs) {
     fields: ['id'],
   })
 
-  for (let start = 0; start < allProducts.length; start += INGEST_CHUNK_SIZE) {
-    const chunk = allProducts.slice(start, start + INGEST_CHUNK_SIZE)
+  try {
+    for (let start = 0; start < allProducts.length; start += INGEST_CHUNK_SIZE) {
+      const chunk = allProducts.slice(start, start + INGEST_CHUNK_SIZE)
 
-    await search.ingest({
-      name: 'product.created',
-      data: chunk.map((product) => ({ id: product.id })),
-    } as never)
+      await search.ingest({
+        name: 'product.created',
+        data: chunk.map((product) => ({ id: product.id })),
+      } as never)
+    }
+    logger.info(`Search index caught up for ${allProducts.length} product(s).`)
+  } catch (error) {
+    // A project that has never booted has no active index yet; the server fills it from the catalog on its first start.
+    if (!(error instanceof Error && /no active version/.test(error.message))) throw error
+    logger.info('Search index is filled when the server first starts.')
   }
-
-  logger.info(`Search index caught up for ${allProducts.length} product(s).`)
   logger.info('Done. Open the store page to see the new products.')
 }

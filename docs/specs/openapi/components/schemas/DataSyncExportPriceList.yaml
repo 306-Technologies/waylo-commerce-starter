@@ -1,0 +1,52 @@
+type: object
+required: [id, deleted, created_at, updated_at, title, description, status, type, starts_at, ends_at, rules, prices]
+properties:
+  id:
+    type: string
+  deleted:
+    type: boolean
+    enum: [false]
+  created_at:
+    type: string
+    format: date-time
+  updated_at:
+    type: string
+    format: date-time
+  title:
+    type: string
+  description:
+    type: string
+  status:
+    type: string
+    enum: [active, draft]
+  type:
+    type: string
+    enum: [sale, override]
+  starts_at:
+    type: [string, "null"]
+    format: date-time
+  ends_at:
+    type: [string, "null"]
+    format: date-time
+  rules:
+    type: array
+    description: Who the list applies to. Customer groups are the rule `customer.groups.id`, with a list of group IDs.
+    items:
+      type: object
+      required: [attribute, value]
+      properties:
+        attribute:
+          type: string
+        value:
+          description: Usually a list of IDs.
+  prices:
+    type: array
+    items:
+      allOf:
+        - $ref: ./DataSyncExportPrice.yaml
+        - type: object
+          required: [variant_id]
+          properties:
+            variant_id:
+              type: [string, "null"]
+              description: The variant the price is for. `null` if its variant was deleted.

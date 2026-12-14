@@ -1,0 +1,75 @@
+name: Create project
+
+# Creates a project with `npm create waylo-commerce`, unattended, and boots it: the API answers, the admin user can
+# sign in, and the storefront API lists the seeded products.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Tag or branch to create the project from
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  create:
+    name: Create and boot a project
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      REF: ${{ github.event.release.tag_name || inputs.ref }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.REF }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: corepack enable
+      # The CLI clones a branch by name, so the checked-out commit gets one.
+      - run: git branch -f ci-create-project HEAD
+      - name: Create the project, unattended
+        working-directory: ${{ runner.temp }}
+        run: |
+          node "$GITHUB_WORKSPACE/packages/create-waylo-commerce/index.mjs" ci-store \
+            --repo "$GITHUB_WORKSPACE" --branch ci-create-project \
+            --yes --database-url postgres://postgres:postgres@localhost:5432/ci_store \
+            --redis-url none --storage none --typesense-url none \
+            --email ci@example.com --password ci-password-123 --seed-demo --no-start
+      - name: Doctor
+        working-directory: ${{ runner.temp }}/ci-store
+        run: pnpm waylo:doctor
+      - name: Boot the API and check it
+        working-directory: ${{ runner.temp }}/ci-store
+        run: |
+          pnpm dev:api > api.log 2>&1 &
+          for attempt in $(seq 1 120); do
+            curl -sf http://localhost:9000/health && break
+            sleep 5
+          done
+          curl -sf http://localhost:9000/health || { tail -100 api.log; exit 1; }
+          token=$(curl -sf -X POST http://localhost:9000/auth/user/emailpass -H 'content-type: application/json' \
+            -d '{"email":"ci@example.com","password":"ci-password-123"}' | node -pe 'JSON.parse(require("fs").readFileSync(0)).token')
+          test -n "$token" && test "$token" != undefined
+          key=$(grep '^NEXT_PUBLIC_WAYLO_PUBLISHABLE_KEY=' apps/web/.env.local | cut -d= -f2)
+          count=$(curl -sf "http://localhost:9000/store/products?limit=1" -H "x-publishable-api-key: $key" \
+            | node -pe 'JSON.parse(require("fs").readFileSync(0)).count')
+          echo "Seeded products: $count"
+          test "$count" -gt 0

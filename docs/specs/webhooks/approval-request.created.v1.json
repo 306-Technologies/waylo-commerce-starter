@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:waylo-commerce:webhook:approval-request.created:v1",
+  "title": "approval-request.created",
+  "description": "A buyer sent a cart for approval. The cart is locked until the request is decided or expires. The webhook body an automation's webhook action POSTs for approval-request.created: the approval request as it was when the event was handled, with the catalog's fields. Delivered at least once; dedupe on id. New fields may be added in v1; consumers ignore fields they do not know.",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "version",
+    "timestamp",
+    "data"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Event ID. The same for every action and retry of one event"
+    },
+    "type": {
+      "const": "approval-request.created",
+      "description": "Event name"
+    },
+    "version": {
+      "const": "v1",
+      "description": "Payload version"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the payload was built"
+    },
+    "data": {
+      "type": "object",
+      "description": "The approval request",
+      "required": [
+        "id",
+        "status",
+        "company_id",
+        "cart_id",
+        "cart_total",
+        "currency_code",
+        "required_approvals",
+        "created_at"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Approval request ID"
+        },
+        "status": {
+          "type": "string",
+          "description": "Status: pending, approved, rejected, invalidated or expired"
+        },
+        "company_id": {
+          "type": "string",
+          "description": "Company ID"
+        },
+        "cart_id": {
+          "type": "string",
+          "description": "Cart ID"
+        },
+        "cart_total": {
+          "type": "number",
+          "description": "Cart total when approval was requested"
+        },
+        "currency_code": {
+          "type": "string",
+          "description": "Currency code, lower case"
+        },
+        "required_approvals": {
+          "type": "number",
+          "description": "Approvals needed"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When approval was requested"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "evt_617070726f76616c2d72657175",
+      "type": "approval-request.created",
+      "version": "v1",
+      "timestamp": "2026-11-12T09:00:01.000Z",
+      "data": {
+        "id": "apr_01JB2X7QA2",
+        "status": "pending",
+        "company_id": "comp_01JB2X7Q8R",
+        "cart_id": "cart_01JB2X7QA3",
+        "cart_total": 5400,
+        "currency_code": "usd",
+        "required_approvals": 1,
+        "created_at": "2026-11-12T09:00:00.000Z"
+      }
+    }
+  ]
+}

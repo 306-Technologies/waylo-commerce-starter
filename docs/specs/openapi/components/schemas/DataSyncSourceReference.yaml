@@ -1,0 +1,8 @@
+type: object
+required: [source_system, source_id]
+description: A connected system's ID for the record, as last sent to the inbound data-sync routes.
+properties:
+  source_system:
+    $ref: ./DataSyncSourceSystem.yaml
+  source_id:
+    $ref: ./DataSyncSourceId.yaml

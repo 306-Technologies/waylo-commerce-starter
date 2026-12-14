@@ -1,0 +1,22 @@
+type: object
+required: [company, email, role, status, expires_at]
+description: What the accept page shows before the invitee signs in.
+properties:
+  company:
+    type: object
+    required: [id, name]
+    properties:
+      id:
+        type: string
+      name:
+        type: string
+  email:
+    type: string
+    format: email
+  role:
+    $ref: ./CompanyRole.yaml
+  status:
+    $ref: ./CompanyInviteStatus.yaml
+  expires_at:
+    type: string
+    format: date-time

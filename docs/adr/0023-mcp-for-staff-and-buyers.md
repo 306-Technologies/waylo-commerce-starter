@@ -47,7 +47,7 @@ Date: 2026-11-20
 - `/mcp/store` registers `search_api` over store operations only, and `call_store_api` with `GET`, `POST` and `DELETE`.
 - Calls go only to `/store/` paths, with the buyer's JWT and the store's publishable key. The key is the `mcp.store_publishable_key` setting, or else the oldest active key.
 - Store routes already scope data to the signed-in customer and their company (approvals, quotes, `/store/companies/me/*`). Neither the endpoint nor the tools add their own data rules.
-- Refused for buyers: auth routes, the customer's email and password routes, and payment session routes.
+- Refused for buyers: auth routes, the customer's email and password routes, and payment sessions for any provider that needs a browser step. Amended 2026-12-13: buyers couldn't place an order at all, since checkout needs a payment session. They may now start one with pay by invoice (`pp_invoice_waylo-pay`, and `pp_system_default`, which checkout refuses outside development and test). Card and ACH need an Accept.js token made in the shopper's browser, and an AI client could only get one by asking for card or bank numbers in the chat, so they stay refused (`payment_method_not_allowed`). The providers are an allow list: one added later stays refused until it is reviewed.
 
 ### Confirmation before risky actions
 - Some calls need a person to confirm them first:

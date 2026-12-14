@@ -13,7 +13,9 @@
       "@waylo-commerce/tax",
       "@waylo-commerce/catalog-rules",
       "@waylo-commerce/product-attributes",
-      "@waylo-commerce/invoices"
+      "@waylo-commerce/invoices",
+      "@waylo-commerce/scheduled-orders",
+      "@waylo-commerce/analytics"
     ]
   ],
   "linked": [],

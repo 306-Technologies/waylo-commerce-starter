@@ -1,18 +1,29 @@
-import { Heading } from "@waylo-commerce/ui/components/heading"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@waylo-commerce/ui/components/table"
-import { Text } from "@waylo-commerce/ui/components/text"
-import { Undo2Icon } from "lucide-react"
 import { retrieveCustomer } from "@/lib/data/customer"
 import { retrieveSavedCart } from "@/lib/data/saved-carts"
 import { FEATURES } from "@/lib/features"
-import { convertToLocale } from "@/lib/util/money"
 import AccountSpinner from "@/modules/account/components/account-spinner"
-import SavedCartActions from "@/modules/account/components/saved-carts/saved-cart-actions"
-import Button from "@/modules/common/components/button"
-import LocalizedClientLink from "@/modules/common/components/localized-client-link"
+import LineItemsCard from "@/modules/account/components/line-items-card"
+import {
+  SavedCartActionsHeader,
+  SavedCartBadge,
+  SavedCartSubtitle,
+  SavedCartTitle,
+} from "@/modules/account/components/saved-carts/header"
+import SavedCartSummary from "@/modules/account/components/saved-carts/saved-cart-summary"
 import { createFileRoute, notFound } from "@tanstack/react-router"
 
 export const Route = createFileRoute("/$countryCode/_main/account/_dashboard/saved-carts/$id")({
+  staticData: {
+    accountHeader: {
+      title: "Saved cart",
+      Title: SavedCartTitle,
+      Badge: SavedCartBadge,
+      Subtitle: SavedCartSubtitle,
+      Actions: SavedCartActionsHeader,
+      back: { href: "/account/saved-carts", label: "Back to saved carts" },
+      ownCards: true,
+    },
+  },
   beforeLoad: ({ context }) => {
     if (!FEATURES.savedCarts || !context.catalogAccess.canOrder) {
       throw notFound()
@@ -23,57 +34,45 @@ export const Route = createFileRoute("/$countryCode/_main/account/_dashboard/sav
     if (!customer || !savedCart) {
       throw notFound()
     }
-    return { savedCart, inCompany: customer.employee?.company.status === "active" }
+    const inCompany = customer.employee?.company.status === "active"
+    // A colleague copies a shared cart only with `shop`, as the backend checks; the owner always can.
+    const canCopy = savedCart.is_owner || (inCompany && (customer.employee?.permissions.includes("shop") ?? false))
+    return { savedCart, inCompany, canCopy }
   },
   head: ({ loaderData }) => (loaderData ? { meta: [{ title: loaderData.savedCart.name }] } : {}),
   pendingComponent: AccountSpinner,
   component: SavedCartPage,
 })
 
+/** Laid out like the order detail page: the items, then a summary card beside them. */
 function SavedCartPage() {
   const { savedCart, inCompany } = Route.useLoaderData()
 
   return (
-    <div className="w-full flex flex-col gap-y-4" data-testid="saved-cart">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <LocalizedClientLink href="/account/saved-carts" data-testid="back-to-saved-carts">
-          <Button variant="secondary">
-            <Undo2Icon size={16} /> Back
-          </Button>
-        </LocalizedClientLink>
-        <SavedCartActions savedCart={savedCart} inCompany={inCompany} />
+    <div className="grid items-start gap-4 xlarge:grid-cols-cart" data-testid="saved-cart">
+      <div className="flex min-w-0 flex-col gap-4">
+        {savedCart.items.length ? (
+          <LineItemsCard
+            currencyCode={savedCart.currency_code}
+            items={savedCart.items.map((item) => ({
+              id: item.id,
+              title: item.title,
+              variantTitle: item.variant_title,
+              thumbnail: item.thumbnail,
+              sku: item.sku,
+              productHandle: item.product_handle,
+              unitPrice: item.unit_price,
+              quantity: item.quantity,
+              total: item.unit_price * item.quantity,
+            }))}
+          />
+        ) : (
+          <section className="rounded-3xl bg-card px-5 py-10 text-center text-sm text-muted-foreground">
+            This cart has no items yet.
+          </section>
+        )}
       </div>
-      <Heading>{savedCart.name}</Heading>
-      <Text className="text-muted-foreground">
-        Prices are the cart’s current prices and may change when it’s checked out.
-      </Text>
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>Item</TableHead>
-            <TableHead>SKU</TableHead>
-            <TableHead className="text-right">Quantity</TableHead>
-            <TableHead className="text-right">Unit price</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {savedCart.items.map((item) => (
-            <TableRow key={item.id}>
-              <TableCell>
-                <span className="flex flex-col">
-                  <span>{item.title}</span>
-                  {item.variant_title && <span className="text-xs text-muted-foreground">{item.variant_title}</span>}
-                </span>
-              </TableCell>
-              <TableCell className="font-mono">{item.sku ?? "-"}</TableCell>
-              <TableCell className="text-right">{item.quantity}</TableCell>
-              <TableCell className="text-right">
-                {convertToLocale({ amount: item.unit_price, currency_code: savedCart.currency_code })}
-              </TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
+      <SavedCartSummary savedCart={savedCart} inCompany={inCompany} />
     </div>
   )
 }

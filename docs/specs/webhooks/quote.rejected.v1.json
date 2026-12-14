@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:waylo-commerce:webhook:quote.rejected:v1",
+  "title": "quote.rejected",
+  "description": "A quote was rejected, by the buyer (customer_rejected) or the merchant (merchant_rejected). The webhook body an automation's webhook action POSTs for quote.rejected: the quote as it was when the event was handled, with the catalog's fields. Delivered at least once; dedupe on id. New fields may be added in v1; consumers ignore fields they do not know.",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "version",
+    "timestamp",
+    "data"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Event ID. The same for every action and retry of one event"
+    },
+    "type": {
+      "const": "quote.rejected",
+      "description": "Event name"
+    },
+    "version": {
+      "const": "v1",
+      "description": "Payload version"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the payload was built"
+    },
+    "data": {
+      "type": "object",
+      "description": "The quote",
+      "required": [
+        "id",
+        "status",
+        "company_id",
+        "customer_id",
+        "draft_order_id",
+        "expires_at",
+        "created_at"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Quote ID"
+        },
+        "status": {
+          "type": "string",
+          "description": "Status: pending_merchant, pending_customer, accepted, customer_rejected, merchant_rejected or expired"
+        },
+        "company_id": {
+          "type": "string",
+          "description": "Company ID"
+        },
+        "customer_id": {
+          "type": "string",
+          "description": "Customer ID of the buyer who requested it"
+        },
+        "draft_order_id": {
+          "type": "string",
+          "description": "Draft order ID holding the quoted lines"
+        },
+        "expires_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "description": "When a sent quote expires, null when it doesn't"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the quote was requested"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "evt_71756f74652e72656a65637465",
+      "type": "quote.rejected",
+      "version": "v1",
+      "timestamp": "2026-11-12T09:00:01.000Z",
+      "data": {
+        "id": "quo_01JB2X7Q9J",
+        "status": "pending_customer",
+        "company_id": "comp_01JB2X7Q8R",
+        "customer_id": "cus_01JB2X7Q9A",
+        "draft_order_id": "order_01JB2X7QA0",
+        "expires_at": "2026-11-26T09:00:00.000Z",
+        "created_at": "2026-11-12T09:00:00.000Z"
+      }
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import { currencySymbolMap } from "@/lib/constants"
+import { listCompanyInvites } from "@/lib/data/company-invites"
 import { retrieveCustomer } from "@/lib/data/customer"
 import { FEATURES } from "@/lib/features"
 import {
@@ -55,7 +56,9 @@ export const Route = createFileRoute(
       throw notFound()
     }
 
-    return { employee: customer.employee }
+    const canInvite = FEATURES.invites && customer.employee.permissions.includes("manage_employees")
+    const invites = canInvite ? await listCompanyInvites().catch(() => []) : []
+    return { employee: customer.employee, invites }
   },
   head: () => ({ meta: [{ title: "Company" }] }),
   pendingComponent: AccountSpinner,
@@ -64,7 +67,7 @@ export const Route = createFileRoute(
 
 /** Figma "Account page · Workshop · Company". */
 function Company() {
-  const { employee } = Route.useLoaderData()
+  const { employee, invites } = Route.useLoaderData()
   const { credit } = mainRoute.useLoaderData()
   const { company, permissions } = employee
   const canManageEmployees = permissions.includes("manage_employees")
@@ -80,7 +83,7 @@ function Company() {
           />
           {canManageEmployees && <EmployeesCard currentEmployee={employee} />}
           {FEATURES.invites && canManageEmployees && (
-            <InviteEmployeeCard company={company} />
+            <InviteEmployeeCard invites={invites} canInviteOwner={employee.role === "owner"} />
           )}
         </>
       }

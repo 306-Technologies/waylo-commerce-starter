@@ -6,7 +6,15 @@ import { signUpCustomer } from "../helpers/customer-auth"
 jest.setTimeout(60 * 1000)
 
 type Fixture = Awaited<ReturnType<typeof createCheckoutFixture>>
-type Invoice = { id: string; order_id: string; number: string; display_number: number; status: string }
+type Invoice = {
+  id: string
+  order_id: string
+  number: string
+  display_number: number
+  status: string
+  issued_at: string
+  generated_at: string
+}
 type ErrorResponse = { status: number; data: { message: string } }
 
 const statusOf = async (request: Promise<unknown>): Promise<number> => {
@@ -80,6 +88,55 @@ medusaIntegrationTestRunner({
       expect(pdf.headers["content-type"]).toContain("application/pdf")
       expect(pdf.headers["content-disposition"]).toBe('attachment; filename="INV-000001.pdf"')
       expect(Buffer.from(pdf.data).subarray(0, 5).toString()).toBe("%PDF-")
+    })
+
+    const waitForRegenerated = async (orderId: string, after: string): Promise<Invoice> => {
+      for (let attempt = 0; attempt < 50; attempt++) {
+        const invoice = await invoiceOf(orderId)
+        if (invoice && invoice.status === "latest" && invoice.generated_at > after) {
+          return invoice
+        }
+        await new Promise((resolve) => setTimeout(resolve, 200))
+      }
+      throw new Error(`The invoice of order ${orderId} wasn't regenerated`)
+    }
+
+    it("regenerates the invoice with the same number when the order is updated", async () => {
+      const buyer = await customer()
+      const orderId = await placeOrder(buyer.headers)
+      const issued = await waitForInvoice(orderId)
+
+      await api.post(`/admin/orders/${orderId}`, { email: "changed@example.test" }, { headers: adminHeaders })
+      const afterUpdate = await waitForRegenerated(orderId, issued.generated_at)
+      expect(afterUpdate).toMatchObject({ id: issued.id, number: issued.number, issued_at: issued.issued_at })
+
+      const edit = await api.post("/admin/order-edits", { order_id: orderId }, { headers: adminHeaders })
+      const changeId = edit.data.order_change.id
+      await api.post(
+        `/admin/order-edits/${orderId}/items`,
+        { items: [{ variant_id: fixture.variantId, quantity: 1 }] },
+        { headers: adminHeaders }
+      )
+      await api.post(`/admin/order-edits/${orderId}/request`, {}, { headers: adminHeaders })
+      await api.post(`/admin/order-edits/${orderId}/confirm`, {}, { headers: adminHeaders })
+      expect(changeId).toBeDefined()
+      const afterEdit = await waitForRegenerated(orderId, afterUpdate.generated_at)
+      expect(afterEdit).toMatchObject({ id: issued.id, number: issued.number })
+    })
+
+    it("regenerates the invoice when a payment is captured", async () => {
+      const buyer = await customer()
+      const orderId = await placeOrder(buyer.headers)
+      const issued = await waitForInvoice(orderId)
+
+      const order = await api.get(`/admin/orders/${orderId}?fields=payment_collections.payments.id`, {
+        headers: adminHeaders,
+      })
+      const paymentId: string = order.data.order.payment_collections[0].payments[0].id
+      await api.post(`/admin/payments/${paymentId}/capture`, {}, { headers: adminHeaders })
+
+      const afterCapture = await waitForRegenerated(orderId, issued.generated_at)
+      expect(afterCapture).toMatchObject({ id: issued.id, number: issued.number })
     })
 
     it("starts from the configured next number and refuses to go back", async () => {

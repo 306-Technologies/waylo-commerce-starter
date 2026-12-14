@@ -1,0 +1,15 @@
+type: object
+required: [id, deleted, deleted_at, updated_at]
+description: A record that was deleted. Delete it on your side too.
+properties:
+  id:
+    type: string
+  deleted:
+    type: boolean
+    enum: [true]
+  deleted_at:
+    type: string
+    format: date-time
+  updated_at:
+    type: string
+    format: date-time

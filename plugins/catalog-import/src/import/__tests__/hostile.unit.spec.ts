@@ -2,10 +2,11 @@ import { readCsv } from "../csv"
 import { convertFile } from "../convert-file"
 import { csv } from "./fixtures"
 
+// Runaway work on these files takes minutes; CI's busy runner has taken over 10 s on a 0.4 s case.
 const fast = <T>(work: () => T): T => {
   const started = Date.now()
   const result = work()
-  expect(Date.now() - started).toBeLessThan(10_000)
+  expect(Date.now() - started).toBeLessThan(30_000)
   return result
 }
 

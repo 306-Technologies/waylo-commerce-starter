@@ -9,3 +9,6 @@ export type SpendingPeriod = Schemas["SpendingPeriod"]
 export type SetSpendingLimit = Schemas["SetSpendingLimit"]
 export type ListEmployeesResponse =
   AdminApiOperations["adminListCompanyEmployees"]["responses"]["200"]["content"]["application/json"]
+export type CompanyInvite = Schemas["CompanyInvite"]
+export type ListCompanyInvitesResponse =
+  AdminApiOperations["adminListCompanyInvites"]["responses"]["200"]["content"]["application/json"]

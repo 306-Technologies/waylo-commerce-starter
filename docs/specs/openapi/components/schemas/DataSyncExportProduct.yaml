@@ -1,0 +1,169 @@
+type: object
+required:
+  - id
+  - deleted
+  - created_at
+  - updated_at
+  - title
+  - handle
+  - subtitle
+  - description
+  - status
+  - thumbnail
+  - external_id
+  - collection_id
+  - type_id
+  - discountable
+  - weight
+  - metadata
+  - sales_channel_ids
+  - category_ids
+  - options
+  - variants
+  - source_references
+properties:
+  id:
+    type: string
+  deleted:
+    type: boolean
+    enum: [false]
+  created_at:
+    type: string
+    format: date-time
+  updated_at:
+    type: string
+    format: date-time
+  title:
+    type: string
+  handle:
+    type: string
+  subtitle:
+    type: [string, "null"]
+  description:
+    type: [string, "null"]
+  status:
+    type: string
+    enum: [draft, proposed, published, rejected]
+  thumbnail:
+    type: [string, "null"]
+  external_id:
+    type: [string, "null"]
+  collection_id:
+    type: [string, "null"]
+  type_id:
+    type: [string, "null"]
+  discountable:
+    type: boolean
+  weight:
+    type: [number, "null"]
+  metadata:
+    $ref: ./Metadata.yaml
+  sales_channel_ids:
+    type: array
+    items:
+      type: string
+  category_ids:
+    type: array
+    items:
+      type: string
+  options:
+    type: array
+    items:
+      type: object
+      required: [id, title, values]
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        values:
+          type: array
+          items:
+            type: object
+            required: [id, value]
+            properties:
+              id:
+                type: string
+              value:
+                type: string
+  variants:
+    type: array
+    description: The product's variants that aren't deleted. A variant missing since the last export was deleted.
+    items:
+      type: object
+      required:
+        - id
+        - title
+        - sku
+        - barcode
+        - ean
+        - upc
+        - manage_inventory
+        - allow_backorder
+        - weight
+        - variant_rank
+        - metadata
+        - options
+        - inventory_items
+        - prices
+        - source_references
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        sku:
+          type: [string, "null"]
+        barcode:
+          type: [string, "null"]
+        ean:
+          type: [string, "null"]
+        upc:
+          type: [string, "null"]
+        manage_inventory:
+          type: boolean
+        allow_backorder:
+          type: boolean
+        weight:
+          type: [number, "null"]
+        variant_rank:
+          type: [integer, "null"]
+        metadata:
+          $ref: ./Metadata.yaml
+        options:
+          type: array
+          description: The variant's value for each product option.
+          items:
+            type: object
+            required: [id, option_id, value]
+            properties:
+              id:
+                type: string
+              option_id:
+                type: [string, "null"]
+              value:
+                type: string
+        inventory_items:
+          type: array
+          description: Where the variant's stock is kept. Match `inventory_item_id` to the `inventory-levels` export.
+          items:
+            type: object
+            required: [inventory_item_id, required_quantity]
+            properties:
+              inventory_item_id:
+                type: string
+              required_quantity:
+                type: number
+        prices:
+          type: array
+          description: Base prices. Price list prices are in the `price-lists` export.
+          items:
+            $ref: ./DataSyncExportPrice.yaml
+        source_references:
+          type: array
+          items:
+            $ref: ./DataSyncSourceReference.yaml
+  source_references:
+    type: array
+    items:
+      $ref: ./DataSyncSourceReference.yaml

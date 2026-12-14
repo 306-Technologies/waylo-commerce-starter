@@ -12,6 +12,13 @@ Owns the `dataSync` module (`source_reference`): which Waylo Commerce record eac
 - New option values on an existing product are refused; Medusa's update would replace option sets. The merchant adds them in the admin.
 - Matching newly created variants to source IDs uses option values, which Medusa keeps unique per product.
 
+## Full-sync export
+- `GET /admin/data-sync/export/:entity` (`api/projections/export*.ts`) reads one page of keys (`id`, `updated_at`, `deleted_at`) with `withDeleted`, then loads only live rows without it, so soft-deleted variants, prices and links never leak into a live record. Deleted keys become tombstones.
+- Paging is on (`updated_at`, `id`) and the cursor keeps milliseconds; rows are compared by the millisecond they fall in so a page always moves forward. Medusa writes these timestamps from JS, so ties within one millisecond order by `id` *(verify if a module ever writes `now()` itself)*.
+- `updated_after` compares the root row's `updated_at` only. Variant, price, link, membership and address changes don't move it; the spec says so and a full export picks them up.
+- Base prices only on products; price list prices come with their price list. Companies are read by entity name (`company`) and never by importing the company plugin.
+- Reads are `restrict_reads` (`data_sync:view`) because the export includes customers.
+
 ## Access
 - `data_sync:edit` limits staff users only. Secret API keys aren't limited by roles, so any secret key can write here. Give a connected system its own key and revoke it when the connection ends.
 
@@ -19,4 +26,4 @@ Owns the `dataSync` module (`source_reference`): which Waylo Commerce record eac
 - `src/admin/.gitkeep` stays: `medusa plugin:build` fails without an `src/admin` folder.
 
 ## Not built yet *(verify scope)*
-- `Idempotency-Key` replay (`sync_request`), customer group price lists, the full-sync export, reconciliation, the `data-sync.batch-completed` event and the admin page from `docs/architecture.md`.
+- `Idempotency-Key` replay (`sync_request`), customer group price lists, reconciliation, the `data-sync.batch-completed` event and the admin page from `docs/architecture.md`.

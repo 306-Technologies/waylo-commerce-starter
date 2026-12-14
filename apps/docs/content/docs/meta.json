@@ -3,6 +3,7 @@
   "pages": [
     "---Guides---",
     "index",
+    "quickstart",
     "authentication",
     "errors",
     "b2b",

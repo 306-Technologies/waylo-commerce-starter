@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:waylo-commerce:webhook:order.placed:v1",
+  "title": "order.placed",
+  "description": "An order was placed, from checkout or a converted draft order (an accepted quote). The webhook body an automation's webhook action POSTs for order.placed: the order as it was when the event was handled, with the catalog's fields. Delivered at least once; dedupe on id. New fields may be added in v1; consumers ignore fields they do not know.",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "version",
+    "timestamp",
+    "data"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Event ID. The same for every action and retry of one event"
+    },
+    "type": {
+      "const": "order.placed",
+      "description": "Event name"
+    },
+    "version": {
+      "const": "v1",
+      "description": "Payload version"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the payload was built"
+    },
+    "data": {
+      "type": "object",
+      "description": "The order",
+      "required": [
+        "id",
+        "display_id",
+        "status",
+        "email",
+        "currency_code",
+        "total",
+        "subtotal",
+        "customer_id",
+        "sales_channel_id",
+        "shipping_address",
+        "items",
+        "created_at"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Order ID"
+        },
+        "display_id": {
+          "type": "number",
+          "description": "Order number"
+        },
+        "status": {
+          "type": "string",
+          "description": "Order status"
+        },
+        "email": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Customer email"
+        },
+        "currency_code": {
+          "type": "string",
+          "description": "Currency code, lower case"
+        },
+        "total": {
+          "type": "number",
+          "description": "Order total in the currency's main unit"
+        },
+        "subtotal": {
+          "type": "number",
+          "description": "Subtotal in the currency's main unit"
+        },
+        "customer_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Customer ID"
+        },
+        "sales_channel_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Sales channel ID"
+        },
+        "shipping_address": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "Shipping address, null when the order has none",
+          "required": [
+            "country_code"
+          ],
+          "properties": {
+            "country_code": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Country code"
+            }
+          }
+        },
+        "items": {
+          "type": "array",
+          "description": "Line items",
+          "items": {
+            "type": "object",
+            "required": [
+              "product_id",
+              "variant_id",
+              "quantity"
+            ],
+            "properties": {
+              "product_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Product ID"
+              },
+              "variant_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Variant ID"
+              },
+              "quantity": {
+                "type": "number",
+                "description": "Quantity"
+              }
+            }
+          }
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the order was placed"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "evt_6f726465722e706c6163656400",
+      "type": "order.placed",
+      "version": "v1",
+      "timestamp": "2026-11-12T09:00:01.000Z",
+      "data": {
+        "id": "order_01JB2X7QB3",
+        "display_id": 1042,
+        "status": "pending",
+        "email": "buyer@example.com",
+        "currency_code": "usd",
+        "total": 1250.5,
+        "subtotal": 1180,
+        "customer_id": "cus_01JB2X7Q9A",
+        "sales_channel_id": "sc_01JB2X7Q5K",
+        "shipping_address": {
+          "country_code": "us"
+        },
+        "items": [
+          {
+            "product_id": "prod_01JB2X7Q2C",
+            "variant_id": "variant_01JB2X7Q3D",
+            "quantity": 12
+          }
+        ],
+        "created_at": "2026-11-12T09:00:00.000Z"
+      }
+    }
+  ]
+}

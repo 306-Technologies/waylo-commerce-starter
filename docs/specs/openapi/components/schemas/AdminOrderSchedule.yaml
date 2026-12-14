@@ -1,0 +1,72 @@
+type: object
+description: A buyer's scheduled order, as merchants see it. `item_count` is the total quantity across its lines.
+required:
+  - id
+  - name
+  - status
+  - frequency
+  - next_run_at
+  - ends_at
+  - last_run_at
+  - owner
+  - company
+  - region_id
+  - currency_code
+  - line_count
+  - item_count
+  - created_at
+  - updated_at
+properties:
+  id:
+    type: string
+  name:
+    type: string
+  status:
+    $ref: ./OrderScheduleStatus.yaml
+  frequency:
+    $ref: ./OrderScheduleFrequency.yaml
+  next_run_at:
+    type: [string, "null"]
+    format: date-time
+  ends_at:
+    type: [string, "null"]
+    format: date-time
+  last_run_at:
+    type: [string, "null"]
+    format: date-time
+  owner:
+    type: object
+    required: [customer_id, first_name, last_name, email]
+    properties:
+      customer_id:
+        type: string
+      first_name:
+        type: [string, "null"]
+      last_name:
+        type: [string, "null"]
+      email:
+        type: [string, "null"]
+  company:
+    oneOf:
+      - type: object
+        required: [id, name]
+        properties:
+          id:
+            type: string
+          name:
+            type: string
+      - type: "null"
+  region_id:
+    type: string
+  currency_code:
+    type: string
+  line_count:
+    type: integer
+  item_count:
+    type: integer
+  created_at:
+    type: string
+    format: date-time
+  updated_at:
+    type: string
+    format: date-time

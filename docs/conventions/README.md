@@ -10,6 +10,7 @@ One file per topic. Each file is short and covers only what an agent or a new de
 - `events.md`: events and outbound webhooks
 - `logging.md`: backend logging
 - `admin.md`: admin extensions
+- `medusa-admin.md`: admin UI patterns: page anatomy, sections, tables, forms, copy
 - `storefront-ui.md`: storefront tokens, theming and brand colour
 - `typescript.md`: types, DTOs, and shared contracts
 - `testing.md`: tests and a troubleshooting table

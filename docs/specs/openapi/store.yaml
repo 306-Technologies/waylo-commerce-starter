@@ -172,6 +172,20 @@ tags:
       Named carts a buyer keeps to check out later, adding items over time. A saved cart is a normal Medusa cart. The
       owner can share it with their company: colleagues see it, add to it, and copy it into their own cart to check
       out. Another company's saved carts are 404.
+  - name: Product Lists
+    description: |
+      Named lists of products a buyer orders again, each item with a default quantity. The owner can share a list
+      with their company: colleagues see it, and with `shop` add to it, add it to their own cart and copy it into
+      their own lists. Only the owner renames, shares, deletes, or changes and removes items. Another company's lists
+      are 404.
+  - name: Scheduled Orders
+    description: |
+      Orders a buyer schedules from their cart for a later date, once or on repeat. Each run builds a new cart with
+      the same items, addresses and shipping option, at that day's prices, and goes through the native add to cart and
+      checkout, so prices, stock, order rules, spending limits and approvals apply. When the company has active net
+      terms the order is placed and paid by invoice; otherwise, or when checkout is refused, the run keeps the cart
+      and the buyer is told to finish checkout. Company members need `shop` to change schedules; colleagues with
+      `view_company_orders` see them read-only. Anything else is 404.
   - name: Invoices
     description: |
       Invoices of the buyer's orders. Callers see the invoices of orders they placed. With `view_company_orders`
@@ -191,6 +205,16 @@ paths:
     $ref: ./company/store-companies-me-addresses-id.yaml
   /store/companies/me/employees:
     $ref: ./company/store-companies-me-employees.yaml
+  /store/companies/me/invites:
+    $ref: ./company/store-companies-me-invites.yaml
+  /store/companies/me/invites/{id}:
+    $ref: ./company/store-companies-me-invites-id.yaml
+  /store/companies/me/invites/{id}/resend:
+    $ref: ./company/store-companies-me-invites-id-resend.yaml
+  /store/company-invites/preview:
+    $ref: ./company/store-company-invites-preview.yaml
+  /store/company-invites/accept:
+    $ref: ./company/store-company-invites-accept.yaml
   /store/companies/me/employees/{id}:
     $ref: ./company/store-companies-me-employees-id.yaml
   /store/companies/me/employees/{id}/spending-limits:
@@ -259,6 +283,28 @@ paths:
     $ref: ./saved-carts/store-saved-carts-id-line-items.yaml
   /store/saved-carts/{id}/copy:
     $ref: ./saved-carts/store-saved-carts-id-copy.yaml
+  /store/product-lists:
+    $ref: ./product-lists/store-product-lists.yaml
+  /store/product-lists/{id}:
+    $ref: ./product-lists/store-product-lists-id.yaml
+  /store/product-lists/{id}/items:
+    $ref: ./product-lists/store-product-lists-id-items.yaml
+  /store/product-lists/{id}/items/{item_id}:
+    $ref: ./product-lists/store-product-lists-id-items-item_id.yaml
+  /store/product-lists/{id}/add-to-cart:
+    $ref: ./product-lists/store-product-lists-id-add-to-cart.yaml
+  /store/product-lists/{id}/copy:
+    $ref: ./product-lists/store-product-lists-id-copy.yaml
+  /store/order-schedules:
+    $ref: ./scheduled-orders/store-order-schedules.yaml
+  /store/order-schedules/{id}:
+    $ref: ./scheduled-orders/store-order-schedules-id.yaml
+  /store/order-schedules/{id}/pause:
+    $ref: ./scheduled-orders/store-order-schedules-id-pause.yaml
+  /store/order-schedules/{id}/resume:
+    $ref: ./scheduled-orders/store-order-schedules-id-resume.yaml
+  /store/order-schedules/{id}/runs:
+    $ref: ./scheduled-orders/store-order-schedules-id-runs.yaml
   /store/mcp/connections:
     $ref: ./mcp/store-mcp-connections.yaml
   /store/mcp/connections/{id}:

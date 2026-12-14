@@ -1,12 +1,31 @@
 import * as DialogPrimitive from "@radix-ui/react-dialog"
 import { X } from "lucide-react"
 import * as React from "react"
+import { cva } from "class-variance-authority"
 import { cn } from "../lib/utils.js"
 
 const Dialog = DialogPrimitive.Root
 const DialogTrigger = DialogPrimitive.Trigger
 const DialogClose = DialogPrimitive.Close
 const DialogPortal = DialogPrimitive.Portal
+
+/**
+ * The storefront's button look (rounded-xl, semibold), for the actions in a dialog or sheet footer.
+ * Matches the account cards' buttons, so a dialog reads as part of the page that opened it.
+ */
+const dialogButtonVariants = cva(
+  "inline-flex items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-ui font-semibold outline-none transition focus-visible:shadow-focus disabled:pointer-events-none disabled:opacity-50",
+  {
+    variants: {
+      variant: {
+        primary: "bg-primary text-primary-foreground hover:opacity-90",
+        secondary: "border border-input bg-card text-foreground hover:bg-muted",
+        danger: "bg-destructive text-destructive-foreground hover:opacity-90",
+      },
+    },
+    defaultVariants: { variant: "primary" },
+  },
+)
 
 const overlayStyles =
   "fixed inset-0 z-50 bg-black/45 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0"
@@ -39,7 +58,7 @@ const DialogContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        "fixed left-1/2 top-1/2 z-50 flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 flex-col overflow-y-auto rounded-lg bg-card text-card-foreground shadow-modal outline-none",
+        "fixed left-1/2 top-1/2 z-50 flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 flex-col overflow-y-auto rounded-3xl bg-card text-card-foreground shadow-modal outline-none",
         "duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
         className,
       )}
@@ -47,7 +66,7 @@ const DialogContent = React.forwardRef<
     >
       {children}
       {!hideClose && (
-        <DialogPrimitive.Close className="absolute right-4 top-4 rounded-sm text-muted-foreground outline-none transition hover:text-foreground focus-visible:shadow-focus">
+        <DialogPrimitive.Close className="absolute right-4 top-4 rounded-lg p-1 text-muted-foreground outline-none transition hover:bg-muted hover:text-foreground focus-visible:shadow-focus">
           <X aria-hidden className="size-4" />
           <span className="sr-only">Close</span>
         </DialogPrimitive.Close>
@@ -83,7 +102,7 @@ const DialogTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Title
     ref={ref}
-    className={cn("text-base font-medium leading-6 text-foreground", className)}
+    className={cn("text-lg font-semibold leading-6 text-foreground", className)}
     {...props}
   />
 ))
@@ -114,5 +133,6 @@ export {
   DialogPrimitive,
   DialogTitle,
   DialogTrigger,
+  dialogButtonVariants,
   overlayStyles,
 }

@@ -1,10 +1,12 @@
 import { standardSchemaResolver } from "@hookform/resolvers/standard-schema"
 import { RouteFocusModal, useRouteModal } from "@medusajs/dashboard/components"
 import { Plus, Trash } from "@medusajs/icons"
-import { Button, Heading, IconButton, Input, Label, Select, Text, toast } from "@medusajs/ui"
+import { Button, Heading, IconButton, Input, Label, Select, Switch, Text, toast } from "@medusajs/ui"
 import { Field } from "@waylo-commerce/admin-ui"
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Controller, useFieldArray, useForm, useWatch } from "react-hook-form"
+import { useProductQuantityRule, useVariantQuantityRule } from "../../quantity-rules/queries"
+import { casesToUnits, fitsCases, unitsToCases } from "../cases"
 import { useSetPriceTiers } from "../mutations"
 import { usePriceListOptions, useStoreCurrencies, useVariantPriceTiers } from "../queries"
 import {
@@ -30,8 +32,14 @@ export const PriceTiersModal = ({
   const tiers = useVariantPriceTiers(variantId)
   const priceLists = usePriceListOptions()
   const currencies = useStoreCurrencies()
+  const variantRule = useVariantQuantityRule(variantId)
+  const productRule = useProductQuantityRule(productId)
   const isError = tiers.isError || priceLists.isError || currencies.isError
-  const isPending = tiers.isPending || priceLists.isPending || currencies.isPending
+  const isPending =
+    tiers.isPending || priceLists.isPending || currencies.isPending || variantRule.isPending || productRule.isPending
+  // The variant's own rule, else its product's. A failed lookup only means quantities are entered in units.
+  const rule = variantRule.data?.quantity_rule ?? productRule.data?.quantity_rule ?? null
+  const caseSize = rule?.sold_by === "case" && rule.increment > 1 ? rule.increment : null
 
   return (
     <RouteFocusModal prev={`/products/${productId}/variants/${variantId}`}>
@@ -46,6 +54,7 @@ export const PriceTiersModal = ({
           tiers={tiers.data.price_tiers}
           priceLists={priceLists.data}
           currencies={currencies.data}
+          caseSize={caseSize}
         />
       )}
     </RouteFocusModal>
@@ -61,12 +70,14 @@ const PriceTiersForm = ({
   tiers,
   priceLists,
   currencies,
+  caseSize,
 }: {
   variantId: string
   selection: Selection
   tiers: PriceTier[]
   priceLists: PriceListOption[]
   currencies: string[]
+  caseSize: number | null
 }) => {
   const { handleSuccess } = useRouteModal()
   const save = useSetPriceTiers(variantId)
@@ -85,6 +96,12 @@ const PriceTiersForm = ({
     },
   })
   const rows = useFieldArray({ control, name: "tiers" })
+  const initialRows = toTierRows(tiersIn(tiers, selection))
+  // Quantities are still saved in units; cases only change how they're typed.
+  const [inCases, setInCases] = useState(
+    () => caseSize !== null && fitsCases(initialRows.flatMap((row) => [row.min_quantity, row.max_quantity]), caseSize)
+  )
+  const byCase = inCases && caseSize !== null ? caseSize : null
   const [priceListId, currencyCode] = useWatch({ control, name: ["price_list_id", "currency_code"] })
 
   const chosen = useRef(`${priceListId}:${currencyCode}`)
@@ -165,14 +182,22 @@ const PriceTiersForm = ({
             </Field>
           </div>
           <div className="flex flex-col gap-y-3">
+            {caseSize !== null && (
+              <div className="flex items-center gap-x-2">
+                <Switch id="tiers-in-cases" checked={inCases} onCheckedChange={setInCases} />
+                <Label htmlFor="tiers-in-cases" size="small">
+                  Enter quantities in cases of {caseSize}
+                </Label>
+              </div>
+            )}
             {rows.fields.length > 0 && (
               <div className="flex items-center gap-x-2">
                 <div className="grid flex-1 grid-cols-3 gap-x-2">
                   <Label size="small" weight="plus">
-                    Min quantity
+                    {byCase ? "Min cases" : "Min quantity"}
                   </Label>
                   <Label size="small" weight="plus">
-                    Max quantity
+                    {byCase ? "Max cases" : "Max quantity"}
                   </Label>
                   <Label size="small" weight="plus">
                     Unit price
@@ -189,23 +214,37 @@ const PriceTiersForm = ({
                 <div key={row.id} className="flex flex-col gap-y-1">
                   <div className="flex items-center gap-x-2">
                     <div className="grid flex-1 grid-cols-3 gap-x-2">
-                      <Input
-                        type="number"
-                        min={1}
-                        step={1}
-                        aria-label={`Tier ${n} min quantity`}
-                        aria-invalid={Boolean(error?.min_quantity)}
-                        {...register(`tiers.${index}.min_quantity`)}
-                      />
-                      <Input
-                        type="number"
-                        min={1}
-                        step={1}
-                        placeholder="No limit"
-                        aria-label={`Tier ${n} max quantity`}
-                        aria-invalid={Boolean(error?.max_quantity)}
-                        {...register(`tiers.${index}.max_quantity`)}
-                      />
+                      {(["min_quantity", "max_quantity"] as const).map((key) => (
+                        <Controller
+                          key={key}
+                          control={control}
+                          name={`tiers.${index}.${key}`}
+                          render={({ field }) => (
+                            <div className="flex flex-col gap-y-1">
+                              <Input
+                                type="number"
+                                min={1}
+                                step={1}
+                                placeholder={key === "max_quantity" ? "No limit" : undefined}
+                                aria-label={`Tier ${n} ${key === "min_quantity" ? "min" : "max"} quantity${byCase ? " in cases" : ""}`}
+                                aria-invalid={Boolean(error?.[key])}
+                                name={field.name}
+                                ref={field.ref}
+                                onBlur={field.onBlur}
+                                value={byCase ? unitsToCases(field.value, byCase) || (field.value && `${Number(field.value) / byCase}`) : field.value}
+                                onChange={(event) =>
+                                  field.onChange(byCase ? casesToUnits(event.target.value, byCase) : event.target.value)
+                                }
+                              />
+                              {byCase && field.value && (
+                                <Text size="xsmall" className="text-ui-fg-subtle">
+                                  {field.value} units
+                                </Text>
+                              )}
+                            </div>
+                          )}
+                        />
+                      ))}
                       <Input
                         type="number"
                         min={0}

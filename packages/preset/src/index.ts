@@ -1,11 +1,13 @@
 import path from "node:path"
 import type { InputConfigWithArrayModules } from "@medusajs/framework/types"
 
+import { analyticsModules } from "./analytics"
 import { withPaymentProviders } from "./payment"
 import { runtimeModules, workerModeFrom, type RuntimeEnv } from "./runtime"
 import { searchModules } from "./search"
 import { withTaxProviders } from "./tax"
 
+export { analyticsModules } from "./analytics"
 export { withPaymentProviders } from "./payment"
 export { runtimeModules, workerModeFrom } from "./runtime"
 export { searchModules } from "./search"
@@ -32,6 +34,9 @@ export const CORE_PLUGINS = [
   "@waylo-commerce/invoices",
   "@waylo-commerce/quick-order",
   "@waylo-commerce/saved-carts",
+  "@waylo-commerce/product-lists",
+  "@waylo-commerce/scheduled-orders",
+  "@waylo-commerce/analytics",
 ] as const
 
 // Resolved from this package, not the project, so a core plugin loads even
@@ -63,7 +68,9 @@ export function withWayloCommerce(
   { env = process.env }: WayloCommerceOptions = {}
 ): InputConfigWithArrayModules {
   const workerMode = config.projectConfig?.workerMode ?? workerModeFrom(env)
-  if (workerMode !== "shared" && !env.REDIS_URL) {
+  // Only a worker is refused: Medusa's one-off commands (db:migrate, exec, user) run in "server" mode, and a split
+  // deployment without Redis always has a worker that stops here.
+  if (workerMode === "worker" && !env.REDIS_URL) {
     throw new Error(
       `Worker mode "${workerMode}" needs REDIS_URL, or events never reach the worker`
     )
@@ -85,6 +92,7 @@ export function withWayloCommerce(
       withPaymentProviders([
         ...runtimeModules(env),
         ...searchModules(env),
+        ...analyticsModules(env),
         ...(config.modules ?? []),
       ], env)
     ),

@@ -33,6 +33,9 @@
     "test:unit": "TEST_TYPE=unit NODE_OPTIONS=--experimental-vm-modules jest --silent --runInBand --forceExit",
     "db:generate": "medusa plugin:db:generate"
   },
+  "dependencies": {
+    "@waylo-commerce/types": "workspace:*"
+  },
   "devDependencies": {
     "@medusajs/admin-sdk": "2.22.0",
     "@medusajs/cli": "2.22.0",

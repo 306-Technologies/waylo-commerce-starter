@@ -1,0 +1,31 @@
+type: object
+description: |
+  A product variant in a list with the quantity to order. `available` is false once the variant is deleted or its
+  product isn't published; the product fields are then null when the variant is gone.
+required:
+  [id, variant_id, product_id, product_handle, title, variant_title, sku, thumbnail, quantity, note, available]
+properties:
+  id:
+    type: string
+  variant_id:
+    type: string
+  product_id:
+    type: string
+  product_handle:
+    type: [string, "null"]
+    description: The product's handle, for linking to its page. Null when the variant is gone.
+  title:
+    type: [string, "null"]
+    description: The product's title.
+  variant_title:
+    type: [string, "null"]
+  sku:
+    type: [string, "null"]
+  thumbnail:
+    type: [string, "null"]
+  quantity:
+    type: integer
+  note:
+    type: [string, "null"]
+  available:
+    type: boolean

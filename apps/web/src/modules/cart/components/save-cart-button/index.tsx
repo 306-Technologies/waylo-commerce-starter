@@ -1,36 +1,53 @@
-import { Heading } from "@waylo-commerce/ui/components/heading"
+import { Button } from "@waylo-commerce/ui/components/button"
+import { Input } from "@waylo-commerce/ui/components/input"
+import { Label } from "@waylo-commerce/ui/components/label"
+import {
+  Sheet,
+  SheetBody,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+} from "@waylo-commerce/ui/components/sheet"
 import { toast } from "@waylo-commerce/ui/components/toaster"
 import { BookmarkIcon } from "lucide-react"
-import { type FormEvent, useState } from "react"
+import { type FormEvent, useId, useState } from "react"
 
 import { saveCurrentCart } from "@/lib/data/saved-carts"
-import useToggleState from "@/lib/hooks/use-toggle-state"
-import Button from "@/modules/common/components/button"
-import Input from "@/modules/common/components/input"
-import Modal from "@/modules/common/components/modal"
 
 const FOCUS = "outline-none focus-visible:shadow-focus"
 
+/** "Save for later" on the cart: names the cart in a side sheet and puts it aside. */
 const SaveCartButton = ({ disabled }: { disabled: boolean }) => {
-  const { state, open, close } = useToggleState(false)
+  const id = useId()
+  const [open, setOpen] = useState(false)
   const [name, setName] = useState("")
   const [isSaving, setIsSaving] = useState(false)
+  const trimmed = name.trim()
 
-  const handleClose = () => {
-    setName("")
-    close()
+  const handleOpenChange = (next: boolean) => {
+    if (isSaving) {
+      return
+    }
+    setOpen(next)
+    if (!next) {
+      setName("")
+    }
   }
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault()
-    if (!name.trim()) {
+    if (!trimmed) {
       return
     }
     setIsSaving(true)
     try {
-      await saveCurrentCart(name.trim())
-      toast.success(`Saved "${name.trim()}". Find it under Saved carts in your account.`)
-      handleClose()
+      await saveCurrentCart(trimmed)
+      toast.success(`Saved "${trimmed}". Find it under Saved carts in your account.`)
+      setOpen(false)
+      setName("")
     } catch {
       toast.error("Couldn't save the cart. Try again.")
     } finally {
@@ -42,7 +59,7 @@ const SaveCartButton = ({ disabled }: { disabled: boolean }) => {
     <>
       <button
         type="button"
-        onClick={open}
+        onClick={() => setOpen(true)}
         disabled={disabled}
         className={`inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-medium transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50 ${FOCUS}`}
         data-testid="save-cart-button"
@@ -51,46 +68,60 @@ const SaveCartButton = ({ disabled }: { disabled: boolean }) => {
         Save for later
       </button>
 
-      <Modal isOpen={state} close={handleClose} size="small" data-testid="save-cart-modal">
-        <Modal.Title>
-          <Heading className="font-display mb-2">Save this cart</Heading>
-        </Modal.Title>
-        <form onSubmit={handleSubmit}>
-          <Modal.Body>
-            <div className="flex w-full flex-col gap-y-3">
-              <p className="text-sm text-muted-foreground">
-                Keep these items under a name, add to them over time and check out later. You’ll start a new cart.
+      <Sheet open={open} onOpenChange={handleOpenChange}>
+        <SheetContent data-testid="save-cart-sheet">
+          <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
+            <SheetHeader>
+              <SheetTitle className="font-display text-xl uppercase">Save this cart</SheetTitle>
+              <SheetDescription className="text-ui text-muted-foreground">
+                Keep these items under a name, add to them over time and check out later. You’ll start a new
+                cart.
+              </SheetDescription>
+            </SheetHeader>
+
+            <SheetBody className="flex flex-col gap-4 overflow-y-auto">
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor={`${id}-name`} size="small" weight="plus">
+                  Cart name
+                </Label>
+                <Input
+                  id={`${id}-name`}
+                  name="name"
+                  required
+                  autoFocus
+                  maxLength={120}
+                  placeholder="For example, Monthly restock"
+                  value={name}
+                  onChange={(event) => setName(event.target.value)}
+                  data-testid="save-cart-name-input"
+                />
+              </div>
+              <p className="flex items-start gap-2.5 rounded-xl bg-muted px-3.5 py-3 text-ui text-muted-foreground">
+                <BookmarkIcon aria-hidden size={15} className="mt-0.5 shrink-0" />
+                Find it under Saved carts in your account, where you can open it again or share it with your
+                company.
               </p>
-              <Input
-                label="Cart name"
-                name="name"
-                required
-                autoFocus
-                maxLength={120}
-                value={name}
-                onChange={(event) => setName(event.target.value)}
-                data-testid="save-cart-name-input"
-              />
-            </div>
-          </Modal.Body>
-          <Modal.Footer>
-            <div className="flex gap-3 mt-6">
-              <Button type="button" variant="secondary" onClick={handleClose} className="h-10">
-                Cancel
-              </Button>
+            </SheetBody>
+
+            <SheetFooter>
+              <SheetClose asChild>
+                <Button type="button" variant="secondary" size="large" disabled={isSaving}>
+                  Cancel
+                </Button>
+              </SheetClose>
               <Button
                 type="submit"
+                size="large"
                 isLoading={isSaving}
-                disabled={!name.trim()}
-                className="h-10"
+                disabled={!trimmed}
                 data-testid="save-cart-submit"
               >
                 Save cart
               </Button>
-            </div>
-          </Modal.Footer>
-        </form>
-      </Modal>
+            </SheetFooter>
+          </form>
+        </SheetContent>
+      </Sheet>
     </>
   )
 }

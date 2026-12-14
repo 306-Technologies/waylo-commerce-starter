@@ -1,0 +1,26 @@
+type: object
+description: |
+  A line of a saved cart. `unit_price` is the price stored on the cart line, which the cart may reprice at checkout.
+  `subtotal` is `unit_price` times `quantity`, before tax and discounts.
+required: [id, product_id, variant_id, sku, title, variant_title, thumbnail, quantity, unit_price, subtotal]
+properties:
+  id:
+    type: string
+  product_id:
+    type: [string, "null"]
+  variant_id:
+    type: [string, "null"]
+  sku:
+    type: [string, "null"]
+  title:
+    type: string
+  variant_title:
+    type: [string, "null"]
+  thumbnail:
+    type: [string, "null"]
+  quantity:
+    type: integer
+  unit_price:
+    type: number
+  subtotal:
+    type: number

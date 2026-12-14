@@ -14,6 +14,8 @@ docs/specs/
 │   └── redocly.yaml               # Lint rules
 ├── events/
 │   └── <entity>.<action>.v<N>.json  # JSON Schema 2020-12, one file per event version
+├── webhooks/
+│   └── <entity>.<action>.v<N>.json  # Outbound automation webhook bodies, one per catalog event. See its README
 ├── import/                  # The Waylo Commerce product template for import (ADR 0022)
 ├── content/                         # What the storefront reads from the CMS (Payload). See its README
 └── mcp/                             # Tools of the MCP server at POST /mcp (ADR 0020). See its README
@@ -22,6 +24,7 @@ docs/specs/
 - OpenAPI 3.1. Every operation has an `operationId`, summary, description, tag, security, a 4xx response, and an example on every request and response body. `pnpm specs:lint` enforces this.
 - Store operations that need a buyer permission declare it in `x-waylo-permission` (a `CompanyPermission`, `any` for any active employee, or `none`).
 - Event schemas: `$id` is `urn:waylo-commerce:event:<entity>.<action>:v<N>`, `title` is the event name, with a description and at least one example that passes the schema. `scripts/check-event-schemas.mjs` enforces this. Payload conventions are in `docs/conventions/events.md`.
+- Webhook schemas follow the same rules with `$id` `urn:waylo-commerce:webhook:<entity>.<action>:v<N>`, checked by the same script. The automation plugin's contract test fails when a sent payload doesn't match its schema.
 - Changes are additive. A removed or renamed field, or a new required field, needs a new version.
 
 ## Generated types

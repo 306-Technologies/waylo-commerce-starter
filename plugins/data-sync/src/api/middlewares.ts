@@ -1,5 +1,6 @@
-import { defineMiddlewares, validateAndTransformBody } from "@medusajs/framework/http"
+import { defineMiddlewares, validateAndTransformBody, validateAndTransformQuery } from "@medusajs/framework/http"
 import {
+  ExportQuerySchema,
   SyncCustomerGroupsSchema,
   SyncInventoryLevelsSchema,
   SyncPricesSchema,
@@ -27,6 +28,11 @@ export default defineMiddlewares({
       matcher: "/admin/data-sync/inventory-levels",
       method: ["POST"],
       middlewares: [validateAndTransformBody(SyncInventoryLevelsSchema)],
+    },
+    {
+      matcher: "/admin/data-sync/export/:entity",
+      method: ["GET"],
+      middlewares: [validateAndTransformQuery(ExportQuerySchema, { defaults: ["id"], allowed: ["id"] })],
     },
   ],
 })

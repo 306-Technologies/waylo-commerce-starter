@@ -6,10 +6,8 @@ import { Link } from "react-router-dom"
 import { describeTargets, describeTaxRule } from "../describe"
 import { useDeleteTaxRule } from "../mutations"
 import { useTaxRegionForRules, useTaxRules } from "../queries"
-import { taxRegionLabel } from "../types"
+import { providerNotice, taxRegionLabel } from "../types"
 import type { TaxRule } from "../types"
-
-export const PROVIDER_ID = "tp_rules_waylo"
 
 const METHOD_LABELS: Record<TaxRule["method"], string> = {
   percentage: "Percentage",
@@ -33,7 +31,7 @@ export const TaxRulesSection = ({ taxRegionId, variant = "page" }: TaxRulesSecti
   const region = useTaxRegionForRules(taxRegionId)
   const remove = useDeleteTaxRule()
   const prompt = usePrompt()
-  const usesProvider = region.data?.effective_provider_id === PROVIDER_ID
+  const notice = region.data ? providerNotice(region.data) : null
 
   const onDelete = async (rule: TaxRule) => {
     const confirmed = await prompt({
@@ -77,11 +75,9 @@ export const TaxRulesSection = ({ taxRegionId, variant = "page" }: TaxRulesSecti
           </>
         }
       />
-      {region.data && !usesProvider && (
+      {notice && (
         <Text size="small" className="text-ui-fg-subtle px-6 py-4">
-          {region.data.is_province
-            ? `These rules apply once the country's tax region uses the Waylo Commerce tax rules provider (${PROVIDER_ID}).`
-            : `These rules apply once this tax region uses the Waylo Commerce tax rules provider (${PROVIDER_ID}).`}
+          {notice}
         </Text>
       )}
       {rules.isLoading && (

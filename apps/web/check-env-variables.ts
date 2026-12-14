@@ -2,7 +2,8 @@ import c from "ansi-colors"
 
 const requiredEnvs = [
   {
-    key: "NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY",
+    key: "NEXT_PUBLIC_WAYLO_PUBLISHABLE_KEY",
+    renamedFrom: "NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY",
     // TODO: we need a good doc to point this to
     description:
       "Learn how to create a publishable key: https://docs.medusajs.com/v2/resources/storefront-development/publishable-api-keys",
@@ -21,6 +22,11 @@ export default function checkEnvVariables() {
 
     missingEnvs.forEach(function (env) {
       console.error(c.yellow(`  ${c.bold(env.key)}`))
+      if (process.env[env.renamedFrom]) {
+        console.error(
+          c.dim(`    Renamed from ${env.renamedFrom}: rename it in your .env file.\n`)
+        )
+      }
       if (env.description) {
         console.error(c.dim(`    ${env.description}\n`))
       }

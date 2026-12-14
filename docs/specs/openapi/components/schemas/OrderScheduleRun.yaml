@@ -1,0 +1,27 @@
+type: object
+description: |
+  One date a schedule ran. A schedule runs once per `scheduled_for`. `cart_id` is the cart the run built, shown only
+  to the schedule's owner and to merchants: for `needs_checkout` it is the cart the buyer checks out. `reason_code` is
+  the error code that stopped the run, such as `net_terms_required`, `net_terms_overdue`, `credit_limit_exceeded`,
+  `spending_limit_exceeded`, `approval_required`, `shipping_unavailable` or `payment_unavailable`.
+required: [id, scheduled_for, status, cart_id, order_id, reason_code, created_at, updated_at]
+properties:
+  id:
+    type: string
+  scheduled_for:
+    type: string
+    format: date-time
+  status:
+    $ref: ./OrderScheduleRunStatus.yaml
+  cart_id:
+    type: [string, "null"]
+  order_id:
+    type: [string, "null"]
+  reason_code:
+    type: [string, "null"]
+  created_at:
+    type: string
+    format: date-time
+  updated_at:
+    type: string
+    format: date-time

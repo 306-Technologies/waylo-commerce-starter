@@ -45,6 +45,15 @@ export const ACCESS_AREAS: AccessArea[] = [
     routes: [...routes("draft-orders"), "/admin/companies/:id/draft-orders*"],
   },
   {
+    key: "scheduled_orders",
+    label: "Scheduled orders",
+    group: "Orders",
+    description: "Buyers' scheduled and recurring orders, and pausing, resuming or canceling them",
+    pages: ["/scheduled-orders*"],
+    // Includes the scheduled orders table's columns and saved views.
+    routes: [...routes("order-schedules"), "/admin/views/order-schedules*"],
+  },
+  {
     key: "reservations",
     label: "Reservations",
     group: "Orders",
@@ -129,9 +138,10 @@ export const ACCESS_AREAS: AccessArea[] = [
     label: "Data sync",
     group: "Catalog",
     description:
-      "Products, prices, customer groups and stock sent by connected systems. Edit is catalog-wide write access: a sync changes any product, price or stock level it addresses",
+      "Products, prices, customer groups and stock sent by connected systems. Edit is catalog-wide write access: a sync changes any product, price or stock level it addresses. Reading the full-sync export, which includes customers, needs view",
     pages: [],
     routes: routes("data-sync"),
+    restrict_reads: true,
   },
   {
     key: "collections",
@@ -173,6 +183,25 @@ export const ACCESS_AREAS: AccessArea[] = [
     description: "Promotions and campaigns",
     pages: ["/promotions*", "/campaigns*"],
     routes: routes("promotions", "campaigns"),
+  },
+  {
+    key: "analytics",
+    label: "Analytics",
+    group: "Other",
+    description: "Sales reports, the analytics dashboard and the live view",
+    pages: ["/analytics-studio*"],
+    routes: routes("analytics"),
+    // Sales figures, so reading needs the permission too.
+    restrict_reads: true,
+  },
+  {
+    key: "analytics_sql",
+    label: "Analytics SQL editor",
+    group: "Other",
+    description: "Read-only SQL over the reporting views, when SQL mode is turned on",
+    pages: ["/analytics-studio/sql*"],
+    routes: ["/admin/analytics/sql*"],
+    restrict_reads: true,
   },
   {
     key: "other",

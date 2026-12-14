@@ -1,0 +1,196 @@
+parameters:
+  - name: id
+    in: path
+    required: true
+    schema:
+      type: string
+get:
+  tags:
+    - Scheduled Orders
+  operationId: storeGetOrderSchedule
+  summary: Get a scheduled order
+  description: |
+    A scheduled order with its items, addresses and shipping option. Visible to its owner, and to colleagues with
+    `view_company_orders` in the company it was made in. Anything else is 404.
+  security:
+    - publishable_api_key: []
+      jwt_token: []
+    - publishable_api_key: []
+      cookie_auth: []
+  x-waylo-permission: none
+  responses:
+    "200":
+      description: Scheduled order
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [order_schedule]
+            properties:
+              order_schedule:
+                $ref: ../components/schemas/OrderScheduleDetail.yaml
+          example:
+            order_schedule:
+              id: osch_01JEX4K2M0
+              name: Monthly cleaning restock
+              status: active
+              frequency: monthly
+              next_run_at: "2027-01-05T08:00:00.000Z"
+              ends_at: null
+              last_run_at: "2026-12-05T08:00:00.000Z"
+              is_owner: true
+              owner:
+                customer_id: cus_01JB2X7QB0
+                first_name: Sam
+                last_name: Park
+              company_id: comp_01JB2X7Q8R
+              region_id: reg_01JB2X1A0B
+              currency_code: eur
+              line_count: 1
+              item_count: 24
+              created_at: "2026-11-02T09:00:00.000Z"
+              updated_at: "2026-12-05T08:00:03.000Z"
+              items:
+                - variant_id: variant_01JBC2M1A0
+                  quantity: 24
+                  product_id: prod_01JBC2M0Z9
+                  product_handle: shop-towel
+                  sku: TOWEL-12
+                  title: Shop towel
+                  variant_title: Pack of 12
+                  thumbnail: null
+              shipping_address:
+                first_name: Sam
+                last_name: Park
+                company: Northwind Supply
+                address_1: 12 Harbour Road
+                address_2: null
+                city: Copenhagen
+                province: null
+                postal_code: "2100"
+                country_code: dk
+                phone: null
+              billing_address: null
+              shipping_option:
+                id: so_01JB2X1C4D
+                name: Standard delivery
+    "401":
+      $ref: ../components/responses/Unauthorized.yaml
+    "404":
+      $ref: ../components/responses/NotFound.yaml
+post:
+  tags:
+    - Scheduled Orders
+  operationId: storeUpdateOrderSchedule
+  summary: Update a scheduled order
+  description: |
+    Owner only. Renames the schedule, changes how often it runs, moves the next run or changes the end date. A
+    canceled or completed schedule can't be changed (400). Company members need `shop` in an active company.
+  security:
+    - publishable_api_key: []
+      jwt_token: []
+    - publishable_api_key: []
+      cookie_auth: []
+  x-waylo-permission: shop
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: ../components/schemas/UpdateOrderSchedule.yaml
+        example:
+          frequency: every_2_weeks
+          next_run_at: "2026-12-19T08:00:00.000Z"
+  responses:
+    "200":
+      description: Scheduled order
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [order_schedule]
+            properties:
+              order_schedule:
+                $ref: ../components/schemas/OrderSchedule.yaml
+          example:
+            order_schedule:
+              id: osch_01JEX4K2M0
+              name: Monthly cleaning restock
+              status: active
+              frequency: every_2_weeks
+              next_run_at: "2026-12-19T08:00:00.000Z"
+              ends_at: null
+              last_run_at: "2026-12-05T08:00:00.000Z"
+              is_owner: true
+              owner:
+                customer_id: cus_01JB2X7QB0
+                first_name: Sam
+                last_name: Park
+              company_id: comp_01JB2X7Q8R
+              region_id: reg_01JB2X1A0B
+              currency_code: eur
+              line_count: 2
+              item_count: 30
+              created_at: "2026-11-02T09:00:00.000Z"
+              updated_at: "2026-12-10T11:20:00.000Z"
+    "400":
+      $ref: ../components/responses/BadRequest.yaml
+    "401":
+      $ref: ../components/responses/Unauthorized.yaml
+    "403":
+      $ref: ../components/responses/CompanyForbidden.yaml
+    "404":
+      $ref: ../components/responses/NotFound.yaml
+delete:
+  tags:
+    - Scheduled Orders
+  operationId: storeCancelOrderSchedule
+  summary: Cancel a scheduled order
+  description: |
+    Owner only. Stops the schedule for good; it stays in the list as `canceled`, with its run history. Orders it
+    already placed and carts waiting for checkout are left as they are. A canceled or completed schedule is 400.
+    Stopping a schedule needs no buyer permission, so an owner who lost `shop` can still stop their orders.
+  security:
+    - publishable_api_key: []
+      jwt_token: []
+    - publishable_api_key: []
+      cookie_auth: []
+  x-waylo-permission: none
+  responses:
+    "200":
+      description: The canceled schedule
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [order_schedule]
+            properties:
+              order_schedule:
+                $ref: ../components/schemas/OrderSchedule.yaml
+          example:
+            order_schedule:
+              id: osch_01JEX4K2M0
+              name: Monthly cleaning restock
+              status: canceled
+              frequency: monthly
+              next_run_at: null
+              ends_at: null
+              last_run_at: "2026-12-05T08:00:00.000Z"
+              is_owner: true
+              owner:
+                customer_id: cus_01JB2X7QB0
+                first_name: Sam
+                last_name: Park
+              company_id: comp_01JB2X7Q8R
+              region_id: reg_01JB2X1A0B
+              currency_code: eur
+              line_count: 2
+              item_count: 30
+              created_at: "2026-11-02T09:00:00.000Z"
+              updated_at: "2026-12-10T11:20:00.000Z"
+    "400":
+      $ref: ../components/responses/BadRequest.yaml
+    "401":
+      $ref: ../components/responses/Unauthorized.yaml
+    "404":
+      $ref: ../components/responses/NotFound.yaml

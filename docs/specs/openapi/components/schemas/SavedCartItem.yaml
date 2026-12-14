@@ -1,10 +1,13 @@
 type: object
-required: [id, variant_id, sku, title, variant_title, thumbnail, quantity, unit_price]
+required: [id, variant_id, product_handle, sku, title, variant_title, thumbnail, quantity, unit_price]
 properties:
   id:
     type: string
   variant_id:
     type: [string, "null"]
+  product_handle:
+    type: [string, "null"]
+    description: The product's handle, for linking to its page. Null when the product is gone.
   sku:
     type: [string, "null"]
   title:

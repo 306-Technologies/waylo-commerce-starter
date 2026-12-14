@@ -1,0 +1,33 @@
+type: object
+required: [id, deleted, created_at, updated_at, inventory_item_id, location_id, sku, variant_ids, stocked_quantity, reserved_quantity, incoming_quantity]
+description: Stock of one inventory item at one stock location.
+properties:
+  id:
+    type: string
+  deleted:
+    type: boolean
+    enum: [false]
+  created_at:
+    type: string
+    format: date-time
+  updated_at:
+    type: string
+    format: date-time
+  inventory_item_id:
+    type: string
+  location_id:
+    type: string
+  sku:
+    type: [string, "null"]
+    description: The inventory item's SKU.
+  variant_ids:
+    type: array
+    description: Variants stocked from this inventory item.
+    items:
+      type: string
+  stocked_quantity:
+    type: number
+  reserved_quantity:
+    type: number
+  incoming_quantity:
+    type: number

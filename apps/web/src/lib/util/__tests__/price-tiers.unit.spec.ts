@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest"
 
-import { groupByTiers, tierFor, tierRange, unitAmountAt } from "../price-tiers"
+import {
+  groupByTiers,
+  orderableTiers,
+  tierFor,
+  tierRange,
+  unitAmountAt,
+} from "../price-tiers"
 
 const tier = (
   min_quantity: number,
@@ -63,6 +69,54 @@ describe("groupByTiers", () => {
       ["a", "b"],
       ["c"],
     ])
-    expect(groups[1].tiers).toBe(other)
+    expect(groups[1].tiers).toEqual(other)
+  })
+
+  it("keeps variants with different quantity rules apart", () => {
+    const rule = (increment: number) => ({
+      id: "qrule_1",
+      variant_id: "a",
+      created_at: "2026-12-01T00:00:00.000Z",
+      updated_at: "2026-12-01T00:00:00.000Z",
+      min_quantity: increment,
+      increment,
+      sold_by: "case" as const,
+      source: "variant" as const,
+    })
+    const groups = groupByTiers([
+      { id: "a", price_tiers: tiers, quantity_rule: rule(24) },
+      { id: "b", price_tiers: tiers },
+    ])
+    expect(groups.map((group) => group.variants.map(({ id }) => id))).toEqual([
+      ["a"],
+      ["b"],
+    ])
+    expect(groups[0].tiers.map(tierRange)).toEqual(["24–48", "72+"])
+  })
+})
+
+describe("orderableTiers", () => {
+  it("starts each tier at its first orderable quantity", () => {
+    const shown = orderableTiers(tiers, { min: 24, step: 24 })
+    expect(shown.map(tierRange)).toEqual(["24–48", "72+"])
+    expect(shown.map((t) => t.amount)).toEqual([8.5, 7.25])
+  })
+
+  it("hides a tier with no orderable quantity", () => {
+    const shown = orderableTiers(
+      [tier(1, 49, 10), tier(50, 60, 9), tier(61, null, 8)],
+      { min: 24, step: 24 }
+    )
+    expect(shown.map(tierRange)).toEqual(["24–48", "72+"])
+  })
+
+  it("respects a minimum above the case size", () => {
+    expect(orderableTiers(tiers, { min: 48, step: 12 }).map(tierRange)).toEqual(
+      ["48", "60+"]
+    )
+  })
+
+  it("leaves tiers as they are without a quantity rule", () => {
+    expect(orderableTiers(tiers, { min: 1, step: 1 })).toEqual(tiers)
   })
 })

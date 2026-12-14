@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:waylo-commerce:webhook:inventory-level.created:v1",
+  "title": "inventory-level.created",
+  "description": "Stock was set up for an inventory item at a location. The webhook body an automation's webhook action POSTs for inventory-level.created: the stock level as it was when the event was handled, with the catalog's fields. Delivered at least once; dedupe on id. New fields may be added in v1; consumers ignore fields they do not know.",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "version",
+    "timestamp",
+    "data"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Event ID. The same for every action and retry of one event"
+    },
+    "type": {
+      "const": "inventory-level.created",
+      "description": "Event name"
+    },
+    "version": {
+      "const": "v1",
+      "description": "Payload version"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the payload was built"
+    },
+    "data": {
+      "type": "object",
+      "description": "The stock level",
+      "required": [
+        "id",
+        "inventory_item_id",
+        "inventory_item",
+        "location_id",
+        "stocked_quantity",
+        "reserved_quantity",
+        "incoming_quantity",
+        "available_quantity",
+        "updated_at"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Inventory level ID"
+        },
+        "inventory_item_id": {
+          "type": "string",
+          "description": "Inventory item ID"
+        },
+        "inventory_item": {
+          "type": "object",
+          "description": "The inventory item",
+          "required": [
+            "sku"
+          ],
+          "properties": {
+            "sku": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "SKU"
+            }
+          }
+        },
+        "location_id": {
+          "type": "string",
+          "description": "Stock location ID"
+        },
+        "stocked_quantity": {
+          "type": "number",
+          "description": "Units on hand"
+        },
+        "reserved_quantity": {
+          "type": "number",
+          "description": "Units reserved for orders"
+        },
+        "incoming_quantity": {
+          "type": "number",
+          "description": "Units on the way"
+        },
+        "available_quantity": {
+          "type": "number",
+          "description": "Units that can be ordered: stocked less reserved"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the level last changed"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "evt_696e76656e746f72792d6c6576",
+      "type": "inventory-level.created",
+      "version": "v1",
+      "timestamp": "2026-11-12T09:00:01.000Z",
+      "data": {
+        "id": "ilev_01JB2X7Q6F",
+        "inventory_item_id": "iitem_01JB2X7Q7G",
+        "inventory_item": {
+          "sku": "GLV-L-100"
+        },
+        "location_id": "sloc_01JB2X7Q8H",
+        "stocked_quantity": 500,
+        "reserved_quantity": 40,
+        "incoming_quantity": 0,
+        "available_quantity": 460,
+        "updated_at": "2026-11-12T09:05:00.000Z"
+      }
+    }
+  ]
+}
